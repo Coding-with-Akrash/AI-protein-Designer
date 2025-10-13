@@ -1,0 +1,71 @@
+# AI Protein Design Pipeline - Target Specification
+# This file defines the target protein, design goals, and success criteria
+
+project:
+  name: "AI_Protein_Design_Pipeline"
+  version: "1.0.0"
+  description: "End-to-end AI-powered therapeutic protein design pipeline"
+
+target_protein:
+  name: "HER2_binder"  # Example: HER2 extracellular domain binder
+  uniprot_id: "P04626"  # HER2 UniProt ID
+  pdb_id: "1N8Z"        # Reference PDB structure (if available)
+  alphafold_id: "P04626"  # AlphaFold database ID
+
+design_goals:
+  type: "binder"        # Options: binder, enzyme, structural
+  function: "therapeutic_inhibitor"
+  target_binding_site: "extracellular_domain"
+  specificity: "high"   # high, medium, low
+
+success_criteria:
+  structure_quality:
+    plddt_threshold: 75.0    # AlphaFold confidence score
+    pae_threshold: 10.0      # Predicted aligned error
+
+  binding_affinity:
+    docking_energy_threshold: -7.5  # kcal/mol (more negative = better)
+    vina_score_threshold: -7.0
+
+  stability:
+    rmsd_threshold: 2.0      # Å (RMSD after equilibration)
+    tm_score_threshold: 0.8  # Template modeling score
+
+  developability:
+    solubility_threshold: 0.6    # Solubility score (0-1)
+    aggregation_risk: "low"      # low, medium, high
+    immunogenicity_risk: "low"   # low, medium, high
+
+pipeline_parameters:
+  sequence_generation:
+    num_sequences: 500
+    sequence_length:
+      min: 80
+      max: 400
+    diversity_threshold: 0.8
+
+  structure_prediction:
+    method: "ESMFold"  # ESMFold or AlphaFold2
+    confidence_filter: true
+
+  docking:
+    exhaustiveness: 16
+    num_modes: 10
+    energy_range: 3.0
+
+  molecular_dynamics:
+    simulation_time: 5.0  # ns
+    temperature: 300     # K
+    ensemble: "NPT"
+
+output_formats:
+  sequences: "FASTA"
+  structures: "PDB"
+  docking: "PDBQT"
+  reports: "PDF"
+  plots: "PNG"
+
+personalization:
+  enabled: false
+  hla_types: []  # Patient HLA alleles
+  snp_data: ""   # Path to SNP data file

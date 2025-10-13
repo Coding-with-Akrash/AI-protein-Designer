@@ -1,0 +1,86 @@
+================================================================================
+AI PROTEIN DESIGN PIPELINE - FINAL REPORT
+================================================================================
+
+Project: AI_Protein_Design_Demo
+Target Protein: Demo_Target_Protein
+Design Goal: binding_protein
+Report Generated: 2025-10-13T18:26:50.301535
+
+============================================================
+STAGE: Data Collection
+============================================================
+Total Files: 1
+Uniprot Files: 0
+Pdb Files: 0
+Alphafold Files: 0
+Related Files: 1
+Collection Timestamp: F:\Mam Saba\ai_protein_design_project\scripts
+
+============================================================
+STAGE: Data Preprocessing
+============================================================
+Input Sequences: 3
+After Length Filter: 3
+After Deduplication: 3
+Average Length: 155.667
+Average Charge: 0.000
+Average Hydrophobicity: 0.023
+
+============================================================
+STAGE: Sequence Generation
+============================================================
+Total Generated: 100
+After Filtering: 100
+Diversity Score: 1.000
+Average Length: 200.600
+Length Std: 59.822
+Average Charge: 10.585
+Average Hydrophobicity: -0.013
+
+============================================================
+STAGE: Structure Prediction
+============================================================
+Total Predictions: 100
+High Confidence: 82
+Low Confidence: 18
+Average Plddt: 85.759
+Average Pae: 9.809
+Method Used: ESMFold
+
+============================================================
+STAGE: Docking Analysis
+============================================================
+
+============================================================
+STAGE: Stability Analysis
+============================================================
+Total Analyzed: 3
+Stable Count: 2
+Unstable Count: 1
+Stability Rate: 0.667
+Avg Ddg: 1.178
+Best Ddg: -0.513
+Worst Ddg: 3.729
+
+============================================================
+STAGE: Developability Assessment
+============================================================
+Total Assessed: 2
+Excellent Count: 0
+Good Count: 0
+Moderate Count: 0
+Poor Count: 0
+Success Rate: 0.000
+
+============================================================
+FINAL RECOMMENDATIONS
+============================================================
+• Generated 100 high-quality sequences for further analysis
+• Structure prediction success rate: 82.0% - Good
+• Docking success rate: 0.0% - Consider different target or approach
+• Developability success rate: 0.0% - May need optimization
+
+================================================================================
+End of Report
+================================================================================

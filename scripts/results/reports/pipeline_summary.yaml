@@ -1,0 +1,100 @@
+pipeline_info:
+  design_goal: binding_protein
+  project_name: AI_Protein_Design_Demo
+  run_timestamp: '2025-10-13T18:26:50.301535'
+  target_protein: Demo_Target_Protein
+stage_results:
+  data_collection:
+    alphafold_files: 0
+    collection_timestamp: F:\Mam Saba\ai_protein_design_project\scripts
+    pdb_files: 0
+    related_files: 1
+    total_files: 1
+    uniprot_files: 0
+  data_preprocessing:
+    after_deduplication: 3
+    after_length_filter: 3
+    average_charge: !!python/object/apply:numpy._core.multiarray.scalar
+    - &id001 !!python/object/apply:numpy.dtype
+      args:
+      - f8
+      - false
+      - true
+      state: !!python/tuple
+      - 3
+      - <
+      - null
+      - null
+      - null
+      - -1
+      - -1
+      - 0
+    - !!binary |
+      AAAAAAAAAAA=
+    average_hydrophobicity: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      0FRGNWOmlz8=
+    average_length: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      VVVVVVV1Y0A=
+    input_sequences: 3
+  developability_assessment:
+    excellent_count: 0
+    good_count: 0
+    moderate_count: 0
+    poor_count: 0
+    success_rate: 0.0
+    total_assessed: 2
+  docking_analysis: {}
+  sequence_generation:
+    after_filtering: 100
+    average_charge: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      7FG4HoUrJUA=
+    average_hydrophobicity: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      KsA2zyDDib8=
+    average_length: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      MzMzMzMTaUA=
+    diversity_score: 1.0
+    length_std: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      vw2RYzDpTUA=
+    total_generated: 100
+  stability_analysis:
+    avg_ddg: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      cQQH/Mba8j8=
+    best_ddg: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      4NrM6H5u4L8=
+    stability_rate: 0.6666666666666666
+    stable_count: 2
+    total_analyzed: 3
+    unstable_count: 1
+    worst_ddg: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      /yO+dQLUDUA=
+  structure_prediction:
+    average_PAE: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      FPXWCyGeI0A=
+    average_pLDDT: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      BuAjkpFwVUA=
+    high_confidence: 82
+    low_confidence: 18
+    method_used: ESMFold
+    total_predictions: 100
