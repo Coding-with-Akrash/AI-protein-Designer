@@ -1,0 +1,6 @@
+candidate_id,overall_developability,solubility_score,aggregation_score,immunogenicity_score,manufacturability_score,success
+GEN_0003_esmfold,fail,0.0,1.0,0.0,0.0,False
+GEN_0011_esmfold,fail,0.0,1.0,0.0,0.0,False
+GEN_0009_esmfold,fail,0.0,1.0,0.0,0.0,False
+GEN_0004_esmfold,fail,0.0,1.0,0.0,0.0,False
+GEN_0005_esmfold,fail,0.0,1.0,0.0,0.0,False

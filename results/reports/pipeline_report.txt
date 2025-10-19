@@ -1,0 +1,96 @@
+================================================================================
+AI PROTEIN DESIGN PIPELINE - FINAL REPORT
+================================================================================
+
+Project: AI Protein Design Pipeline
+Target Protein: HER2_binder
+Design Goal: binder
+Report Generated: 2025-10-13T21:01:30.811154
+
+============================================================
+STAGE: Data Collection
+============================================================
+Total Files: 3
+Uniprot Files: 1
+Pdb Files: 1
+Alphafold Files: 0
+Related Files: 1
+Collection Timestamp: F:\Mam Saba\ai_protein_design_project
+
+============================================================
+STAGE: Data Preprocessing
+============================================================
+Input Sequences: 4
+After Length Filter: 3
+After Deduplication: 3
+Average Length: 155.667
+Average Charge: 0.000
+Average Hydrophobicity: 0.023
+Tensor Dataset Shape: torch.Size([3, 512])
+
+============================================================
+STAGE: Sequence Generation
+============================================================
+Total Generated: 500
+After Filtering: 500
+Diversity Score: 1.000
+Average Length: 248.436
+Length Std: 89.657
+Average Charge: 1.447
+Average Hydrophobicity: -0.456
+Model Used: ProteinVAE
+
+============================================================
+STAGE: Structure Prediction
+============================================================
+Total Predictions: 500
+High Confidence: 0
+Low Confidence: 500
+Average Plddt: 0
+Average Pae: 0
+Method Used: ESMFold
+
+============================================================
+STAGE: Docking Analysis
+============================================================
+Total Docked: 20
+Good Binders: 11
+Poor Binders: 9
+Best Energy: -10.147
+Worst Energy: -5.649
+Average Energy: -7.820
+Energy Std: 1.303
+Success Rate: 0.550
+
+============================================================
+STAGE: Stability Analysis
+============================================================
+Total Analyzed: 5
+Stable Count: 5
+Unstable Count: 0
+Stability Rate: 1.000
+Avg Ddg: 0.115
+Best Ddg: -0.940
+Worst Ddg: 1.407
+
+============================================================
+STAGE: Developability Assessment
+============================================================
+Total Assessed: 5
+Excellent Count: 0
+Good Count: 0
+Moderate Count: 0
+Poor Count: 0
+Success Rate: 0.000
+
+============================================================
+FINAL RECOMMENDATIONS
+============================================================
+• Generated 500 high-quality sequences for further analysis
+• Structure prediction success rate: 0.0% - Needs improvement
+• Docking success rate: 55.0% - Promising candidates identified
+• Developability success rate: 0.0% - May need optimization
+
+================================================================================
+End of Report
+================================================================================

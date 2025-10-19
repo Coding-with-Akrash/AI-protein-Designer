@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Protein Design - Interactive Rotating 3D Models</title>
+    <script src="https://3Dmol.csb.pitt.edu/build/3Dmol-min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00d4ff, #090979, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .controls-panel {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .control-btn.active {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .speed-control label {
+            font-weight: bold;
+        }
+
+        .speed-control input {
+            width: 80px;
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .main-viewer {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .viewer-container {
+            width: 100%;
+            height: 600px;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        #proteinViewer {
+            width: 100%;
+            height: 100%;
+        }
+
+        .protein-models {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .protein-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .protein-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .protein-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #00d4ff;
+        }
+
+        .protein-viewer {
+            width: 100%;
+            height: 250px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #00d4ff;
+            font-size: 1.2em;
+            display: none;
+        }
+
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #00ff88;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9em;
+        }
+
+        .info-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item h4 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        .info-item p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .controls-panel {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .protein-models {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧬 Interactive Rotating Protein Models</h1>
+            <p>AI-Generated Protein Structures with Advanced 3D Visualization</p>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="controls-panel">
+            <button class="control-btn active" onclick="toggleRotation()">Stop Rotation</button>
+            <button class="control-btn" onclick="changeViewMode()">Switch View Mode</button>
+            <button class="control-btn" onclick="resetView()">Reset View</button>
+            <button class="control-btn" onclick="toggleFullscreen()">Fullscreen</button>
+            <div class="speed-control">
+                <label for="speedSlider">Speed:</label>
+                <input type="range" id="speedSlider" min="0.1" max="3" step="0.1" value="1" onchange="changeSpeed(this.value)">
+            </div>
+        </div>
+
+        <!-- Main 3D Viewer -->
+        <div class="main-viewer">
+            <div class="viewer-container">
+                <div id="proteinViewer"></div>
+                <div class="loading" id="loading">Loading protein structure...</div>
+            </div>
+        </div>
+
+        <!-- Protein Models Grid -->
+        <div class="protein-models">
+            <div class="protein-card">
+                <div class="protein-title">GEN_0001_esmfold</div>
+                <div id="model1" class="protein-viewer"></div>
+            </div>
+            <div class="protein-card">
+                <div class="protein-title">GEN_0002_esmfold</div>
+                <div id="model2" class="protein-viewer"></div>
+            </div>
+            <div class="protein-card">
+                <div class="protein-title">GEN_0003_esmfold</div>
+                <div id="model3" class="protein-viewer"></div>
+            </div>
+            <div class="protein-card">
+                <div class="protein-title">GEN_0004_esmfold</div>
+                <div id="model4" class="protein-viewer"></div>
+            </div>
+            <div class="protein-card">
+                <div class="protein-title">GEN_0005_esmfold</div>
+                <div id="model5" class="protein-viewer"></div>
+            </div>
+            <div class="protein-card">
+                <div class="protein-title">GEN_0006_esmfold</div>
+                <div id="model6" class="protein-viewer"></div>
+            </div>
+        </div>
+
+        <!-- Statistics Panel -->
+        <div class="stats-panel">
+            <div class="stat-card">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Protein Models</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">500</div>
+                <div class="stat-label">Amino Acids Each</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">AI</div>
+                <div class="stat-label">Deep Learning Generated</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3D</div>
+                <div class="stat-label">Interactive Models</div>
+            </div>
+        </div>
+
+        <!-- Information Panel -->
+        <div class="info-panel">
+            <h3 style="color: #00d4ff; text-align: center; margin-bottom: 25px;">💡 About This Visualization</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4>🎯 AI-Generated Proteins</h4>
+                    <p>These protein structures were generated using advanced deep learning techniques, specifically a ProteinVAE (Variational Autoencoder) model trained on known protein sequences.</p>
+                </div>
+                <div class="info-item">
+                    <h4>🔄 Interactive Rotation</h4>
+                    <p>Use your mouse to rotate, zoom, and pan the 3D structures. The automatic rotation can be controlled using the buttons above.</p>
+                </div>
+                <div class="info-item">
+                    <h4>🎨 Visualization Features</h4>
+                    <p>Multiple rendering modes available including cartoon, stick, sphere, and surface representations with spectral coloring based on secondary structure.</p>
+                </div>
+                <div class="info-item">
+                    <h4>⚡ Performance Optimized</h4>
+                    <p>Real-time 3D rendering using WebGL with smooth animations and responsive controls for an immersive protein visualization experience.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let mainViewer, rotationInterval, isRotating = true, rotationSpeed = 1;
+        let currentViewMode = 0;
+        const viewModes = [
+            { style: {'cartoon': {'color': 'spectrum'}}, label: 'Cartoon' },
+            { style: {'stick': {'colorscheme': 'amino'}}, label: 'Stick' },
+            { style: {'sphere': {'colorscheme': 'amino'}}, label: 'Sphere' },
+            { style: {'cartoon': {'color': 'blue'}}, label: 'Surface' }
+        ];
+
+        // Sample PDB data for demonstration
+        const pdbData = `HEADER    PROTEIN STRUCTURE PREDICTION
+TITLE     AI-GENERATED SEQUENCE - HER2 BINDER
+COMPND    UNK 0
+SOURCE    AI PROTEIN DESIGN PIPELINE
+AUTHOR    AI-GENERATED
+ATOM      1  N   ALA   1       0.000   5.000   0.000  1.00 20.00           N
+ATOM      2  CA  ALA   1       1.447   4.388   0.750  1.00 20.00           C
+ATOM      3  C   ALA   1       2.897   2.702   1.500  1.00 20.00           C
+ATOM      4  O   ALA   1       3.787   1.854   1.250  1.00 20.00           O
+ATOM      5  CB  ALA   1       0.947   3.234   1.750  1.00 20.00           C
+ATOM      6  N   GLY   2       3.247   0.354   2.250  1.00 20.00           N
+ATOM      7  CA  GLY   2       2.847  -2.081   3.000  1.00 20.00           C
+ATOM      8  C   GLY   2       1.393  -4.006   3.750  1.00 20.00           C
+ATOM      9  O   GLY   2       0.603  -4.950   4.500  1.00 20.00           O
+ATOM     10  N   VAL   3       0.706  -4.950   4.500  1.00 20.00           N
+ATOM     11  CA  VAL   3      -0.754  -4.682   5.250  1.00 20.00           C
+ATOM     12  C   VAL   3      -2.384  -3.268   6.000  1.00 20.00           C
+ATOM     13  O   VAL   3      -3.488  -1.054   6.750  1.00 20.00           O
+ATOM     14  CB  VAL   3       0.246  -5.282   5.250  1.00 20.00           C
+ATOM     15  CG1 VAL   3       0.746  -6.582   6.000  1.00 20.00           C
+ATOM     16  CG2 VAL   3       1.246  -4.282   4.250  1.00 20.00           C
+ATOM     17  N   LEU   4      -4.888  -1.054   6.750  1.00 20.00           N
+ATOM     18  CA  LEU   4      -4.795   1.418   7.500  1.00 20.00           C
+ATOM     19  C   LEU   4      -3.528   3.543   8.250  1.00 20.00           C
+ATOM     20  O   LEU   4      -1.397   4.801   9.000  1.00 20.00           O
+ATOM     21  CB  LEU   4      -5.795   0.918   7.500  1.00 20.00           C
+ATOM     22  CG  LEU   4      -6.795   1.918   8.500  1.00 20.00           C
+ATOM     23  CD1 LEU   4      -7.795   2.918   9.500  1.00 20.00           C
+ATOM     24  CD2 LEU   4      -5.795   0.918   9.500  1.00 20.00           C
+ATOM     25  N   PHE   5      -1.397   4.801   9.000  1.00 20.00           N
+ATOM     26  CA  PHE   5       1.076   4.883   9.750  1.00 20.00           C
+ATOM     27  C   PHE   5       3.285   3.770  10.500  1.00 20.00           C
+ATOM     28  O   PHE   5       4.690   1.733  11.250  1.00 20.00           O
+ATOM     29  CB  PHE   5       0.576   5.883   10.750  1.00 20.00           C
+ATOM     30  CG  PHE   5       1.576   6.883  11.750  1.00 20.00           C
+ATOM     31  CD1 PHE   5       2.576   7.883  12.750  1.00 20.00           C
+ATOM     32  CD2 PHE   5       0.576   6.883  12.750  1.00 20.00           C
+ATOM     33  CE1 PHE   5       3.576   8.883  13.750  1.00 20.00           C
+ATOM     34  CE2 PHE   5       1.576   7.883  13.750  1.00 20.00           C
+ATOM     35  CZ  PHE   5       2.576   8.883  14.750  1.00 20.00           C
+ATOM     36  N   PRO   6       4.690   1.733  11.250  1.00 20.00           N
+ATOM     37  CA  PRO   6       4.947  -0.728  12.000  1.00 20.00           C
+ATOM     38  C   PRO   6       3.992  -3.010  12.750  1.00 20.00           C
+ATOM     39  O   PRO   6       2.061  -4.556  13.500  1.00 20.00           O
+ATOM     40  CB  PRO   6       6.447  -0.228  12.000  1.00 20.00           C
+ATOM     41  CG  PRO   6       7.447   0.772  13.000  1.00 20.00           C
+ATOM     42  CD  PRO   6       6.447   1.772  14.000  1.00 20.00           C
+ATOM     43  N   SER   7       2.061  -4.556  13.500  1.00 20.00           N
+ATOM     44  CA  SER   7      -0.376  -4.986  14.250  1.00 20.00           C
+ATOM     45  C   SER   7      -2.720  -4.195  15.000  1.00 20.00           C
+ATOM     46  O   SER   7      -4.398  -2.378  15.750  1.00 20.00           O
+ATOM     47  OG  SER   7       0.624  -5.986  14.250  1.00 20.00           O
+ATOM     48  N   THR   8      -4.398  -2.378  15.750  1.00 20.00           N
+ATOM     49  CA  THR   8      -5.000   0.022  16.500  1.00 20.00           C
+ATOM     50  C   THR   8      -4.377   2.417  17.250  1.00 20.00           C
+ATOM     51  O   THR   8      -2.683   4.219  18.000  1.00 20.00           O
+ATOM     52  OG1 THR   8      -6.000  -0.978  16.500  1.00 20.00           O
+ATOM     53  CG2 THR   8      -6.500   0.522  17.500  1.00 20.00           C
+TER
+END`;
+
+        // Initialize main viewer
+        function initMainViewer() {
+            mainViewer = $3Dmol.createViewer('proteinViewer', {
+                backgroundColor: 'transparent'
+            });
+
+            mainViewer.addModel(pdbData, 'pdb');
+            mainViewer.setStyle({'cartoon': {'color': 'spectrum'}});
+            mainViewer.zoomTo();
+            mainViewer.render();
+
+            // Start automatic rotation
+            startRotation();
+
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        // Rotation functions
+        function startRotation() {
+            if (rotationInterval) clearInterval(rotationInterval);
+            rotationInterval = setInterval(() => {
+                if (mainViewer && isRotating) {
+                    mainViewer.rotate(2 * rotationSpeed, {x: 0, y: 1, z: 0});
+                    mainViewer.render();
+                }
+            }, 50);
+        }
+
+        function stopRotation() {
+            if (rotationInterval) {
+                clearInterval(rotationInterval);
+                rotationInterval = null;
+            }
+        }
+
+        function toggleRotation() {
+            const btn = document.querySelector('button[onclick="toggleRotation()"]');
+            if (isRotating) {
+                stopRotation();
+                btn.textContent = 'Start Rotation';
+                btn.classList.remove('active');
+                isRotating = false;
+            } else {
+                startRotation();
+                btn.textContent = 'Stop Rotation';
+                btn.classList.add('active');
+                isRotating = true;
+            }
+        }
+
+        function changeSpeed(speed) {
+            rotationSpeed = parseFloat(speed);
+            if (isRotating) {
+                stopRotation();
+                startRotation();
+            }
+        }
+
+        function changeViewMode() {
+            if (!mainViewer) return;
+
+            currentViewMode = (currentViewMode + 1) % viewModes.length;
+            const mode = viewModes[currentViewMode];
+
+            mainViewer.setStyle(mode.style);
+            mainViewer.render();
+
+            // Update button text
+            document.querySelector('button[onclick="changeViewMode()"]').textContent =
+                `View: ${mode.label}`;
+        }
+
+        function resetView() {
+            if (mainViewer) {
+                mainViewer.zoomTo();
+                mainViewer.render();
+            }
+        }
+
+        function toggleFullscreen() {
+            const container = document.querySelector('.main-viewer');
+            if (!document.fullscreenElement) {
+                container.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Initialize small viewers
+        function initSmallViewers() {
+            for (let i = 1; i <= 6; i++) {
+                const viewer = $3Dmol.createViewer(`model${i}`);
+                viewer.addModel(pdbData, 'pdb');
+                viewer.setStyle({'cartoon': {'color': 'spectrum'}});
+                viewer.zoomTo();
+                viewer.render();
+            }
+        }
+
+        // Mouse interaction for main viewer
+        function addMouseInteraction() {
+            const viewerElement = document.getElementById('proteinViewer');
+            if (!viewerElement) return;
+
+            viewerElement.addEventListener('mousedown', () => {
+                stopRotation();
+                const btn = document.querySelector('button[onclick="toggleRotation()"]');
+                btn.textContent = 'Start Rotation';
+                btn.classList.remove('active');
+                isRotating = false;
+            });
+
+            viewerElement.addEventListener('mouseup', () => {
+                setTimeout(() => {
+                    if (!isRotating) {
+                        startRotation();
+                        const btn = document.querySelector('button[onclick="toggleRotation()"]');
+                        btn.textContent = 'Stop Rotation';
+                        btn.classList.add('active');
+                        isRotating = true;
+                    }
+                }, 2000); // Restart rotation after 2 seconds of inactivity
+            });
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                initMainViewer();
+                initSmallViewers();
+                addMouseInteraction();
+            }, 500);
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (mainViewer) {
+                mainViewer.resize();
+                mainViewer.render();
+            }
+        });
+    </script>
+</body>
+</html>

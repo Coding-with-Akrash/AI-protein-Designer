@@ -1,0 +1,1227 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+   <title>AI Protein Design - 3D Structure Gallery</title>
+   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+   <script src="https://3Dmol.csb.pitt.edu/build/3Dmol-min.js"></script>
+   <style>
+       body { font-family: Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+       h1 { text-align: center; color: #333; margin-bottom: 30px; }
+       .gallery {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+           gap: 20px;
+           max-width: 1400px;
+           margin: 0 auto;
+       }
+       .structure-container {
+           border: 1px solid #ddd;
+           padding: 15px;
+           border-radius: 8px;
+           background-color: white;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+       }
+       .structure-title {
+           text-align: center;
+           margin-bottom: 10px;
+           font-weight: bold;
+           color: #2c3e50;
+           font-size: 14px;
+       }
+       .viewer-container {
+           width: 100%;
+           height: 300px;
+           border: 1px solid #eee;
+           border-radius: 4px;
+       }
+   </style>
+        </head>
+        <body>
+            <h1>AI Protein Design Pipeline - 3D Structure Gallery</h1>
+            <div class="gallery">
+        
+                <div class="structure-container">
+                    <div class="structure-title">Structure 1: GEN_0001_esmfold</div>
+                    <div id="viewer_0" class="viewer-container"></div>
+                    <script>
+                        let viewer_0 = $3Dmol.createViewer($("#viewer_0"));
+                        viewer_0.addModel(`HEADER    PROTEIN STRUCTURE PREDICTION
+TITLE     GEN_0001 - AI-GENERATED SEQUENCE
+COMPND    UNK 0
+SOURCE    AI PROTEIN DESIGN PIPELINE
+AUTHOR    AI-GENERATED
+ATOM      1  N  UNK   1       0.000   5.000   0.000  1.00  0.00           C
+ATOM      2  CA  UNK   1       2.397   4.388   0.750  1.00  0.00           C
+ATOM      3  C  UNK   1       4.207   2.702   1.500  1.00  0.00           C
+ATOM      4  N  UNK   2       4.987   0.354   2.250  1.00  0.00           C
+ATOM      5  CA  UNK   2       4.546  -2.081   3.000  1.00  0.00           C
+ATOM      6  C  UNK   2       2.992  -4.006   3.750  1.00  0.00           C
+ATOM      7  N  UNK   3       0.706  -4.950   4.500  1.00  0.00           C
+ATOM      8  CA  UNK   3      -1.754  -4.682   5.250  1.00  0.00           C
+ATOM      9  C  UNK   3      -3.784  -3.268   6.000  1.00  0.00           C
+ATOM     10  N  UNK   4      -4.888  -1.054   6.750  1.00  0.00           C
+ATOM     11  CA  UNK   4      -4.795   1.418   7.500  1.00  0.00           C
+ATOM     12  C  UNK   4      -3.528   3.543   8.250  1.00  0.00           C
+ATOM     13  N  UNK   5      -1.397   4.801   9.000  1.00  0.00           C
+ATOM     14  CA  UNK   5       1.076   4.883   9.750  1.00  0.00           C
+ATOM     15  C  UNK   5       3.285   3.770  10.500  1.00  0.00           C
+ATOM     16  N  UNK   6       4.690   1.733  11.250  1.00  0.00           C
+ATOM     17  CA  UNK   6       4.947  -0.728  12.000  1.00  0.00           C
+ATOM     18  C  UNK   6       3.992  -3.010  12.750  1.00  0.00           C
+ATOM     19  N  UNK   7       2.061  -4.556  13.500  1.00  0.00           C
+ATOM     20  CA  UNK   7      -0.376  -4.986  14.250  1.00  0.00           C
+ATOM     21  C  UNK   7      -2.720  -4.195  15.000  1.00  0.00           C
+ATOM     22  N  UNK   8      -4.398  -2.378  15.750  1.00  0.00           C
+ATOM     23  CA  UNK   8      -5.000   0.022  16.500  1.00  0.00           C
+ATOM     24  C  UNK   8      -4.377   2.417  17.250  1.00  0.00           C
+ATOM     25  N  UNK   9      -2.683   4.219  18.000  1.00  0.00           C
+ATOM     26  CA  UNK   9      -0.332   4.989  18.750  1.00  0.00           C
+ATOM     27  C  UNK   9       2.101   4.537  19.500  1.00  0.00           C
+ATOM     28  N  UNK  10       4.019   2.975  20.250  1.00  0.00           C
+ATOM     29  CA  UNK  10       4.953   0.684  21.000  1.00  0.00           C
+ATOM     30  C  UNK  10       4.674  -1.775  21.750  1.00  0.00           C
+ATOM     31  N  UNK  11       3.251  -3.798  22.500  1.00  0.00           C
+ATOM     32  CA  UNK  11       1.032  -4.892  23.250  1.00  0.00           C
+ATOM     33  C  UNK  11      -1.440  -4.788  24.000  1.00  0.00           C
+ATOM     34  N  UNK  12      -3.559  -3.512  24.750  1.00  0.00           C
+ATOM     35  CA  UNK  12      -4.807  -1.376  25.500  1.00  0.00           C
+ATOM     36  C  UNK  12      -4.878   1.097  26.250  1.00  0.00           C
+ATOM     37  N  UNK  13      -3.755   3.302  27.000  1.00  0.00           C
+ATOM     38  CA  UNK  13      -1.712   4.698  27.750  1.00  0.00           C
+ATOM     39  C  UNK  13       0.749   4.944  28.500  1.00  0.00           C
+ATOM     40  N  UNK  14       3.028   3.979  29.250  1.00  0.00           C
+ATOM     41  CA  UNK  14       4.565   2.040  30.000  1.00  0.00           C
+ATOM     42  C  UNK  14       4.984  -0.398  30.750  1.00  0.00           C
+ATOM     43  N  UNK  15       4.183  -2.739  31.500  1.00  0.00           C
+ATOM     44  CA  UNK  15       2.358  -4.409  32.250  1.00  0.00           C
+ATOM     45  C  UNK  15      -0.044  -5.000  33.000  1.00  0.00           C
+ATOM     46  N  UNK  16      -2.436  -4.367  33.750  1.00  0.00           C
+ATOM     47  CA  UNK  16      -4.231  -2.664  34.500  1.00  0.00           C
+ATOM     48  C  UNK  16      -4.990  -0.310  35.250  1.00  0.00           C
+ATOM     49  N  UNK  17      -4.528   2.121  36.000  1.00  0.00           C
+ATOM     50  CA  UNK  17      -2.957   4.032  36.750  1.00  0.00           C
+ATOM     51  C  UNK  17      -0.662   4.956  37.500  1.00  0.00           C
+ATOM     52  N  UNK  18       1.795   4.667  38.250  1.00  0.00           C
+ATOM     53  CA  UNK  18       3.813   3.235  39.000  1.00  0.00           C
+ATOM     54  C  UNK  18       4.897   1.011  39.750  1.00  0.00           C
+ATOM     55  N  UNK  19       4.782  -1.461  40.500  1.00  0.00           C
+ATOM     56  CA  UNK  19       3.496  -3.574  41.250  1.00  0.00           C
+ATOM     57  C  UNK  19       1.355  -4.813  42.000  1.00  0.00           C
+ATOM     58  N  UNK  20      -1.119  -4.873  42.750  1.00  0.00           C
+ATOM     59  CA  UNK  20      -3.318  -3.740  43.500  1.00  0.00           C
+ATOM     60  C  UNK  20      -4.705  -1.692  44.250  1.00  0.00           C
+ATOM     61  N  UNK  21      -4.940   0.771  45.000  1.00  0.00           C
+ATOM     62  CA  UNK  21      -3.966   3.045  45.750  1.00  0.00           C
+ATOM     63  C  UNK  21      -2.020   4.574  46.500  1.00  0.00           C
+ATOM     64  N  UNK  22       0.420   4.982  47.250  1.00  0.00           C
+ATOM     65  CA  UNK  22       2.757   4.171  48.000  1.00  0.00           C
+ATOM     66  C  UNK  22       4.419   2.339  48.750  1.00  0.00           C
+ATOM     67  N  UNK  23       5.000  -0.066  49.500  1.00  0.00           C
+ATOM     68  CA  UNK  23       4.356  -2.455  50.250  1.00  0.00           C
+ATOM     69  C  UNK  23       2.645  -4.243  51.000  1.00  0.00           C
+ATOM     70  N  UNK  24       0.287  -4.992  51.750  1.00  0.00           C
+ATOM     71  CA  UNK  24      -2.141  -4.518  52.500  1.00  0.00           C
+ATOM     72  C  UNK  24      -4.045  -2.939  53.250  1.00  0.00           C
+ATOM     73  N  UNK  25      -4.959  -0.640  54.000  1.00  0.00           C
+ATOM     74  CA  UNK  25      -4.659   1.816  54.750  1.00  0.00           C
+ATOM     75  C  UNK  25      -3.218   3.827  55.500  1.00  0.00           C
+ATOM     76  N  UNK  26      -0.989   4.901  56.250  1.00  0.00           C
+ATOM     77  CA  UNK  26       1.482   4.775  57.000  1.00  0.00           C
+ATOM     78  C  UNK  26       3.590   3.480  57.750  1.00  0.00           C
+ATOM     79  N  UNK  27       4.819   1.333  58.500  1.00  0.00           C
+ATOM     80  CA  UNK  27       4.868  -1.140  59.250  1.00  0.00           C
+ATOM     81  C  UNK  27       3.726  -3.335  60.000  1.00  0.00           C
+ATOM     82  N  UNK  28       1.671  -4.713  60.750  1.00  0.00           C
+ATOM     83  CA  UNK  28      -0.793  -4.937  61.500  1.00  0.00           C
+ATOM     84  C  UNK  28      -3.063  -3.952  62.250  1.00  0.00           C
+ATOM     85  N  UNK  29      -4.583  -2.000  63.000  1.00  0.00           C
+ATOM     86  CA  UNK  29      -4.980   0.442  63.750  1.00  0.00           C
+ATOM     87  C  UNK  29      -4.159   2.776  64.500  1.00  0.00           C
+ATOM     88  N  UNK  30      -2.319   4.430  65.250  1.00  0.00           C
+ATOM     89  CA  UNK  30       0.089   4.999  66.000  1.00  0.00           C
+ATOM     90  C  UNK  30       2.474   4.345  66.750  1.00  0.00           C
+ATOM     91  N  UNK  31       4.255   2.627  67.500  1.00  0.00           C
+ATOM     92  CA  UNK  31       4.993   0.265  68.250  1.00  0.00           C
+ATOM     93  C  UNK  31       4.509  -2.161  69.000  1.00  0.00           C
+ATOM     94  N  UNK  32       2.921  -4.058  69.750  1.00  0.00           C
+ATOM     95  CA  UNK  32       0.618  -4.962  70.500  1.00  0.00           C
+ATOM     96  C  UNK  32      -1.837  -4.651  71.250  1.00  0.00           C
+ATOM     97  N  UNK  33      -3.841  -3.201  72.000  1.00  0.00           C
+ATOM     98  CA  UNK  33      -4.906  -0.967  72.750  1.00  0.00           C
+ATOM     99  C  UNK  33      -4.769   1.503  73.500  1.00  0.00           C
+ATOM    100  N  UNK  34      -3.464   3.605  74.250  1.00  0.00           C
+TER
+END`, 'pdb');
+                        viewer_0.setStyle({'cartoon': {'color': 'spectrum'}});
+                        viewer_0.zoomTo();
+                        viewer_0.render();
+                    </script>
+                </div>
+            
+                <div class="structure-container">
+                    <div class="structure-title">Structure 2: GEN_0002_esmfold</div>
+                    <div id="viewer_1" class="viewer-container"></div>
+                    <script>
+                        let viewer_1 = $3Dmol.createViewer($("#viewer_1"));
+                        viewer_1.addModel(`HEADER    PROTEIN STRUCTURE PREDICTION
+TITLE     GEN_0002 - AI-GENERATED SEQUENCE
+COMPND    UNK 0
+SOURCE    AI PROTEIN DESIGN PIPELINE
+AUTHOR    AI-GENERATED
+ATOM      1  N  UNK   1       0.000   5.000   0.000  1.00  0.00           C
+ATOM      2  CA  UNK   1       2.397   4.388   0.750  1.00  0.00           C
+ATOM      3  C  UNK   1       4.207   2.702   1.500  1.00  0.00           C
+ATOM      4  N  UNK   2       4.987   0.354   2.250  1.00  0.00           C
+ATOM      5  CA  UNK   2       4.546  -2.081   3.000  1.00  0.00           C
+ATOM      6  C  UNK   2       2.992  -4.006   3.750  1.00  0.00           C
+ATOM      7  N  UNK   3       0.706  -4.950   4.500  1.00  0.00           C
+ATOM      8  CA  UNK   3      -1.754  -4.682   5.250  1.00  0.00           C
+ATOM      9  C  UNK   3      -3.784  -3.268   6.000  1.00  0.00           C
+ATOM     10  N  UNK   4      -4.888  -1.054   6.750  1.00  0.00           C
+ATOM     11  CA  UNK   4      -4.795   1.418   7.500  1.00  0.00           C
+ATOM     12  C  UNK   4      -3.528   3.543   8.250  1.00  0.00           C
+ATOM     13  N  UNK   5      -1.397   4.801   9.000  1.00  0.00           C
+ATOM     14  CA  UNK   5       1.076   4.883   9.750  1.00  0.00           C
+ATOM     15  C  UNK   5       3.285   3.770  10.500  1.00  0.00           C
+ATOM     16  N  UNK   6       4.690   1.733  11.250  1.00  0.00           C
+ATOM     17  CA  UNK   6       4.947  -0.728  12.000  1.00  0.00           C
+ATOM     18  C  UNK   6       3.992  -3.010  12.750  1.00  0.00           C
+ATOM     19  N  UNK   7       2.061  -4.556  13.500  1.00  0.00           C
+ATOM     20  CA  UNK   7      -0.376  -4.986  14.250  1.00  0.00           C
+ATOM     21  C  UNK   7      -2.720  -4.195  15.000  1.00  0.00           C
+ATOM     22  N  UNK   8      -4.398  -2.378  15.750  1.00  0.00           C
+ATOM     23  CA  UNK   8      -5.000   0.022  16.500  1.00  0.00           C
+ATOM     24  C  UNK   8      -4.377   2.417  17.250  1.00  0.00           C
+ATOM     25  N  UNK   9      -2.683   4.219  18.000  1.00  0.00           C
+ATOM     26  CA  UNK   9      -0.332   4.989  18.750  1.00  0.00           C
+ATOM     27  C  UNK   9       2.101   4.537  19.500  1.00  0.00           C
+ATOM     28  N  UNK  10       4.019   2.975  20.250  1.00  0.00           C
+ATOM     29  CA  UNK  10       4.953   0.684  21.000  1.00  0.00           C
+ATOM     30  C  UNK  10       4.674  -1.775  21.750  1.00  0.00           C
+ATOM     31  N  UNK  11       3.251  -3.798  22.500  1.00  0.00           C
+ATOM     32  CA  UNK  11       1.032  -4.892  23.250  1.00  0.00           C
+ATOM     33  C  UNK  11      -1.440  -4.788  24.000  1.00  0.00           C
+ATOM     34  N  UNK  12      -3.559  -3.512  24.750  1.00  0.00           C
+ATOM     35  CA  UNK  12      -4.807  -1.376  25.500  1.00  0.00           C
+ATOM     36  C  UNK  12      -4.878   1.097  26.250  1.00  0.00           C
+ATOM     37  N  UNK  13      -3.755   3.302  27.000  1.00  0.00           C
+ATOM     38  CA  UNK  13      -1.712   4.698  27.750  1.00  0.00           C
+ATOM     39  C  UNK  13       0.749   4.944  28.500  1.00  0.00           C
+ATOM     40  N  UNK  14       3.028   3.979  29.250  1.00  0.00           C
+ATOM     41  CA  UNK  14       4.565   2.040  30.000  1.00  0.00           C
+ATOM     42  C  UNK  14       4.984  -0.398  30.750  1.00  0.00           C
+ATOM     43  N  UNK  15       4.183  -2.739  31.500  1.00  0.00           C
+ATOM     44  CA  UNK  15       2.358  -4.409  32.250  1.00  0.00           C
+ATOM     45  C  UNK  15      -0.044  -5.000  33.000  1.00  0.00           C
+ATOM     46  N  UNK  16      -2.436  -4.367  33.750  1.00  0.00           C
+ATOM     47  CA  UNK  16      -4.231  -2.664  34.500  1.00  0.00           C
+ATOM     48  C  UNK  16      -4.990  -0.310  35.250  1.00  0.00           C
+ATOM     49  N  UNK  17      -4.528   2.121  36.000  1.00  0.00           C
+ATOM     50  CA  UNK  17      -2.957   4.032  36.750  1.00  0.00           C
+ATOM     51  C  UNK  17      -0.662   4.956  37.500  1.00  0.00           C
+ATOM     52  N  UNK  18       1.795   4.667  38.250  1.00  0.00           C
+ATOM     53  CA  UNK  18       3.813   3.235  39.000  1.00  0.00           C
+ATOM     54  C  UNK  18       4.897   1.011  39.750  1.00  0.00           C
+ATOM     55  N  UNK  19       4.782  -1.461  40.500  1.00  0.00           C
+ATOM     56  CA  UNK  19       3.496  -3.574  41.250  1.00  0.00           C
+ATOM     57  C  UNK  19       1.355  -4.813  42.000  1.00  0.00           C
+ATOM     58  N  UNK  20      -1.119  -4.873  42.750  1.00  0.00           C
+ATOM     59  CA  UNK  20      -3.318  -3.740  43.500  1.00  0.00           C
+ATOM     60  C  UNK  20      -4.705  -1.692  44.250  1.00  0.00           C
+ATOM     61  N  UNK  21      -4.940   0.771  45.000  1.00  0.00           C
+ATOM     62  CA  UNK  21      -3.966   3.045  45.750  1.00  0.00           C
+ATOM     63  C  UNK  21      -2.020   4.574  46.500  1.00  0.00           C
+ATOM     64  N  UNK  22       0.420   4.982  47.250  1.00  0.00           C
+ATOM     65  CA  UNK  22       2.757   4.171  48.000  1.00  0.00           C
+ATOM     66  C  UNK  22       4.419   2.339  48.750  1.00  0.00           C
+ATOM     67  N  UNK  23       5.000  -0.066  49.500  1.00  0.00           C
+ATOM     68  CA  UNK  23       4.356  -2.455  50.250  1.00  0.00           C
+ATOM     69  C  UNK  23       2.645  -4.243  51.000  1.00  0.00           C
+ATOM     70  N  UNK  24       0.287  -4.992  51.750  1.00  0.00           C
+ATOM     71  CA  UNK  24      -2.141  -4.518  52.500  1.00  0.00           C
+ATOM     72  C  UNK  24      -4.045  -2.939  53.250  1.00  0.00           C
+ATOM     73  N  UNK  25      -4.959  -0.640  54.000  1.00  0.00           C
+ATOM     74  CA  UNK  25      -4.659   1.816  54.750  1.00  0.00           C
+ATOM     75  C  UNK  25      -3.218   3.827  55.500  1.00  0.00           C
+ATOM     76  N  UNK  26      -0.989   4.901  56.250  1.00  0.00           C
+ATOM     77  CA  UNK  26       1.482   4.775  57.000  1.00  0.00           C
+ATOM     78  C  UNK  26       3.590   3.480  57.750  1.00  0.00           C
+ATOM     79  N  UNK  27       4.819   1.333  58.500  1.00  0.00           C
+ATOM     80  CA  UNK  27       4.868  -1.140  59.250  1.00  0.00           C
+ATOM     81  C  UNK  27       3.726  -3.335  60.000  1.00  0.00           C
+ATOM     82  N  UNK  28       1.671  -4.713  60.750  1.00  0.00           C
+ATOM     83  CA  UNK  28      -0.793  -4.937  61.500  1.00  0.00           C
+ATOM     84  C  UNK  28      -3.063  -3.952  62.250  1.00  0.00           C
+ATOM     85  N  UNK  29      -4.583  -2.000  63.000  1.00  0.00           C
+ATOM     86  CA  UNK  29      -4.980   0.442  63.750  1.00  0.00           C
+ATOM     87  C  UNK  29      -4.159   2.776  64.500  1.00  0.00           C
+ATOM     88  N  UNK  30      -2.319   4.430  65.250  1.00  0.00           C
+ATOM     89  CA  UNK  30       0.089   4.999  66.000  1.00  0.00           C
+ATOM     90  C  UNK  30       2.474   4.345  66.750  1.00  0.00           C
+ATOM     91  N  UNK  31       4.255   2.627  67.500  1.00  0.00           C
+ATOM     92  CA  UNK  31       4.993   0.265  68.250  1.00  0.00           C
+ATOM     93  C  UNK  31       4.509  -2.161  69.000  1.00  0.00           C
+ATOM     94  N  UNK  32       2.921  -4.058  69.750  1.00  0.00           C
+ATOM     95  CA  UNK  32       0.618  -4.962  70.500  1.00  0.00           C
+ATOM     96  C  UNK  32      -1.837  -4.651  71.250  1.00  0.00           C
+ATOM     97  N  UNK  33      -3.841  -3.201  72.000  1.00  0.00           C
+ATOM     98  CA  UNK  33      -4.906  -0.967  72.750  1.00  0.00           C
+ATOM     99  C  UNK  33      -4.769   1.503  73.500  1.00  0.00           C
+ATOM    100  N  UNK  34      -3.464   3.605  74.250  1.00  0.00           C
+TER
+END`, 'pdb');
+                        viewer_1.setStyle({'cartoon': {'color': 'spectrum'}});
+                        viewer_1.zoomTo();
+                        viewer_1.render();
+                    </script>
+                </div>
+            
+                <div class="structure-container">
+                    <div class="structure-title">Structure 3: GEN_0003_esmfold</div>
+                    <div id="viewer_2" class="viewer-container"></div>
+                    <script>
+                        let viewer_2 = $3Dmol.createViewer($("#viewer_2"));
+                        viewer_2.addModel(`HEADER    PROTEIN STRUCTURE PREDICTION
+TITLE     GEN_0003 - AI-GENERATED SEQUENCE
+COMPND    UNK 0
+SOURCE    AI PROTEIN DESIGN PIPELINE
+AUTHOR    AI-GENERATED
+ATOM      1  N  UNK   1       0.000   5.000   0.000  1.00  0.00           C
+ATOM      2  CA  UNK   1       2.397   4.388   0.750  1.00  0.00           C
+ATOM      3  C  UNK   1       4.207   2.702   1.500  1.00  0.00           C
+ATOM      4  N  UNK   2       4.987   0.354   2.250  1.00  0.00           C
+ATOM      5  CA  UNK   2       4.546  -2.081   3.000  1.00  0.00           C
+ATOM      6  C  UNK   2       2.992  -4.006   3.750  1.00  0.00           C
+ATOM      7  N  UNK   3       0.706  -4.950   4.500  1.00  0.00           C
+ATOM      8  CA  UNK   3      -1.754  -4.682   5.250  1.00  0.00           C
+ATOM      9  C  UNK   3      -3.784  -3.268   6.000  1.00  0.00           C
+ATOM     10  N  UNK   4      -4.888  -1.054   6.750  1.00  0.00           C
+ATOM     11  CA  UNK   4      -4.795   1.418   7.500  1.00  0.00           C
+ATOM     12  C  UNK   4      -3.528   3.543   8.250  1.00  0.00           C
+ATOM     13  N  UNK   5      -1.397   4.801   9.000  1.00  0.00           C
+ATOM     14  CA  UNK   5       1.076   4.883   9.750  1.00  0.00           C
+ATOM     15  C  UNK   5       3.285   3.770  10.500  1.00  0.00           C
+ATOM     16  N  UNK   6       4.690   1.733  11.250  1.00  0.00           C
+ATOM     17  CA  UNK   6       4.947  -0.728  12.000  1.00  0.00           C
+ATOM     18  C  UNK   6       3.992  -3.010  12.750  1.00  0.00           C
+ATOM     19  N  UNK   7       2.061  -4.556  13.500  1.00  0.00           C
+ATOM     20  CA  UNK   7      -0.376  -4.986  14.250  1.00  0.00           C
+ATOM     21  C  UNK   7      -2.720  -4.195  15.000  1.00  0.00           C
+ATOM     22  N  UNK   8      -4.398  -2.378  15.750  1.00  0.00           C
+ATOM     23  CA  UNK   8      -5.000   0.022  16.500  1.00  0.00           C
+ATOM     24  C  UNK   8      -4.377   2.417  17.250  1.00  0.00           C
+ATOM     25  N  UNK   9      -2.683   4.219  18.000  1.00  0.00           C
+ATOM     26  CA  UNK   9      -0.332   4.989  18.750  1.00  0.00           C
+ATOM     27  C  UNK   9       2.101   4.537  19.500  1.00  0.00           C
+ATOM     28  N  UNK  10       4.019   2.975  20.250  1.00  0.00           C
+ATOM     29  CA  UNK  10       4.953   0.684  21.000  1.00  0.00           C
+ATOM     30  C  UNK  10       4.674  -1.775  21.750  1.00  0.00           C
+ATOM     31  N  UNK  11       3.251  -3.798  22.500  1.00  0.00           C
+ATOM     32  CA  UNK  11       1.032  -4.892  23.250  1.00  0.00           C
+ATOM     33  C  UNK  11      -1.440  -4.788  24.000  1.00  0.00           C
+ATOM     34  N  UNK  12      -3.559  -3.512  24.750  1.00  0.00           C
+ATOM     35  CA  UNK  12      -4.807  -1.376  25.500  1.00  0.00           C
+ATOM     36  C  UNK  12      -4.878   1.097  26.250  1.00  0.00           C
+ATOM     37  N  UNK  13      -3.755   3.302  27.000  1.00  0.00           C
+ATOM     38  CA  UNK  13      -1.712   4.698  27.750  1.00  0.00           C
+ATOM     39  C  UNK  13       0.749   4.944  28.500  1.00  0.00           C
+ATOM     40  N  UNK  14       3.028   3.979  29.250  1.00  0.00           C
+ATOM     41  CA  UNK  14       4.565   2.040  30.000  1.00  0.00           C
+ATOM     42  C  UNK  14       4.984  -0.398  30.750  1.00  0.00           C
+ATOM     43  N  UNK  15       4.183  -2.739  31.500  1.00  0.00           C
+ATOM     44  CA  UNK  15       2.358  -4.409  32.250  1.00  0.00           C
+ATOM     45  C  UNK  15      -0.044  -5.000  33.000  1.00  0.00           C
+ATOM     46  N  UNK  16      -2.436  -4.367  33.750  1.00  0.00           C
+ATOM     47  CA  UNK  16      -4.231  -2.664  34.500  1.00  0.00           C
+ATOM     48  C  UNK  16      -4.990  -0.310  35.250  1.00  0.00           C
+ATOM     49  N  UNK  17      -4.528   2.121  36.000  1.00  0.00           C
+ATOM     50  CA  UNK  17      -2.957   4.032  36.750  1.00  0.00           C
+ATOM     51  C  UNK  17      -0.662   4.956  37.500  1.00  0.00           C
+ATOM     52  N  UNK  18       1.795   4.667  38.250  1.00  0.00           C
+ATOM     53  CA  UNK  18       3.813   3.235  39.000  1.00  0.00           C
+ATOM     54  C  UNK  18       4.897   1.011  39.750  1.00  0.00           C
+ATOM     55  N  UNK  19       4.782  -1.461  40.500  1.00  0.00           C
+ATOM     56  CA  UNK  19       3.496  -3.574  41.250  1.00  0.00           C
+ATOM     57  C  UNK  19       1.355  -4.813  42.000  1.00  0.00           C
+ATOM     58  N  UNK  20      -1.119  -4.873  42.750  1.00  0.00           C
+ATOM     59  CA  UNK  20      -3.318  -3.740  43.500  1.00  0.00           C
+ATOM     60  C  UNK  20      -4.705  -1.692  44.250  1.00  0.00           C
+ATOM     61  N  UNK  21      -4.940   0.771  45.000  1.00  0.00           C
+ATOM     62  CA  UNK  21      -3.966   3.045  45.750  1.00  0.00           C
+ATOM     63  C  UNK  21      -2.020   4.574  46.500  1.00  0.00           C
+ATOM     64  N  UNK  22       0.420   4.982  47.250  1.00  0.00           C
+ATOM     65  CA  UNK  22       2.757   4.171  48.000  1.00  0.00           C
+ATOM     66  C  UNK  22       4.419   2.339  48.750  1.00  0.00           C
+ATOM     67  N  UNK  23       5.000  -0.066  49.500  1.00  0.00           C
+ATOM     68  CA  UNK  23       4.356  -2.455  50.250  1.00  0.00           C
+ATOM     69  C  UNK  23       2.645  -4.243  51.000  1.00  0.00           C
+ATOM     70  N  UNK  24       0.287  -4.992  51.750  1.00  0.00           C
+ATOM     71  CA  UNK  24      -2.141  -4.518  52.500  1.00  0.00           C
+ATOM     72  C  UNK  24      -4.045  -2.939  53.250  1.00  0.00           C
+ATOM     73  N  UNK  25      -4.959  -0.640  54.000  1.00  0.00           C
+ATOM     74  CA  UNK  25      -4.659   1.816  54.750  1.00  0.00           C
+ATOM     75  C  UNK  25      -3.218   3.827  55.500  1.00  0.00           C
+ATOM     76  N  UNK  26      -0.989   4.901  56.250  1.00  0.00           C
+ATOM     77  CA  UNK  26       1.482   4.775  57.000  1.00  0.00           C
+ATOM     78  C  UNK  26       3.590   3.480  57.750  1.00  0.00           C
+ATOM     79  N  UNK  27       4.819   1.333  58.500  1.00  0.00           C
+ATOM     80  CA  UNK  27       4.868  -1.140  59.250  1.00  0.00           C
+ATOM     81  C  UNK  27       3.726  -3.335  60.000  1.00  0.00           C
+ATOM     82  N  UNK  28       1.671  -4.713  60.750  1.00  0.00           C
+ATOM     83  CA  UNK  28      -0.793  -4.937  61.500  1.00  0.00           C
+ATOM     84  C  UNK  28      -3.063  -3.952  62.250  1.00  0.00           C
+ATOM     85  N  UNK  29      -4.583  -2.000  63.000  1.00  0.00           C
+ATOM     86  CA  UNK  29      -4.980   0.442  63.750  1.00  0.00           C
+ATOM     87  C  UNK  29      -4.159   2.776  64.500  1.00  0.00           C
+ATOM     88  N  UNK  30      -2.319   4.430  65.250  1.00  0.00           C
+ATOM     89  CA  UNK  30       0.089   4.999  66.000  1.00  0.00           C
+ATOM     90  C  UNK  30       2.474   4.345  66.750  1.00  0.00           C
+ATOM     91  N  UNK  31       4.255   2.627  67.500  1.00  0.00           C
+ATOM     92  CA  UNK  31       4.993   0.265  68.250  1.00  0.00           C
+ATOM     93  C  UNK  31       4.509  -2.161  69.000  1.00  0.00           C
+ATOM     94  N  UNK  32       2.921  -4.058  69.750  1.00  0.00           C
+ATOM     95  CA  UNK  32       0.618  -4.962  70.500  1.00  0.00           C
+ATOM     96  C  UNK  32      -1.837  -4.651  71.250  1.00  0.00           C
+ATOM     97  N  UNK  33      -3.841  -3.201  72.000  1.00  0.00           C
+ATOM     98  CA  UNK  33      -4.906  -0.967  72.750  1.00  0.00           C
+ATOM     99  C  UNK  33      -4.769   1.503  73.500  1.00  0.00           C
+ATOM    100  N  UNK  34      -3.464   3.605  74.250  1.00  0.00           C
+TER
+END`, 'pdb');
+                        viewer_2.setStyle({'cartoon': {'color': 'spectrum'}});
+                        viewer_2.zoomTo();
+                        viewer_2.render();
+                    </script>
+                </div>
+            
+                <div class="structure-container">
+                    <div class="structure-title">Structure 4: GEN_0004_esmfold</div>
+                    <div id="viewer_3" class="viewer-container"></div>
+                    <script>
+                        let viewer_3 = $3Dmol.createViewer($("#viewer_3"));
+                        viewer_3.addModel(`HEADER    PROTEIN STRUCTURE PREDICTION
+TITLE     GEN_0004 - AI-GENERATED SEQUENCE
+COMPND    UNK 0
+SOURCE    AI PROTEIN DESIGN PIPELINE
+AUTHOR    AI-GENERATED
+ATOM      1  N  UNK   1       0.000   5.000   0.000  1.00  0.00           C
+ATOM      2  CA  UNK   1       2.397   4.388   0.750  1.00  0.00           C
+ATOM      3  C  UNK   1       4.207   2.702   1.500  1.00  0.00           C
+ATOM      4  N  UNK   2       4.987   0.354   2.250  1.00  0.00           C
+ATOM      5  CA  UNK   2       4.546  -2.081   3.000  1.00  0.00           C
+ATOM      6  C  UNK   2       2.992  -4.006   3.750  1.00  0.00           C
+ATOM      7  N  UNK   3       0.706  -4.950   4.500  1.00  0.00           C
+ATOM      8  CA  UNK   3      -1.754  -4.682   5.250  1.00  0.00           C
+ATOM      9  C  UNK   3      -3.784  -3.268   6.000  1.00  0.00           C
+ATOM     10  N  UNK   4      -4.888  -1.054   6.750  1.00  0.00           C
+ATOM     11  CA  UNK   4      -4.795   1.418   7.500  1.00  0.00           C
+ATOM     12  C  UNK   4      -3.528   3.543   8.250  1.00  0.00           C
+ATOM     13  N  UNK   5      -1.397   4.801   9.000  1.00  0.00           C
+ATOM     14  CA  UNK   5       1.076   4.883   9.750  1.00  0.00           C
+ATOM     15  C  UNK   5       3.285   3.770  10.500  1.00  0.00           C
+ATOM     16  N  UNK   6       4.690   1.733  11.250  1.00  0.00           C
+ATOM     17  CA  UNK   6       4.947  -0.728  12.000  1.00  0.00           C
+ATOM     18  C  UNK   6       3.992  -3.010  12.750  1.00  0.00           C
+ATOM     19  N  UNK   7       2.061  -4.556  13.500  1.00  0.00           C
+ATOM     20  CA  UNK   7      -0.376  -4.986  14.250  1.00  0.00           C
+ATOM     21  C  UNK   7      -2.720  -4.195  15.000  1.00  0.00           C
+ATOM     22  N  UNK   8      -4.398  -2.378  15.750  1.00  0.00           C
+ATOM     23  CA  UNK   8      -5.000   0.022  16.500  1.00  0.00           C
+ATOM     24  C  UNK   8      -4.377   2.417  17.250  1.00  0.00           C
+ATOM     25  N  UNK   9      -2.683   4.219  18.000  1.00  0.00           C
+ATOM     26  CA  UNK   9      -0.332   4.989  18.750  1.00  0.00           C
+ATOM     27  C  UNK   9       2.101   4.537  19.500  1.00  0.00           C
+ATOM     28  N  UNK  10       4.019   2.975  20.250  1.00  0.00           C
+ATOM     29  CA  UNK  10       4.953   0.684  21.000  1.00  0.00           C
+ATOM     30  C  UNK  10       4.674  -1.775  21.750  1.00  0.00           C
+ATOM     31  N  UNK  11       3.251  -3.798  22.500  1.00  0.00           C
+ATOM     32  CA  UNK  11       1.032  -4.892  23.250  1.00  0.00           C
+ATOM     33  C  UNK  11      -1.440  -4.788  24.000  1.00  0.00           C
+ATOM     34  N  UNK  12      -3.559  -3.512  24.750  1.00  0.00           C
+ATOM     35  CA  UNK  12      -4.807  -1.376  25.500  1.00  0.00           C
+ATOM     36  C  UNK  12      -4.878   1.097  26.250  1.00  0.00           C
+ATOM     37  N  UNK  13      -3.755   3.302  27.000  1.00  0.00           C
+ATOM     38  CA  UNK  13      -1.712   4.698  27.750  1.00  0.00           C
+ATOM     39  C  UNK  13       0.749   4.944  28.500  1.00  0.00           C
+ATOM     40  N  UNK  14       3.028   3.979  29.250  1.00  0.00           C
+ATOM     41  CA  UNK  14       4.565   2.040  30.000  1.00  0.00           C
+ATOM     42  C  UNK  14       4.984  -0.398  30.750  1.00  0.00           C
+ATOM     43  N  UNK  15       4.183  -2.739  31.500  1.00  0.00           C
+ATOM     44  CA  UNK  15       2.358  -4.409  32.250  1.00  0.00           C
+ATOM     45  C  UNK  15      -0.044  -5.000  33.000  1.00  0.00           C
+ATOM     46  N  UNK  16      -2.436  -4.367  33.750  1.00  0.00           C
+ATOM     47  CA  UNK  16      -4.231  -2.664  34.500  1.00  0.00           C
+ATOM     48  C  UNK  16      -4.990  -0.310  35.250  1.00  0.00           C
+ATOM     49  N  UNK  17      -4.528   2.121  36.000  1.00  0.00           C
+ATOM     50  CA  UNK  17      -2.957   4.032  36.750  1.00  0.00           C
+ATOM     51  C  UNK  17      -0.662   4.956  37.500  1.00  0.00           C
+ATOM     52  N  UNK  18       1.795   4.667  38.250  1.00  0.00           C
+ATOM     53  CA  UNK  18       3.813   3.235  39.000  1.00  0.00           C
+ATOM     54  C  UNK  18       4.897   1.011  39.750  1.00  0.00           C
+ATOM     55  N  UNK  19       4.782  -1.461  40.500  1.00  0.00           C
+ATOM     56  CA  UNK  19       3.496  -3.574  41.250  1.00  0.00           C
+ATOM     57  C  UNK  19       1.355  -4.813  42.000  1.00  0.00           C
+ATOM     58  N  UNK  20      -1.119  -4.873  42.750  1.00  0.00           C
+ATOM     59  CA  UNK  20      -3.318  -3.740  43.500  1.00  0.00           C
+ATOM     60  C  UNK  20      -4.705  -1.692  44.250  1.00  0.00           C
+ATOM     61  N  UNK  21      -4.940   0.771  45.000  1.00  0.00           C
+ATOM     62  CA  UNK  21      -3.966   3.045  45.750  1.00  0.00           C
+ATOM     63  C  UNK  21      -2.020   4.574  46.500  1.00  0.00           C
+ATOM     64  N  UNK  22       0.420   4.982  47.250  1.00  0.00           C
+ATOM     65  CA  UNK  22       2.757   4.171  48.000  1.00  0.00           C
+ATOM     66  C  UNK  22       4.419   2.339  48.750  1.00  0.00           C
+ATOM     67  N  UNK  23       5.000  -0.066  49.500  1.00  0.00           C
+ATOM     68  CA  UNK  23       4.356  -2.455  50.250  1.00  0.00           C
+ATOM     69  C  UNK  23       2.645  -4.243  51.000  1.00  0.00           C
+ATOM     70  N  UNK  24       0.287  -4.992  51.750  1.00  0.00           C
+ATOM     71  CA  UNK  24      -2.141  -4.518  52.500  1.00  0.00           C
+ATOM     72  C  UNK  24      -4.045  -2.939  53.250  1.00  0.00           C
+ATOM     73  N  UNK  25      -4.959  -0.640  54.000  1.00  0.00           C
+ATOM     74  CA  UNK  25      -4.659   1.816  54.750  1.00  0.00           C
+ATOM     75  C  UNK  25      -3.218   3.827  55.500  1.00  0.00           C
+ATOM     76  N  UNK  26      -0.989   4.901  56.250  1.00  0.00           C
+ATOM     77  CA  UNK  26       1.482   4.775  57.000  1.00  0.00           C
+ATOM     78  C  UNK  26       3.590   3.480  57.750  1.00  0.00           C
+ATOM     79  N  UNK  27       4.819   1.333  58.500  1.00  0.00           C
+ATOM     80  CA  UNK  27       4.868  -1.140  59.250  1.00  0.00           C
+ATOM     81  C  UNK  27       3.726  -3.335  60.000  1.00  0.00           C
+ATOM     82  N  UNK  28       1.671  -4.713  60.750  1.00  0.00           C
+ATOM     83  CA  UNK  28      -0.793  -4.937  61.500  1.00  0.00           C
+ATOM     84  C  UNK  28      -3.063  -3.952  62.250  1.00  0.00           C
+ATOM     85  N  UNK  29      -4.583  -2.000  63.000  1.00  0.00           C
+ATOM     86  CA  UNK  29      -4.980   0.442  63.750  1.00  0.00           C
+ATOM     87  C  UNK  29      -4.159   2.776  64.500  1.00  0.00           C
+ATOM     88  N  UNK  30      -2.319   4.430  65.250  1.00  0.00           C
+ATOM     89  CA  UNK  30       0.089   4.999  66.000  1.00  0.00           C
+ATOM     90  C  UNK  30       2.474   4.345  66.750  1.00  0.00           C
+ATOM     91  N  UNK  31       4.255   2.627  67.500  1.00  0.00           C
+ATOM     92  CA  UNK  31       4.993   0.265  68.250  1.00  0.00           C
+ATOM     93  C  UNK  31       4.509  -2.161  69.000  1.00  0.00           C
+ATOM     94  N  UNK  32       2.921  -4.058  69.750  1.00  0.00           C
+ATOM     95  CA  UNK  32       0.618  -4.962  70.500  1.00  0.00           C
+ATOM     96  C  UNK  32      -1.837  -4.651  71.250  1.00  0.00           C
+ATOM     97  N  UNK  33      -3.841  -3.201  72.000  1.00  0.00           C
+ATOM     98  CA  UNK  33      -4.906  -0.967  72.750  1.00  0.00           C
+ATOM     99  C  UNK  33      -4.769   1.503  73.500  1.00  0.00           C
+ATOM    100  N  UNK  34      -3.464   3.605  74.250  1.00  0.00           C
+TER
+END`, 'pdb');
+                        viewer_3.setStyle({'cartoon': {'color': 'spectrum'}});
+                        viewer_3.zoomTo();
+                        viewer_3.render();
+                    </script>
+                </div>
+            
+                <div class="structure-container">
+                    <div class="structure-title">Structure 5: GEN_0005_esmfold</div>
+                    <div id="viewer_4" class="viewer-container"></div>
+                    <script>
+                        let viewer_4 = $3Dmol.createViewer($("#viewer_4"));
+                        viewer_4.addModel(`HEADER    PROTEIN STRUCTURE PREDICTION
+TITLE     GEN_0005 - AI-GENERATED SEQUENCE
+COMPND    UNK 0
+SOURCE    AI PROTEIN DESIGN PIPELINE
+AUTHOR    AI-GENERATED
+ATOM      1  N  UNK   1       0.000   5.000   0.000  1.00  0.00           C
+ATOM      2  CA  UNK   1       2.397   4.388   0.750  1.00  0.00           C
+ATOM      3  C  UNK   1       4.207   2.702   1.500  1.00  0.00           C
+ATOM      4  N  UNK   2       4.987   0.354   2.250  1.00  0.00           C
+ATOM      5  CA  UNK   2       4.546  -2.081   3.000  1.00  0.00           C
+ATOM      6  C  UNK   2       2.992  -4.006   3.750  1.00  0.00           C
+ATOM      7  N  UNK   3       0.706  -4.950   4.500  1.00  0.00           C
+ATOM      8  CA  UNK   3      -1.754  -4.682   5.250  1.00  0.00           C
+ATOM      9  C  UNK   3      -3.784  -3.268   6.000  1.00  0.00           C
+ATOM     10  N  UNK   4      -4.888  -1.054   6.750  1.00  0.00           C
+ATOM     11  CA  UNK   4      -4.795   1.418   7.500  1.00  0.00           C
+ATOM     12  C  UNK   4      -3.528   3.543   8.250  1.00  0.00           C
+ATOM     13  N  UNK   5      -1.397   4.801   9.000  1.00  0.00           C
+ATOM     14  CA  UNK   5       1.076   4.883   9.750  1.00  0.00           C
+ATOM     15  C  UNK   5       3.285   3.770  10.500  1.00  0.00           C
+ATOM     16  N  UNK   6       4.690   1.733  11.250  1.00  0.00           C
+ATOM     17  CA  UNK   6       4.947  -0.728  12.000  1.00  0.00           C
+ATOM     18  C  UNK   6       3.992  -3.010  12.750  1.00  0.00           C
+ATOM     19  N  UNK   7       2.061  -4.556  13.500  1.00  0.00           C
+ATOM     20  CA  UNK   7      -0.376  -4.986  14.250  1.00  0.00           C
+ATOM     21  C  UNK   7      -2.720  -4.195  15.000  1.00  0.00           C
+ATOM     22  N  UNK   8      -4.398  -2.378  15.750  1.00  0.00           C
+ATOM     23  CA  UNK   8      -5.000   0.022  16.500  1.00  0.00           C
+ATOM     24  C  UNK   8      -4.377   2.417  17.250  1.00  0.00           C
+ATOM     25  N  UNK   9      -2.683   4.219  18.000  1.00  0.00           C
+ATOM     26  CA  UNK   9      -0.332   4.989  18.750  1.00  0.00           C
+ATOM     27  C  UNK   9       2.101   4.537  19.500  1.00  0.00           C
+ATOM     28  N  UNK  10       4.019   2.975  20.250  1.00  0.00           C
+ATOM     29  CA  UNK  10       4.953   0.684  21.000  1.00  0.00           C
+ATOM     30  C  UNK  10       4.674  -1.775  21.750  1.00  0.00           C
+ATOM     31  N  UNK  11       3.251  -3.798  22.500  1.00  0.00           C
+ATOM     32  CA  UNK  11       1.032  -4.892  23.250  1.00  0.00           C
+ATOM     33  C  UNK  11      -1.440  -4.788  24.000  1.00  0.00           C
+ATOM     34  N  UNK  12      -3.559  -3.512  24.750  1.00  0.00           C
+ATOM     35  CA  UNK  12      -4.807  -1.376  25.500  1.00  0.00           C
+ATOM     36  C  UNK  12      -4.878   1.097  26.250  1.00  0.00           C
+ATOM     37  N  UNK  13      -3.755   3.302  27.000  1.00  0.00           C
+ATOM     38  CA  UNK  13      -1.712   4.698  27.750  1.00  0.00           C
+ATOM     39  C  UNK  13       0.749   4.944  28.500  1.00  0.00           C
+ATOM     40  N  UNK  14       3.028   3.979  29.250  1.00  0.00           C
+ATOM     41  CA  UNK  14       4.565   2.040  30.000  1.00  0.00           C
+ATOM     42  C  UNK  14       4.984  -0.398  30.750  1.00  0.00           C
+ATOM     43  N  UNK  15       4.183  -2.739  31.500  1.00  0.00           C
+ATOM     44  CA  UNK  15       2.358  -4.409  32.250  1.00  0.00           C
+ATOM     45  C  UNK  15      -0.044  -5.000  33.000  1.00  0.00           C
+ATOM     46  N  UNK  16      -2.436  -4.367  33.750  1.00  0.00           C
+ATOM     47  CA  UNK  16      -4.231  -2.664  34.500  1.00  0.00           C
+ATOM     48  C  UNK  16      -4.990  -0.310  35.250  1.00  0.00           C
+ATOM     49  N  UNK  17      -4.528   2.121  36.000  1.00  0.00           C
+ATOM     50  CA  UNK  17      -2.957   4.032  36.750  1.00  0.00           C
+ATOM     51  C  UNK  17      -0.662   4.956  37.500  1.00  0.00           C
+ATOM     52  N  UNK  18       1.795   4.667  38.250  1.00  0.00           C
+ATOM     53  CA  UNK  18       3.813   3.235  39.000  1.00  0.00           C
+ATOM     54  C  UNK  18       4.897   1.011  39.750  1.00  0.00           C
+ATOM     55  N  UNK  19       4.782  -1.461  40.500  1.00  0.00           C
+ATOM     56  CA  UNK  19       3.496  -3.574  41.250  1.00  0.00           C
+ATOM     57  C  UNK  19       1.355  -4.813  42.000  1.00  0.00           C
+ATOM     58  N  UNK  20      -1.119  -4.873  42.750  1.00  0.00           C
+ATOM     59  CA  UNK  20      -3.318  -3.740  43.500  1.00  0.00           C
+ATOM     60  C  UNK  20      -4.705  -1.692  44.250  1.00  0.00           C
+ATOM     61  N  UNK  21      -4.940   0.771  45.000  1.00  0.00           C
+ATOM     62  CA  UNK  21      -3.966   3.045  45.750  1.00  0.00           C
+ATOM     63  C  UNK  21      -2.020   4.574  46.500  1.00  0.00           C
+ATOM     64  N  UNK  22       0.420   4.982  47.250  1.00  0.00           C
+ATOM     65  CA  UNK  22       2.757   4.171  48.000  1.00  0.00           C
+ATOM     66  C  UNK  22       4.419   2.339  48.750  1.00  0.00           C
+ATOM     67  N  UNK  23       5.000  -0.066  49.500  1.00  0.00           C
+ATOM     68  CA  UNK  23       4.356  -2.455  50.250  1.00  0.00           C
+ATOM     69  C  UNK  23       2.645  -4.243  51.000  1.00  0.00           C
+ATOM     70  N  UNK  24       0.287  -4.992  51.750  1.00  0.00           C
+ATOM     71  CA  UNK  24      -2.141  -4.518  52.500  1.00  0.00           C
+ATOM     72  C  UNK  24      -4.045  -2.939  53.250  1.00  0.00           C
+ATOM     73  N  UNK  25      -4.959  -0.640  54.000  1.00  0.00           C
+ATOM     74  CA  UNK  25      -4.659   1.816  54.750  1.00  0.00           C
+ATOM     75  C  UNK  25      -3.218   3.827  55.500  1.00  0.00           C
+ATOM     76  N  UNK  26      -0.989   4.901  56.250  1.00  0.00           C
+ATOM     77  CA  UNK  26       1.482   4.775  57.000  1.00  0.00           C
+ATOM     78  C  UNK  26       3.590   3.480  57.750  1.00  0.00           C
+ATOM     79  N  UNK  27       4.819   1.333  58.500  1.00  0.00           C
+ATOM     80  CA  UNK  27       4.868  -1.140  59.250  1.00  0.00           C
+ATOM     81  C  UNK  27       3.726  -3.335  60.000  1.00  0.00           C
+ATOM     82  N  UNK  28       1.671  -4.713  60.750  1.00  0.00           C
+ATOM     83  CA  UNK  28      -0.793  -4.937  61.500  1.00  0.00           C
+ATOM     84  C  UNK  28      -3.063  -3.952  62.250  1.00  0.00           C
+ATOM     85  N  UNK  29      -4.583  -2.000  63.000  1.00  0.00           C
+ATOM     86  CA  UNK  29      -4.980   0.442  63.750  1.00  0.00           C
+ATOM     87  C  UNK  29      -4.159   2.776  64.500  1.00  0.00           C
+ATOM     88  N  UNK  30      -2.319   4.430  65.250  1.00  0.00           C
+ATOM     89  CA  UNK  30       0.089   4.999  66.000  1.00  0.00           C
+ATOM     90  C  UNK  30       2.474   4.345  66.750  1.00  0.00           C
+ATOM     91  N  UNK  31       4.255   2.627  67.500  1.00  0.00           C
+ATOM     92  CA  UNK  31       4.993   0.265  68.250  1.00  0.00           C
+ATOM     93  C  UNK  31       4.509  -2.161  69.000  1.00  0.00           C
+ATOM     94  N  UNK  32       2.921  -4.058  69.750  1.00  0.00           C
+ATOM     95  CA  UNK  32       0.618  -4.962  70.500  1.00  0.00           C
+ATOM     96  C  UNK  32      -1.837  -4.651  71.250  1.00  0.00           C
+ATOM     97  N  UNK  33      -3.841  -3.201  72.000  1.00  0.00           C
+ATOM     98  CA  UNK  33      -4.906  -0.967  72.750  1.00  0.00           C
+ATOM     99  C  UNK  33      -4.769   1.503  73.500  1.00  0.00           C
+ATOM    100  N  UNK  34      -3.464   3.605  74.250  1.00  0.00           C
+TER
+END`, 'pdb');
+                        viewer_4.setStyle({'cartoon': {'color': 'spectrum'}});
+                        viewer_4.zoomTo();
+                        viewer_4.render();
+                    </script>
+                </div>
+            
+                <div class="structure-container">
+                    <div class="structure-title">Structure 6: GEN_0006_esmfold</div>
+                    <div id="viewer_5" class="viewer-container"></div>
+                    <script>
+                        let viewer_5 = $3Dmol.createViewer($("#viewer_5"));
+                        viewer_5.addModel(`HEADER    PROTEIN STRUCTURE PREDICTION
+TITLE     GEN_0006 - AI-GENERATED SEQUENCE
+COMPND    UNK 0
+SOURCE    AI PROTEIN DESIGN PIPELINE
+AUTHOR    AI-GENERATED
+ATOM      1  N  UNK   1       0.000   5.000   0.000  1.00  0.00           C
+ATOM      2  CA  UNK   1       2.397   4.388   0.750  1.00  0.00           C
+ATOM      3  C  UNK   1       4.207   2.702   1.500  1.00  0.00           C
+ATOM      4  N  UNK   2       4.987   0.354   2.250  1.00  0.00           C
+ATOM      5  CA  UNK   2       4.546  -2.081   3.000  1.00  0.00           C
+ATOM      6  C  UNK   2       2.992  -4.006   3.750  1.00  0.00           C
+ATOM      7  N  UNK   3       0.706  -4.950   4.500  1.00  0.00           C
+ATOM      8  CA  UNK   3      -1.754  -4.682   5.250  1.00  0.00           C
+ATOM      9  C  UNK   3      -3.784  -3.268   6.000  1.00  0.00           C
+ATOM     10  N  UNK   4      -4.888  -1.054   6.750  1.00  0.00           C
+ATOM     11  CA  UNK   4      -4.795   1.418   7.500  1.00  0.00           C
+ATOM     12  C  UNK   4      -3.528   3.543   8.250  1.00  0.00           C
+ATOM     13  N  UNK   5      -1.397   4.801   9.000  1.00  0.00           C
+ATOM     14  CA  UNK   5       1.076   4.883   9.750  1.00  0.00           C
+ATOM     15  C  UNK   5       3.285   3.770  10.500  1.00  0.00           C
+ATOM     16  N  UNK   6       4.690   1.733  11.250  1.00  0.00           C
+ATOM     17  CA  UNK   6       4.947  -0.728  12.000  1.00  0.00           C
+ATOM     18  C  UNK   6       3.992  -3.010  12.750  1.00  0.00           C
+ATOM     19  N  UNK   7       2.061  -4.556  13.500  1.00  0.00           C
+ATOM     20  CA  UNK   7      -0.376  -4.986  14.250  1.00  0.00           C
+ATOM     21  C  UNK   7      -2.720  -4.195  15.000  1.00  0.00           C
+ATOM     22  N  UNK   8      -4.398  -2.378  15.750  1.00  0.00           C
+ATOM     23  CA  UNK   8      -5.000   0.022  16.500  1.00  0.00           C
+ATOM     24  C  UNK   8      -4.377   2.417  17.250  1.00  0.00           C
+ATOM     25  N  UNK   9      -2.683   4.219  18.000  1.00  0.00           C
+ATOM     26  CA  UNK   9      -0.332   4.989  18.750  1.00  0.00           C
+ATOM     27  C  UNK   9       2.101   4.537  19.500  1.00  0.00           C
+ATOM     28  N  UNK  10       4.019   2.975  20.250  1.00  0.00           C
+ATOM     29  CA  UNK  10       4.953   0.684  21.000  1.00  0.00           C
+ATOM     30  C  UNK  10       4.674  -1.775  21.750  1.00  0.00           C
+ATOM     31  N  UNK  11       3.251  -3.798  22.500  1.00  0.00           C
+ATOM     32  CA  UNK  11       1.032  -4.892  23.250  1.00  0.00           C
+ATOM     33  C  UNK  11      -1.440  -4.788  24.000  1.00  0.00           C
+ATOM     34  N  UNK  12      -3.559  -3.512  24.750  1.00  0.00           C
+ATOM     35  CA  UNK  12      -4.807  -1.376  25.500  1.00  0.00           C
+ATOM     36  C  UNK  12      -4.878   1.097  26.250  1.00  0.00           C
+ATOM     37  N  UNK  13      -3.755   3.302  27.000  1.00  0.00           C
+ATOM     38  CA  UNK  13      -1.712   4.698  27.750  1.00  0.00           C
+ATOM     39  C  UNK  13       0.749   4.944  28.500  1.00  0.00           C
+ATOM     40  N  UNK  14       3.028   3.979  29.250  1.00  0.00           C
+ATOM     41  CA  UNK  14       4.565   2.040  30.000  1.00  0.00           C
+ATOM     42  C  UNK  14       4.984  -0.398  30.750  1.00  0.00           C
+ATOM     43  N  UNK  15       4.183  -2.739  31.500  1.00  0.00           C
+ATOM     44  CA  UNK  15       2.358  -4.409  32.250  1.00  0.00           C
+ATOM     45  C  UNK  15      -0.044  -5.000  33.000  1.00  0.00           C
+ATOM     46  N  UNK  16      -2.436  -4.367  33.750  1.00  0.00           C
+ATOM     47  CA  UNK  16      -4.231  -2.664  34.500  1.00  0.00           C
+ATOM     48  C  UNK  16      -4.990  -0.310  35.250  1.00  0.00           C
+ATOM     49  N  UNK  17      -4.528   2.121  36.000  1.00  0.00           C
+ATOM     50  CA  UNK  17      -2.957   4.032  36.750  1.00  0.00           C
+ATOM     51  C  UNK  17      -0.662   4.956  37.500  1.00  0.00           C
+ATOM     52  N  UNK  18       1.795   4.667  38.250  1.00  0.00           C
+ATOM     53  CA  UNK  18       3.813   3.235  39.000  1.00  0.00           C
+ATOM     54  C  UNK  18       4.897   1.011  39.750  1.00  0.00           C
+ATOM     55  N  UNK  19       4.782  -1.461  40.500  1.00  0.00           C
+ATOM     56  CA  UNK  19       3.496  -3.574  41.250  1.00  0.00           C
+ATOM     57  C  UNK  19       1.355  -4.813  42.000  1.00  0.00           C
+ATOM     58  N  UNK  20      -1.119  -4.873  42.750  1.00  0.00           C
+ATOM     59  CA  UNK  20      -3.318  -3.740  43.500  1.00  0.00           C
+ATOM     60  C  UNK  20      -4.705  -1.692  44.250  1.00  0.00           C
+ATOM     61  N  UNK  21      -4.940   0.771  45.000  1.00  0.00           C
+ATOM     62  CA  UNK  21      -3.966   3.045  45.750  1.00  0.00           C
+ATOM     63  C  UNK  21      -2.020   4.574  46.500  1.00  0.00           C
+ATOM     64  N  UNK  22       0.420   4.982  47.250  1.00  0.00           C
+ATOM     65  CA  UNK  22       2.757   4.171  48.000  1.00  0.00           C
+ATOM     66  C  UNK  22       4.419   2.339  48.750  1.00  0.00           C
+ATOM     67  N  UNK  23       5.000  -0.066  49.500  1.00  0.00           C
+ATOM     68  CA  UNK  23       4.356  -2.455  50.250  1.00  0.00           C
+ATOM     69  C  UNK  23       2.645  -4.243  51.000  1.00  0.00           C
+ATOM     70  N  UNK  24       0.287  -4.992  51.750  1.00  0.00           C
+ATOM     71  CA  UNK  24      -2.141  -4.518  52.500  1.00  0.00           C
+ATOM     72  C  UNK  24      -4.045  -2.939  53.250  1.00  0.00           C
+ATOM     73  N  UNK  25      -4.959  -0.640  54.000  1.00  0.00           C
+ATOM     74  CA  UNK  25      -4.659   1.816  54.750  1.00  0.00           C
+ATOM     75  C  UNK  25      -3.218   3.827  55.500  1.00  0.00           C
+ATOM     76  N  UNK  26      -0.989   4.901  56.250  1.00  0.00           C
+ATOM     77  CA  UNK  26       1.482   4.775  57.000  1.00  0.00           C
+ATOM     78  C  UNK  26       3.590   3.480  57.750  1.00  0.00           C
+ATOM     79  N  UNK  27       4.819   1.333  58.500  1.00  0.00           C
+ATOM     80  CA  UNK  27       4.868  -1.140  59.250  1.00  0.00           C
+ATOM     81  C  UNK  27       3.726  -3.335  60.000  1.00  0.00           C
+ATOM     82  N  UNK  28       1.671  -4.713  60.750  1.00  0.00           C
+ATOM     83  CA  UNK  28      -0.793  -4.937  61.500  1.00  0.00           C
+ATOM     84  C  UNK  28      -3.063  -3.952  62.250  1.00  0.00           C
+ATOM     85  N  UNK  29      -4.583  -2.000  63.000  1.00  0.00           C
+ATOM     86  CA  UNK  29      -4.980   0.442  63.750  1.00  0.00           C
+ATOM     87  C  UNK  29      -4.159   2.776  64.500  1.00  0.00           C
+ATOM     88  N  UNK  30      -2.319   4.430  65.250  1.00  0.00           C
+ATOM     89  CA  UNK  30       0.089   4.999  66.000  1.00  0.00           C
+ATOM     90  C  UNK  30       2.474   4.345  66.750  1.00  0.00           C
+ATOM     91  N  UNK  31       4.255   2.627  67.500  1.00  0.00           C
+ATOM     92  CA  UNK  31       4.993   0.265  68.250  1.00  0.00           C
+ATOM     93  C  UNK  31       4.509  -2.161  69.000  1.00  0.00           C
+ATOM     94  N  UNK  32       2.921  -4.058  69.750  1.00  0.00           C
+ATOM     95  CA  UNK  32       0.618  -4.962  70.500  1.00  0.00           C
+ATOM     96  C  UNK  32      -1.837  -4.651  71.250  1.00  0.00           C
+ATOM     97  N  UNK  33      -3.841  -3.201  72.000  1.00  0.00           C
+ATOM     98  CA  UNK  33      -4.906  -0.967  72.750  1.00  0.00           C
+ATOM     99  C  UNK  33      -4.769   1.503  73.500  1.00  0.00           C
+ATOM    100  N  UNK  34      -3.464   3.605  74.250  1.00  0.00           C
+TER
+END`, 'pdb');
+                        viewer_5.setStyle({'cartoon': {'color': 'spectrum'}});
+                        viewer_5.zoomTo();
+                        viewer_5.render();
+                    </script>
+                </div>
+            
+                <div class="structure-container">
+                    <div class="structure-title">Structure 7: GEN_0007_esmfold</div>
+                    <div id="viewer_6" class="viewer-container"></div>
+                    <script>
+                        let viewer_6 = $3Dmol.createViewer($("#viewer_6"));
+                        viewer_6.addModel(`HEADER    PROTEIN STRUCTURE PREDICTION
+TITLE     GEN_0007 - AI-GENERATED SEQUENCE
+COMPND    UNK 0
+SOURCE    AI PROTEIN DESIGN PIPELINE
+AUTHOR    AI-GENERATED
+ATOM      1  N  UNK   1       0.000   5.000   0.000  1.00  0.00           C
+ATOM      2  CA  UNK   1       2.397   4.388   0.750  1.00  0.00           C
+ATOM      3  C  UNK   1       4.207   2.702   1.500  1.00  0.00           C
+ATOM      4  N  UNK   2       4.987   0.354   2.250  1.00  0.00           C
+ATOM      5  CA  UNK   2       4.546  -2.081   3.000  1.00  0.00           C
+ATOM      6  C  UNK   2       2.992  -4.006   3.750  1.00  0.00           C
+ATOM      7  N  UNK   3       0.706  -4.950   4.500  1.00  0.00           C
+ATOM      8  CA  UNK   3      -1.754  -4.682   5.250  1.00  0.00           C
+ATOM      9  C  UNK   3      -3.784  -3.268   6.000  1.00  0.00           C
+ATOM     10  N  UNK   4      -4.888  -1.054   6.750  1.00  0.00           C
+ATOM     11  CA  UNK   4      -4.795   1.418   7.500  1.00  0.00           C
+ATOM     12  C  UNK   4      -3.528   3.543   8.250  1.00  0.00           C
+ATOM     13  N  UNK   5      -1.397   4.801   9.000  1.00  0.00           C
+ATOM     14  CA  UNK   5       1.076   4.883   9.750  1.00  0.00           C
+ATOM     15  C  UNK   5       3.285   3.770  10.500  1.00  0.00           C
+ATOM     16  N  UNK   6       4.690   1.733  11.250  1.00  0.00           C
+ATOM     17  CA  UNK   6       4.947  -0.728  12.000  1.00  0.00           C
+ATOM     18  C  UNK   6       3.992  -3.010  12.750  1.00  0.00           C
+ATOM     19  N  UNK   7       2.061  -4.556  13.500  1.00  0.00           C
+ATOM     20  CA  UNK   7      -0.376  -4.986  14.250  1.00  0.00           C
+ATOM     21  C  UNK   7      -2.720  -4.195  15.000  1.00  0.00           C
+ATOM     22  N  UNK   8      -4.398  -2.378  15.750  1.00  0.00           C
+ATOM     23  CA  UNK   8      -5.000   0.022  16.500  1.00  0.00           C
+ATOM     24  C  UNK   8      -4.377   2.417  17.250  1.00  0.00           C
+ATOM     25  N  UNK   9      -2.683   4.219  18.000  1.00  0.00           C
+ATOM     26  CA  UNK   9      -0.332   4.989  18.750  1.00  0.00           C
+ATOM     27  C  UNK   9       2.101   4.537  19.500  1.00  0.00           C
+ATOM     28  N  UNK  10       4.019   2.975  20.250  1.00  0.00           C
+ATOM     29  CA  UNK  10       4.953   0.684  21.000  1.00  0.00           C
+ATOM     30  C  UNK  10       4.674  -1.775  21.750  1.00  0.00           C
+ATOM     31  N  UNK  11       3.251  -3.798  22.500  1.00  0.00           C
+ATOM     32  CA  UNK  11       1.032  -4.892  23.250  1.00  0.00           C
+ATOM     33  C  UNK  11      -1.440  -4.788  24.000  1.00  0.00           C
+ATOM     34  N  UNK  12      -3.559  -3.512  24.750  1.00  0.00           C
+ATOM     35  CA  UNK  12      -4.807  -1.376  25.500  1.00  0.00           C
+ATOM     36  C  UNK  12      -4.878   1.097  26.250  1.00  0.00           C
+ATOM     37  N  UNK  13      -3.755   3.302  27.000  1.00  0.00           C
+ATOM     38  CA  UNK  13      -1.712   4.698  27.750  1.00  0.00           C
+ATOM     39  C  UNK  13       0.749   4.944  28.500  1.00  0.00           C
+ATOM     40  N  UNK  14       3.028   3.979  29.250  1.00  0.00           C
+ATOM     41  CA  UNK  14       4.565   2.040  30.000  1.00  0.00           C
+ATOM     42  C  UNK  14       4.984  -0.398  30.750  1.00  0.00           C
+ATOM     43  N  UNK  15       4.183  -2.739  31.500  1.00  0.00           C
+ATOM     44  CA  UNK  15       2.358  -4.409  32.250  1.00  0.00           C
+ATOM     45  C  UNK  15      -0.044  -5.000  33.000  1.00  0.00           C
+ATOM     46  N  UNK  16      -2.436  -4.367  33.750  1.00  0.00           C
+ATOM     47  CA  UNK  16      -4.231  -2.664  34.500  1.00  0.00           C
+ATOM     48  C  UNK  16      -4.990  -0.310  35.250  1.00  0.00           C
+ATOM     49  N  UNK  17      -4.528   2.121  36.000  1.00  0.00           C
+ATOM     50  CA  UNK  17      -2.957   4.032  36.750  1.00  0.00           C
+ATOM     51  C  UNK  17      -0.662   4.956  37.500  1.00  0.00           C
+ATOM     52  N  UNK  18       1.795   4.667  38.250  1.00  0.00           C
+ATOM     53  CA  UNK  18       3.813   3.235  39.000  1.00  0.00           C
+ATOM     54  C  UNK  18       4.897   1.011  39.750  1.00  0.00           C
+ATOM     55  N  UNK  19       4.782  -1.461  40.500  1.00  0.00           C
+ATOM     56  CA  UNK  19       3.496  -3.574  41.250  1.00  0.00           C
+ATOM     57  C  UNK  19       1.355  -4.813  42.000  1.00  0.00           C
+ATOM     58  N  UNK  20      -1.119  -4.873  42.750  1.00  0.00           C
+ATOM     59  CA  UNK  20      -3.318  -3.740  43.500  1.00  0.00           C
+ATOM     60  C  UNK  20      -4.705  -1.692  44.250  1.00  0.00           C
+ATOM     61  N  UNK  21      -4.940   0.771  45.000  1.00  0.00           C
+ATOM     62  CA  UNK  21      -3.966   3.045  45.750  1.00  0.00           C
+ATOM     63  C  UNK  21      -2.020   4.574  46.500  1.00  0.00           C
+ATOM     64  N  UNK  22       0.420   4.982  47.250  1.00  0.00           C
+ATOM     65  CA  UNK  22       2.757   4.171  48.000  1.00  0.00           C
+ATOM     66  C  UNK  22       4.419   2.339  48.750  1.00  0.00           C
+ATOM     67  N  UNK  23       5.000  -0.066  49.500  1.00  0.00           C
+ATOM     68  CA  UNK  23       4.356  -2.455  50.250  1.00  0.00           C
+ATOM     69  C  UNK  23       2.645  -4.243  51.000  1.00  0.00           C
+ATOM     70  N  UNK  24       0.287  -4.992  51.750  1.00  0.00           C
+ATOM     71  CA  UNK  24      -2.141  -4.518  52.500  1.00  0.00           C
+ATOM     72  C  UNK  24      -4.045  -2.939  53.250  1.00  0.00           C
+ATOM     73  N  UNK  25      -4.959  -0.640  54.000  1.00  0.00           C
+ATOM     74  CA  UNK  25      -4.659   1.816  54.750  1.00  0.00           C
+ATOM     75  C  UNK  25      -3.218   3.827  55.500  1.00  0.00           C
+ATOM     76  N  UNK  26      -0.989   4.901  56.250  1.00  0.00           C
+ATOM     77  CA  UNK  26       1.482   4.775  57.000  1.00  0.00           C
+ATOM     78  C  UNK  26       3.590   3.480  57.750  1.00  0.00           C
+ATOM     79  N  UNK  27       4.819   1.333  58.500  1.00  0.00           C
+ATOM     80  CA  UNK  27       4.868  -1.140  59.250  1.00  0.00           C
+ATOM     81  C  UNK  27       3.726  -3.335  60.000  1.00  0.00           C
+ATOM     82  N  UNK  28       1.671  -4.713  60.750  1.00  0.00           C
+ATOM     83  CA  UNK  28      -0.793  -4.937  61.500  1.00  0.00           C
+ATOM     84  C  UNK  28      -3.063  -3.952  62.250  1.00  0.00           C
+ATOM     85  N  UNK  29      -4.583  -2.000  63.000  1.00  0.00           C
+ATOM     86  CA  UNK  29      -4.980   0.442  63.750  1.00  0.00           C
+ATOM     87  C  UNK  29      -4.159   2.776  64.500  1.00  0.00           C
+ATOM     88  N  UNK  30      -2.319   4.430  65.250  1.00  0.00           C
+ATOM     89  CA  UNK  30       0.089   4.999  66.000  1.00  0.00           C
+ATOM     90  C  UNK  30       2.474   4.345  66.750  1.00  0.00           C
+ATOM     91  N  UNK  31       4.255   2.627  67.500  1.00  0.00           C
+ATOM     92  CA  UNK  31       4.993   0.265  68.250  1.00  0.00           C
+ATOM     93  C  UNK  31       4.509  -2.161  69.000  1.00  0.00           C
+ATOM     94  N  UNK  32       2.921  -4.058  69.750  1.00  0.00           C
+ATOM     95  CA  UNK  32       0.618  -4.962  70.500  1.00  0.00           C
+ATOM     96  C  UNK  32      -1.837  -4.651  71.250  1.00  0.00           C
+ATOM     97  N  UNK  33      -3.841  -3.201  72.000  1.00  0.00           C
+ATOM     98  CA  UNK  33      -4.906  -0.967  72.750  1.00  0.00           C
+ATOM     99  C  UNK  33      -4.769   1.503  73.500  1.00  0.00           C
+ATOM    100  N  UNK  34      -3.464   3.605  74.250  1.00  0.00           C
+TER
+END`, 'pdb');
+                        viewer_6.setStyle({'cartoon': {'color': 'spectrum'}});
+                        viewer_6.zoomTo();
+                        viewer_6.render();
+                    </script>
+                </div>
+            
+                <div class="structure-container">
+                    <div class="structure-title">Structure 8: GEN_0008_esmfold</div>
+                    <div id="viewer_7" class="viewer-container"></div>
+                    <script>
+                        let viewer_7 = $3Dmol.createViewer($("#viewer_7"));
+                        viewer_7.addModel(`HEADER    PROTEIN STRUCTURE PREDICTION
+TITLE     GEN_0008 - AI-GENERATED SEQUENCE
+COMPND    UNK 0
+SOURCE    AI PROTEIN DESIGN PIPELINE
+AUTHOR    AI-GENERATED
+ATOM      1  N  UNK   1       0.000   5.000   0.000  1.00  0.00           C
+ATOM      2  CA  UNK   1       2.397   4.388   0.750  1.00  0.00           C
+ATOM      3  C  UNK   1       4.207   2.702   1.500  1.00  0.00           C
+ATOM      4  N  UNK   2       4.987   0.354   2.250  1.00  0.00           C
+ATOM      5  CA  UNK   2       4.546  -2.081   3.000  1.00  0.00           C
+ATOM      6  C  UNK   2       2.992  -4.006   3.750  1.00  0.00           C
+ATOM      7  N  UNK   3       0.706  -4.950   4.500  1.00  0.00           C
+ATOM      8  CA  UNK   3      -1.754  -4.682   5.250  1.00  0.00           C
+ATOM      9  C  UNK   3      -3.784  -3.268   6.000  1.00  0.00           C
+ATOM     10  N  UNK   4      -4.888  -1.054   6.750  1.00  0.00           C
+ATOM     11  CA  UNK   4      -4.795   1.418   7.500  1.00  0.00           C
+ATOM     12  C  UNK   4      -3.528   3.543   8.250  1.00  0.00           C
+ATOM     13  N  UNK   5      -1.397   4.801   9.000  1.00  0.00           C
+ATOM     14  CA  UNK   5       1.076   4.883   9.750  1.00  0.00           C
+ATOM     15  C  UNK   5       3.285   3.770  10.500  1.00  0.00           C
+ATOM     16  N  UNK   6       4.690   1.733  11.250  1.00  0.00           C
+ATOM     17  CA  UNK   6       4.947  -0.728  12.000  1.00  0.00           C
+ATOM     18  C  UNK   6       3.992  -3.010  12.750  1.00  0.00           C
+ATOM     19  N  UNK   7       2.061  -4.556  13.500  1.00  0.00           C
+ATOM     20  CA  UNK   7      -0.376  -4.986  14.250  1.00  0.00           C
+ATOM     21  C  UNK   7      -2.720  -4.195  15.000  1.00  0.00           C
+ATOM     22  N  UNK   8      -4.398  -2.378  15.750  1.00  0.00           C
+ATOM     23  CA  UNK   8      -5.000   0.022  16.500  1.00  0.00           C
+ATOM     24  C  UNK   8      -4.377   2.417  17.250  1.00  0.00           C
+ATOM     25  N  UNK   9      -2.683   4.219  18.000  1.00  0.00           C
+ATOM     26  CA  UNK   9      -0.332   4.989  18.750  1.00  0.00           C
+ATOM     27  C  UNK   9       2.101   4.537  19.500  1.00  0.00           C
+ATOM     28  N  UNK  10       4.019   2.975  20.250  1.00  0.00           C
+ATOM     29  CA  UNK  10       4.953   0.684  21.000  1.00  0.00           C
+ATOM     30  C  UNK  10       4.674  -1.775  21.750  1.00  0.00           C
+ATOM     31  N  UNK  11       3.251  -3.798  22.500  1.00  0.00           C
+ATOM     32  CA  UNK  11       1.032  -4.892  23.250  1.00  0.00           C
+ATOM     33  C  UNK  11      -1.440  -4.788  24.000  1.00  0.00           C
+ATOM     34  N  UNK  12      -3.559  -3.512  24.750  1.00  0.00           C
+ATOM     35  CA  UNK  12      -4.807  -1.376  25.500  1.00  0.00           C
+ATOM     36  C  UNK  12      -4.878   1.097  26.250  1.00  0.00           C
+ATOM     37  N  UNK  13      -3.755   3.302  27.000  1.00  0.00           C
+ATOM     38  CA  UNK  13      -1.712   4.698  27.750  1.00  0.00           C
+ATOM     39  C  UNK  13       0.749   4.944  28.500  1.00  0.00           C
+ATOM     40  N  UNK  14       3.028   3.979  29.250  1.00  0.00           C
+ATOM     41  CA  UNK  14       4.565   2.040  30.000  1.00  0.00           C
+ATOM     42  C  UNK  14       4.984  -0.398  30.750  1.00  0.00           C
+ATOM     43  N  UNK  15       4.183  -2.739  31.500  1.00  0.00           C
+ATOM     44  CA  UNK  15       2.358  -4.409  32.250  1.00  0.00           C
+ATOM     45  C  UNK  15      -0.044  -5.000  33.000  1.00  0.00           C
+ATOM     46  N  UNK  16      -2.436  -4.367  33.750  1.00  0.00           C
+ATOM     47  CA  UNK  16      -4.231  -2.664  34.500  1.00  0.00           C
+ATOM     48  C  UNK  16      -4.990  -0.310  35.250  1.00  0.00           C
+ATOM     49  N  UNK  17      -4.528   2.121  36.000  1.00  0.00           C
+ATOM     50  CA  UNK  17      -2.957   4.032  36.750  1.00  0.00           C
+ATOM     51  C  UNK  17      -0.662   4.956  37.500  1.00  0.00           C
+ATOM     52  N  UNK  18       1.795   4.667  38.250  1.00  0.00           C
+ATOM     53  CA  UNK  18       3.813   3.235  39.000  1.00  0.00           C
+ATOM     54  C  UNK  18       4.897   1.011  39.750  1.00  0.00           C
+ATOM     55  N  UNK  19       4.782  -1.461  40.500  1.00  0.00           C
+ATOM     56  CA  UNK  19       3.496  -3.574  41.250  1.00  0.00           C
+ATOM     57  C  UNK  19       1.355  -4.813  42.000  1.00  0.00           C
+ATOM     58  N  UNK  20      -1.119  -4.873  42.750  1.00  0.00           C
+ATOM     59  CA  UNK  20      -3.318  -3.740  43.500  1.00  0.00           C
+ATOM     60  C  UNK  20      -4.705  -1.692  44.250  1.00  0.00           C
+ATOM     61  N  UNK  21      -4.940   0.771  45.000  1.00  0.00           C
+ATOM     62  CA  UNK  21      -3.966   3.045  45.750  1.00  0.00           C
+ATOM     63  C  UNK  21      -2.020   4.574  46.500  1.00  0.00           C
+ATOM     64  N  UNK  22       0.420   4.982  47.250  1.00  0.00           C
+ATOM     65  CA  UNK  22       2.757   4.171  48.000  1.00  0.00           C
+ATOM     66  C  UNK  22       4.419   2.339  48.750  1.00  0.00           C
+ATOM     67  N  UNK  23       5.000  -0.066  49.500  1.00  0.00           C
+ATOM     68  CA  UNK  23       4.356  -2.455  50.250  1.00  0.00           C
+ATOM     69  C  UNK  23       2.645  -4.243  51.000  1.00  0.00           C
+ATOM     70  N  UNK  24       0.287  -4.992  51.750  1.00  0.00           C
+ATOM     71  CA  UNK  24      -2.141  -4.518  52.500  1.00  0.00           C
+ATOM     72  C  UNK  24      -4.045  -2.939  53.250  1.00  0.00           C
+ATOM     73  N  UNK  25      -4.959  -0.640  54.000  1.00  0.00           C
+ATOM     74  CA  UNK  25      -4.659   1.816  54.750  1.00  0.00           C
+ATOM     75  C  UNK  25      -3.218   3.827  55.500  1.00  0.00           C
+ATOM     76  N  UNK  26      -0.989   4.901  56.250  1.00  0.00           C
+ATOM     77  CA  UNK  26       1.482   4.775  57.000  1.00  0.00           C
+ATOM     78  C  UNK  26       3.590   3.480  57.750  1.00  0.00           C
+ATOM     79  N  UNK  27       4.819   1.333  58.500  1.00  0.00           C
+ATOM     80  CA  UNK  27       4.868  -1.140  59.250  1.00  0.00           C
+ATOM     81  C  UNK  27       3.726  -3.335  60.000  1.00  0.00           C
+ATOM     82  N  UNK  28       1.671  -4.713  60.750  1.00  0.00           C
+ATOM     83  CA  UNK  28      -0.793  -4.937  61.500  1.00  0.00           C
+ATOM     84  C  UNK  28      -3.063  -3.952  62.250  1.00  0.00           C
+ATOM     85  N  UNK  29      -4.583  -2.000  63.000  1.00  0.00           C
+ATOM     86  CA  UNK  29      -4.980   0.442  63.750  1.00  0.00           C
+ATOM     87  C  UNK  29      -4.159   2.776  64.500  1.00  0.00           C
+ATOM     88  N  UNK  30      -2.319   4.430  65.250  1.00  0.00           C
+ATOM     89  CA  UNK  30       0.089   4.999  66.000  1.00  0.00           C
+ATOM     90  C  UNK  30       2.474   4.345  66.750  1.00  0.00           C
+ATOM     91  N  UNK  31       4.255   2.627  67.500  1.00  0.00           C
+ATOM     92  CA  UNK  31       4.993   0.265  68.250  1.00  0.00           C
+ATOM     93  C  UNK  31       4.509  -2.161  69.000  1.00  0.00           C
+ATOM     94  N  UNK  32       2.921  -4.058  69.750  1.00  0.00           C
+ATOM     95  CA  UNK  32       0.618  -4.962  70.500  1.00  0.00           C
+ATOM     96  C  UNK  32      -1.837  -4.651  71.250  1.00  0.00           C
+ATOM     97  N  UNK  33      -3.841  -3.201  72.000  1.00  0.00           C
+ATOM     98  CA  UNK  33      -4.906  -0.967  72.750  1.00  0.00           C
+ATOM     99  C  UNK  33      -4.769   1.503  73.500  1.00  0.00           C
+ATOM    100  N  UNK  34      -3.464   3.605  74.250  1.00  0.00           C
+TER
+END`, 'pdb');
+                        viewer_7.setStyle({'cartoon': {'color': 'spectrum'}});
+                        viewer_7.zoomTo();
+                        viewer_7.render();
+                    </script>
+                </div>
+            
+                <div class="structure-container">
+                    <div class="structure-title">Structure 9: GEN_0009_esmfold</div>
+                    <div id="viewer_8" class="viewer-container"></div>
+                    <script>
+                        let viewer_8 = $3Dmol.createViewer($("#viewer_8"));
+                        viewer_8.addModel(`HEADER    PROTEIN STRUCTURE PREDICTION
+TITLE     GEN_0009 - AI-GENERATED SEQUENCE
+COMPND    UNK 0
+SOURCE    AI PROTEIN DESIGN PIPELINE
+AUTHOR    AI-GENERATED
+ATOM      1  N  UNK   1       0.000   5.000   0.000  1.00  0.00           C
+ATOM      2  CA  UNK   1       2.397   4.388   0.750  1.00  0.00           C
+ATOM      3  C  UNK   1       4.207   2.702   1.500  1.00  0.00           C
+ATOM      4  N  UNK   2       4.987   0.354   2.250  1.00  0.00           C
+ATOM      5  CA  UNK   2       4.546  -2.081   3.000  1.00  0.00           C
+ATOM      6  C  UNK   2       2.992  -4.006   3.750  1.00  0.00           C
+ATOM      7  N  UNK   3       0.706  -4.950   4.500  1.00  0.00           C
+ATOM      8  CA  UNK   3      -1.754  -4.682   5.250  1.00  0.00           C
+ATOM      9  C  UNK   3      -3.784  -3.268   6.000  1.00  0.00           C
+ATOM     10  N  UNK   4      -4.888  -1.054   6.750  1.00  0.00           C
+ATOM     11  CA  UNK   4      -4.795   1.418   7.500  1.00  0.00           C
+ATOM     12  C  UNK   4      -3.528   3.543   8.250  1.00  0.00           C
+ATOM     13  N  UNK   5      -1.397   4.801   9.000  1.00  0.00           C
+ATOM     14  CA  UNK   5       1.076   4.883   9.750  1.00  0.00           C
+ATOM     15  C  UNK   5       3.285   3.770  10.500  1.00  0.00           C
+ATOM     16  N  UNK   6       4.690   1.733  11.250  1.00  0.00           C
+ATOM     17  CA  UNK   6       4.947  -0.728  12.000  1.00  0.00           C
+ATOM     18  C  UNK   6       3.992  -3.010  12.750  1.00  0.00           C
+ATOM     19  N  UNK   7       2.061  -4.556  13.500  1.00  0.00           C
+ATOM     20  CA  UNK   7      -0.376  -4.986  14.250  1.00  0.00           C
+ATOM     21  C  UNK   7      -2.720  -4.195  15.000  1.00  0.00           C
+ATOM     22  N  UNK   8      -4.398  -2.378  15.750  1.00  0.00           C
+ATOM     23  CA  UNK   8      -5.000   0.022  16.500  1.00  0.00           C
+ATOM     24  C  UNK   8      -4.377   2.417  17.250  1.00  0.00           C
+ATOM     25  N  UNK   9      -2.683   4.219  18.000  1.00  0.00           C
+ATOM     26  CA  UNK   9      -0.332   4.989  18.750  1.00  0.00           C
+ATOM     27  C  UNK   9       2.101   4.537  19.500  1.00  0.00           C
+ATOM     28  N  UNK  10       4.019   2.975  20.250  1.00  0.00           C
+ATOM     29  CA  UNK  10       4.953   0.684  21.000  1.00  0.00           C
+ATOM     30  C  UNK  10       4.674  -1.775  21.750  1.00  0.00           C
+ATOM     31  N  UNK  11       3.251  -3.798  22.500  1.00  0.00           C
+ATOM     32  CA  UNK  11       1.032  -4.892  23.250  1.00  0.00           C
+ATOM     33  C  UNK  11      -1.440  -4.788  24.000  1.00  0.00           C
+ATOM     34  N  UNK  12      -3.559  -3.512  24.750  1.00  0.00           C
+ATOM     35  CA  UNK  12      -4.807  -1.376  25.500  1.00  0.00           C
+ATOM     36  C  UNK  12      -4.878   1.097  26.250  1.00  0.00           C
+ATOM     37  N  UNK  13      -3.755   3.302  27.000  1.00  0.00           C
+ATOM     38  CA  UNK  13      -1.712   4.698  27.750  1.00  0.00           C
+ATOM     39  C  UNK  13       0.749   4.944  28.500  1.00  0.00           C
+ATOM     40  N  UNK  14       3.028   3.979  29.250  1.00  0.00           C
+ATOM     41  CA  UNK  14       4.565   2.040  30.000  1.00  0.00           C
+ATOM     42  C  UNK  14       4.984  -0.398  30.750  1.00  0.00           C
+ATOM     43  N  UNK  15       4.183  -2.739  31.500  1.00  0.00           C
+ATOM     44  CA  UNK  15       2.358  -4.409  32.250  1.00  0.00           C
+ATOM     45  C  UNK  15      -0.044  -5.000  33.000  1.00  0.00           C
+ATOM     46  N  UNK  16      -2.436  -4.367  33.750  1.00  0.00           C
+ATOM     47  CA  UNK  16      -4.231  -2.664  34.500  1.00  0.00           C
+ATOM     48  C  UNK  16      -4.990  -0.310  35.250  1.00  0.00           C
+ATOM     49  N  UNK  17      -4.528   2.121  36.000  1.00  0.00           C
+ATOM     50  CA  UNK  17      -2.957   4.032  36.750  1.00  0.00           C
+ATOM     51  C  UNK  17      -0.662   4.956  37.500  1.00  0.00           C
+ATOM     52  N  UNK  18       1.795   4.667  38.250  1.00  0.00           C
+ATOM     53  CA  UNK  18       3.813   3.235  39.000  1.00  0.00           C
+ATOM     54  C  UNK  18       4.897   1.011  39.750  1.00  0.00           C
+ATOM     55  N  UNK  19       4.782  -1.461  40.500  1.00  0.00           C
+ATOM     56  CA  UNK  19       3.496  -3.574  41.250  1.00  0.00           C
+ATOM     57  C  UNK  19       1.355  -4.813  42.000  1.00  0.00           C
+ATOM     58  N  UNK  20      -1.119  -4.873  42.750  1.00  0.00           C
+ATOM     59  CA  UNK  20      -3.318  -3.740  43.500  1.00  0.00           C
+ATOM     60  C  UNK  20      -4.705  -1.692  44.250  1.00  0.00           C
+ATOM     61  N  UNK  21      -4.940   0.771  45.000  1.00  0.00           C
+ATOM     62  CA  UNK  21      -3.966   3.045  45.750  1.00  0.00           C
+ATOM     63  C  UNK  21      -2.020   4.574  46.500  1.00  0.00           C
+ATOM     64  N  UNK  22       0.420   4.982  47.250  1.00  0.00           C
+ATOM     65  CA  UNK  22       2.757   4.171  48.000  1.00  0.00           C
+ATOM     66  C  UNK  22       4.419   2.339  48.750  1.00  0.00           C
+ATOM     67  N  UNK  23       5.000  -0.066  49.500  1.00  0.00           C
+ATOM     68  CA  UNK  23       4.356  -2.455  50.250  1.00  0.00           C
+ATOM     69  C  UNK  23       2.645  -4.243  51.000  1.00  0.00           C
+ATOM     70  N  UNK  24       0.287  -4.992  51.750  1.00  0.00           C
+ATOM     71  CA  UNK  24      -2.141  -4.518  52.500  1.00  0.00           C
+ATOM     72  C  UNK  24      -4.045  -2.939  53.250  1.00  0.00           C
+ATOM     73  N  UNK  25      -4.959  -0.640  54.000  1.00  0.00           C
+ATOM     74  CA  UNK  25      -4.659   1.816  54.750  1.00  0.00           C
+ATOM     75  C  UNK  25      -3.218   3.827  55.500  1.00  0.00           C
+ATOM     76  N  UNK  26      -0.989   4.901  56.250  1.00  0.00           C
+ATOM     77  CA  UNK  26       1.482   4.775  57.000  1.00  0.00           C
+ATOM     78  C  UNK  26       3.590   3.480  57.750  1.00  0.00           C
+ATOM     79  N  UNK  27       4.819   1.333  58.500  1.00  0.00           C
+ATOM     80  CA  UNK  27       4.868  -1.140  59.250  1.00  0.00           C
+ATOM     81  C  UNK  27       3.726  -3.335  60.000  1.00  0.00           C
+ATOM     82  N  UNK  28       1.671  -4.713  60.750  1.00  0.00           C
+ATOM     83  CA  UNK  28      -0.793  -4.937  61.500  1.00  0.00           C
+ATOM     84  C  UNK  28      -3.063  -3.952  62.250  1.00  0.00           C
+ATOM     85  N  UNK  29      -4.583  -2.000  63.000  1.00  0.00           C
+ATOM     86  CA  UNK  29      -4.980   0.442  63.750  1.00  0.00           C
+ATOM     87  C  UNK  29      -4.159   2.776  64.500  1.00  0.00           C
+ATOM     88  N  UNK  30      -2.319   4.430  65.250  1.00  0.00           C
+ATOM     89  CA  UNK  30       0.089   4.999  66.000  1.00  0.00           C
+ATOM     90  C  UNK  30       2.474   4.345  66.750  1.00  0.00           C
+ATOM     91  N  UNK  31       4.255   2.627  67.500  1.00  0.00           C
+ATOM     92  CA  UNK  31       4.993   0.265  68.250  1.00  0.00           C
+ATOM     93  C  UNK  31       4.509  -2.161  69.000  1.00  0.00           C
+ATOM     94  N  UNK  32       2.921  -4.058  69.750  1.00  0.00           C
+ATOM     95  CA  UNK  32       0.618  -4.962  70.500  1.00  0.00           C
+ATOM     96  C  UNK  32      -1.837  -4.651  71.250  1.00  0.00           C
+ATOM     97  N  UNK  33      -3.841  -3.201  72.000  1.00  0.00           C
+ATOM     98  CA  UNK  33      -4.906  -0.967  72.750  1.00  0.00           C
+ATOM     99  C  UNK  33      -4.769   1.503  73.500  1.00  0.00           C
+ATOM    100  N  UNK  34      -3.464   3.605  74.250  1.00  0.00           C
+TER
+END`, 'pdb');
+                        viewer_8.setStyle({'cartoon': {'color': 'spectrum'}});
+                        viewer_8.zoomTo();
+                        viewer_8.render();
+                    </script>
+                </div>
+            
+                <div class="structure-container">
+                    <div class="structure-title">Structure 10: GEN_0010_esmfold</div>
+                    <div id="viewer_9" class="viewer-container"></div>
+                    <script>
+                        let viewer_9 = $3Dmol.createViewer($("#viewer_9"));
+                        viewer_9.addModel(`HEADER    PROTEIN STRUCTURE PREDICTION
+TITLE     GEN_0010 - AI-GENERATED SEQUENCE
+COMPND    UNK 0
+SOURCE    AI PROTEIN DESIGN PIPELINE
+AUTHOR    AI-GENERATED
+ATOM      1  N  UNK   1       0.000   5.000   0.000  1.00  0.00           C
+ATOM      2  CA  UNK   1       2.397   4.388   0.750  1.00  0.00           C
+ATOM      3  C  UNK   1       4.207   2.702   1.500  1.00  0.00           C
+ATOM      4  N  UNK   2       4.987   0.354   2.250  1.00  0.00           C
+ATOM      5  CA  UNK   2       4.546  -2.081   3.000  1.00  0.00           C
+ATOM      6  C  UNK   2       2.992  -4.006   3.750  1.00  0.00           C
+ATOM      7  N  UNK   3       0.706  -4.950   4.500  1.00  0.00           C
+ATOM      8  CA  UNK   3      -1.754  -4.682   5.250  1.00  0.00           C
+ATOM      9  C  UNK   3      -3.784  -3.268   6.000  1.00  0.00           C
+ATOM     10  N  UNK   4      -4.888  -1.054   6.750  1.00  0.00           C
+ATOM     11  CA  UNK   4      -4.795   1.418   7.500  1.00  0.00           C
+ATOM     12  C  UNK   4      -3.528   3.543   8.250  1.00  0.00           C
+ATOM     13  N  UNK   5      -1.397   4.801   9.000  1.00  0.00           C
+ATOM     14  CA  UNK   5       1.076   4.883   9.750  1.00  0.00           C
+ATOM     15  C  UNK   5       3.285   3.770  10.500  1.00  0.00           C
+ATOM     16  N  UNK   6       4.690   1.733  11.250  1.00  0.00           C
+ATOM     17  CA  UNK   6       4.947  -0.728  12.000  1.00  0.00           C
+ATOM     18  C  UNK   6       3.992  -3.010  12.750  1.00  0.00           C
+ATOM     19  N  UNK   7       2.061  -4.556  13.500  1.00  0.00           C
+ATOM     20  CA  UNK   7      -0.376  -4.986  14.250  1.00  0.00           C
+ATOM     21  C  UNK   7      -2.720  -4.195  15.000  1.00  0.00           C
+ATOM     22  N  UNK   8      -4.398  -2.378  15.750  1.00  0.00           C
+ATOM     23  CA  UNK   8      -5.000   0.022  16.500  1.00  0.00           C
+ATOM     24  C  UNK   8      -4.377   2.417  17.250  1.00  0.00           C
+ATOM     25  N  UNK   9      -2.683   4.219  18.000  1.00  0.00           C
+ATOM     26  CA  UNK   9      -0.332   4.989  18.750  1.00  0.00           C
+ATOM     27  C  UNK   9       2.101   4.537  19.500  1.00  0.00           C
+ATOM     28  N  UNK  10       4.019   2.975  20.250  1.00  0.00           C
+ATOM     29  CA  UNK  10       4.953   0.684  21.000  1.00  0.00           C
+ATOM     30  C  UNK  10       4.674  -1.775  21.750  1.00  0.00           C
+ATOM     31  N  UNK  11       3.251  -3.798  22.500  1.00  0.00           C
+ATOM     32  CA  UNK  11       1.032  -4.892  23.250  1.00  0.00           C
+ATOM     33  C  UNK  11      -1.440  -4.788  24.000  1.00  0.00           C
+ATOM     34  N  UNK  12      -3.559  -3.512  24.750  1.00  0.00           C
+ATOM     35  CA  UNK  12      -4.807  -1.376  25.500  1.00  0.00           C
+ATOM     36  C  UNK  12      -4.878   1.097  26.250  1.00  0.00           C
+ATOM     37  N  UNK  13      -3.755   3.302  27.000  1.00  0.00           C
+ATOM     38  CA  UNK  13      -1.712   4.698  27.750  1.00  0.00           C
+ATOM     39  C  UNK  13       0.749   4.944  28.500  1.00  0.00           C
+ATOM     40  N  UNK  14       3.028   3.979  29.250  1.00  0.00           C
+ATOM     41  CA  UNK  14       4.565   2.040  30.000  1.00  0.00           C
+ATOM     42  C  UNK  14       4.984  -0.398  30.750  1.00  0.00           C
+ATOM     43  N  UNK  15       4.183  -2.739  31.500  1.00  0.00           C
+ATOM     44  CA  UNK  15       2.358  -4.409  32.250  1.00  0.00           C
+ATOM     45  C  UNK  15      -0.044  -5.000  33.000  1.00  0.00           C
+ATOM     46  N  UNK  16      -2.436  -4.367  33.750  1.00  0.00           C
+ATOM     47  CA  UNK  16      -4.231  -2.664  34.500  1.00  0.00           C
+ATOM     48  C  UNK  16      -4.990  -0.310  35.250  1.00  0.00           C
+ATOM     49  N  UNK  17      -4.528   2.121  36.000  1.00  0.00           C
+ATOM     50  CA  UNK  17      -2.957   4.032  36.750  1.00  0.00           C
+ATOM     51  C  UNK  17      -0.662   4.956  37.500  1.00  0.00           C
+ATOM     52  N  UNK  18       1.795   4.667  38.250  1.00  0.00           C
+ATOM     53  CA  UNK  18       3.813   3.235  39.000  1.00  0.00           C
+ATOM     54  C  UNK  18       4.897   1.011  39.750  1.00  0.00           C
+ATOM     55  N  UNK  19       4.782  -1.461  40.500  1.00  0.00           C
+ATOM     56  CA  UNK  19       3.496  -3.574  41.250  1.00  0.00           C
+ATOM     57  C  UNK  19       1.355  -4.813  42.000  1.00  0.00           C
+ATOM     58  N  UNK  20      -1.119  -4.873  42.750  1.00  0.00           C
+ATOM     59  CA  UNK  20      -3.318  -3.740  43.500  1.00  0.00           C
+ATOM     60  C  UNK  20      -4.705  -1.692  44.250  1.00  0.00           C
+ATOM     61  N  UNK  21      -4.940   0.771  45.000  1.00  0.00           C
+ATOM     62  CA  UNK  21      -3.966   3.045  45.750  1.00  0.00           C
+ATOM     63  C  UNK  21      -2.020   4.574  46.500  1.00  0.00           C
+ATOM     64  N  UNK  22       0.420   4.982  47.250  1.00  0.00           C
+ATOM     65  CA  UNK  22       2.757   4.171  48.000  1.00  0.00           C
+ATOM     66  C  UNK  22       4.419   2.339  48.750  1.00  0.00           C
+ATOM     67  N  UNK  23       5.000  -0.066  49.500  1.00  0.00           C
+ATOM     68  CA  UNK  23       4.356  -2.455  50.250  1.00  0.00           C
+ATOM     69  C  UNK  23       2.645  -4.243  51.000  1.00  0.00           C
+ATOM     70  N  UNK  24       0.287  -4.992  51.750  1.00  0.00           C
+ATOM     71  CA  UNK  24      -2.141  -4.518  52.500  1.00  0.00           C
+ATOM     72  C  UNK  24      -4.045  -2.939  53.250  1.00  0.00           C
+ATOM     73  N  UNK  25      -4.959  -0.640  54.000  1.00  0.00           C
+ATOM     74  CA  UNK  25      -4.659   1.816  54.750  1.00  0.00           C
+ATOM     75  C  UNK  25      -3.218   3.827  55.500  1.00  0.00           C
+ATOM     76  N  UNK  26      -0.989   4.901  56.250  1.00  0.00           C
+ATOM     77  CA  UNK  26       1.482   4.775  57.000  1.00  0.00           C
+ATOM     78  C  UNK  26       3.590   3.480  57.750  1.00  0.00           C
+ATOM     79  N  UNK  27       4.819   1.333  58.500  1.00  0.00           C
+ATOM     80  CA  UNK  27       4.868  -1.140  59.250  1.00  0.00           C
+ATOM     81  C  UNK  27       3.726  -3.335  60.000  1.00  0.00           C
+ATOM     82  N  UNK  28       1.671  -4.713  60.750  1.00  0.00           C
+ATOM     83  CA  UNK  28      -0.793  -4.937  61.500  1.00  0.00           C
+ATOM     84  C  UNK  28      -3.063  -3.952  62.250  1.00  0.00           C
+ATOM     85  N  UNK  29      -4.583  -2.000  63.000  1.00  0.00           C
+ATOM     86  CA  UNK  29      -4.980   0.442  63.750  1.00  0.00           C
+ATOM     87  C  UNK  29      -4.159   2.776  64.500  1.00  0.00           C
+ATOM     88  N  UNK  30      -2.319   4.430  65.250  1.00  0.00           C
+ATOM     89  CA  UNK  30       0.089   4.999  66.000  1.00  0.00           C
+ATOM     90  C  UNK  30       2.474   4.345  66.750  1.00  0.00           C
+ATOM     91  N  UNK  31       4.255   2.627  67.500  1.00  0.00           C
+ATOM     92  CA  UNK  31       4.993   0.265  68.250  1.00  0.00           C
+ATOM     93  C  UNK  31       4.509  -2.161  69.000  1.00  0.00           C
+ATOM     94  N  UNK  32       2.921  -4.058  69.750  1.00  0.00           C
+ATOM     95  CA  UNK  32       0.618  -4.962  70.500  1.00  0.00           C
+ATOM     96  C  UNK  32      -1.837  -4.651  71.250  1.00  0.00           C
+ATOM     97  N  UNK  33      -3.841  -3.201  72.000  1.00  0.00           C
+ATOM     98  CA  UNK  33      -4.906  -0.967  72.750  1.00  0.00           C
+ATOM     99  C  UNK  33      -4.769   1.503  73.500  1.00  0.00           C
+ATOM    100  N  UNK  34      -3.464   3.605  74.250  1.00  0.00           C
+TER
+END`, 'pdb');
+                        viewer_9.setStyle({'cartoon': {'color': 'spectrum'}});
+                        viewer_9.zoomTo();
+                        viewer_9.render();
+                    </script>
+                </div>
+            
+            </div>
+        </body>
+        </html>
+        

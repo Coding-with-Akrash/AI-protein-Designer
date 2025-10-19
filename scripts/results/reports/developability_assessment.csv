@@ -1,0 +1,3 @@
+candidate_id,overall_developability,solubility_score,aggregation_score,immunogenicity_score,manufacturability_score,success
+DEMO_001,fail,0.0,1.0,0.0,0.0,False
+DEMO_002,fail,0.0,1.0,0.0,0.0,False

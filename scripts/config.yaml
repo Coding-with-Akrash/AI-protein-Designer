@@ -1,0 +1,55 @@
+# AI Protein Design Pipeline Configuration
+
+project:
+  name: "AI_Protein_Design"
+  description: "Demonstration of AI-powered protein design pipeline"
+  version: "1.0.0"
+
+# Data source configurations
+data_sources:
+  uniprot:
+    base_url: "https://rest.uniprot.org/uniprotkb/"
+    format: ".fasta"
+  pdb:
+    base_url: "https://files.rcsb.org/download/"
+  alphafold:
+    base_url: "https://alphafold.ebi.ac.uk/files/"
+
+# Quality thresholds
+quality:
+  sequence_identity_threshold: 0.95
+  min_sequence_length: 50
+  max_sequence_length: 1000
+
+# Model configurations
+models:
+  sequence_generator:
+    name: "ESMFold"  # or "ProGen", "AlphaFold"
+    temperature: 0.8
+  structure_predictor:
+    name: "ESMFold"  # or "AlphaFold2"
+    confidence_threshold: 75
+
+# Paths configuration
+paths:
+  data:
+    raw: "data/raw"
+    processed: "data/processed"
+  results:
+    sequences: "results/sequences"
+    structures: "results/structures"
+    docking: "results/docking"
+    md: "results/md"
+    reports: "results/reports"
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "pipeline.log"
+
+# Visualization settings
+visualization:
+  style: "default"
+  figsize: [10, 8]
+  dpi: 300

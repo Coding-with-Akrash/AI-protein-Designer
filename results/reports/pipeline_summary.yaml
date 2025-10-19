@@ -1,0 +1,119 @@
+pipeline_info:
+  design_goal: binder
+  project_name: AI Protein Design Pipeline
+  run_timestamp: '2025-10-13T21:01:30.811154'
+  target_protein: HER2_binder
+stage_results:
+  data_collection:
+    alphafold_files: 0
+    collection_timestamp: F:\Mam Saba\ai_protein_design_project
+    pdb_files: 1
+    related_files: 1
+    total_files: 3
+    uniprot_files: 1
+  data_preprocessing:
+    after_deduplication: 3
+    after_length_filter: 3
+    average_charge: !!python/object/apply:numpy._core.multiarray.scalar
+    - &id001 !!python/object/apply:numpy.dtype
+      args:
+      - f8
+      - false
+      - true
+      state: !!python/tuple
+      - 3
+      - <
+      - null
+      - null
+      - null
+      - -1
+      - -1
+      - 0
+    - !!binary |
+      AAAAAAAAAAA=
+    average_hydrophobicity: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      0FRGNWOmlz8=
+    average_length: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      VVVVVVV1Y0A=
+    input_sequences: 4
+    tensor_dataset_shape: !!python/object/apply:torch.Size
+    - !!python/tuple
+      - 3
+      - 512
+  developability_assessment:
+    excellent_count: 0
+    good_count: 0
+    moderate_count: 0
+    poor_count: 0
+    success_rate: 0.0
+    total_assessed: 5
+  docking_analysis:
+    average_energy: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      XQZKFkJHH8A=
+    best_energy: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      URRGYRBLJMA=
+    energy_std: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      3HFA/K3Y9D8=
+    good_binders: 11
+    poor_binders: 9
+    success_rate: 0.55
+    total_docked: 20
+    worst_energy: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      X2E/5giZFsA=
+  sequence_generation:
+    after_filtering: 500
+    average_charge: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      9P3UeOkm9z8=
+    average_hydrophobicity: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      0vE6A+Mw3b8=
+    average_length: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      y6FFtvMNb0A=
+    diversity_score: 1.0
+    length_std: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      8Fck4wZqVkA=
+    model_used: ProteinVAE
+    total_generated: 500
+  stability_analysis:
+    avg_ddg: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      syDSOUaAvT8=
+    best_ddg: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      7vvBpXMX7r8=
+    stability_rate: 1.0
+    stable_count: 5
+    total_analyzed: 5
+    unstable_count: 0
+    worst_ddg: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      MD/O0HCB9j8=
+  structure_prediction:
+    average_PAE: 0
+    average_pLDDT: 0
+    high_confidence: 0
+    low_confidence: 500
+    method_used: ESMFold
+    total_predictions: 500

@@ -1,0 +1,365 @@
+2025-10-13 18:24:53,981 - __main__ - INFO - Initializing pipeline stages...
+2025-10-13 18:24:53,985 - __main__ - INFO - All pipeline stages initialized successfully
+2025-10-13 18:24:53,986 - __main__ - INFO - Starting full AI Protein Design Pipeline...
+2025-10-13 18:24:53,986 - __main__ - INFO - Starting data collection...
+2025-10-13 18:24:53,986 - data_collection - INFO - Starting data collection process...
+2025-10-13 18:24:53,986 - data_collection - INFO - Collecting sequences for target: Demo_Target_Protein
+2025-10-13 18:24:55,839 - data_collection - ERROR - Error collecting UniProt data: 400 Client Error: Bad Request for url: https://rest.uniprot.org/uniprotkb/P12345..fasta
+2025-10-13 18:24:55,841 - data_collection - INFO - Collecting PDB structure: 1ABC
+2025-10-13 18:24:59,309 - data_collection - ERROR - Error collecting PDB data: 404 Client Error: Not Found for url: https://files.rcsb.org/download/1ABC.pdb
+2025-10-13 18:24:59,311 - data_collection - INFO - Collecting AlphaFold structure: P12345
+2025-10-13 18:25:01,286 - data_collection - WARNING - AlphaFold structure not found: https://alphafold.ebi.ac.uk/files/AF-P12345-F1-model_v4.pdb
+2025-10-13 18:25:01,288 - data_collection - INFO - Collecting related sequences for reference...
+2025-10-13 18:25:01,289 - data_collection - INFO - Created related sequences file: data\raw\related_sequences.fasta
+2025-10-13 18:25:01,289 - data_collection - INFO - Data collection completed. Collected 1 files.
+2025-10-13 18:25:01,290 - __main__ - INFO - Data collection completed
+2025-10-13 18:25:01,290 - __main__ - INFO - Starting data preprocessing...
+2025-10-13 18:25:01,290 - data_preprocessing - INFO - Starting data preprocessing...
+2025-10-13 18:25:01,308 - data_preprocessing - INFO - Loaded 3 sequences from data\raw\related_sequences.fasta
+2025-10-13 18:25:01,308 - data_preprocessing - INFO - Loaded 3 total sequences
+2025-10-13 18:25:01,309 - data_preprocessing - INFO - Filtered 0/3 sequences by length
+2025-10-13 18:25:01,322 - __main__ - ERROR - Pipeline failed with error: 'length'
+2025-10-13 18:25:36,988 - __main__ - INFO - Initializing pipeline stages...
+2025-10-13 18:25:36,990 - __main__ - INFO - All pipeline stages initialized successfully
+2025-10-13 18:25:36,990 - __main__ - INFO - Starting full AI Protein Design Pipeline...
+2025-10-13 18:25:36,991 - __main__ - INFO - Starting data collection...
+2025-10-13 18:25:36,991 - data_collection - INFO - Starting data collection process...
+2025-10-13 18:25:36,991 - data_collection - INFO - Collecting sequences for target: Demo_Target_Protein
+2025-10-13 18:25:38,441 - data_collection - ERROR - Error collecting UniProt data: 400 Client Error: Bad Request for url: https://rest.uniprot.org/uniprotkb/P12345..fasta
+2025-10-13 18:25:38,442 - data_collection - INFO - Collecting PDB structure: 1ABC
+2025-10-13 18:25:41,600 - data_collection - ERROR - Error collecting PDB data: 404 Client Error: Not Found for url: https://files.rcsb.org/download/1ABC.pdb
+2025-10-13 18:25:41,602 - data_collection - INFO - Collecting AlphaFold structure: P12345
+2025-10-13 18:25:42,724 - data_collection - WARNING - AlphaFold structure not found: https://alphafold.ebi.ac.uk/files/AF-P12345-F1-model_v4.pdb
+2025-10-13 18:25:42,726 - data_collection - INFO - Collecting related sequences for reference...
+2025-10-13 18:25:42,727 - data_collection - INFO - Created related sequences file: data\raw\related_sequences.fasta
+2025-10-13 18:25:42,728 - data_collection - INFO - Data collection completed. Collected 1 files.
+2025-10-13 18:25:42,728 - __main__ - INFO - Data collection completed
+2025-10-13 18:25:42,728 - __main__ - INFO - Starting data preprocessing...
+2025-10-13 18:25:42,728 - data_preprocessing - INFO - Starting data preprocessing...
+2025-10-13 18:25:42,744 - data_preprocessing - INFO - Loaded 3 sequences from data\raw\related_sequences.fasta
+2025-10-13 18:25:42,745 - data_preprocessing - INFO - Loaded 3 total sequences
+2025-10-13 18:25:42,745 - data_preprocessing - INFO - Filtered 3/3 sequences by length
+2025-10-13 18:25:42,745 - data_preprocessing - INFO - Removed duplicates: 3 -> 3 sequences
+2025-10-13 18:25:42,767 - data_preprocessing - INFO - Preprocessing completed. Saved 3 sequences.
+2025-10-13 18:25:42,767 - data_preprocessing - INFO - Starting structure preprocessing...
+2025-10-13 18:25:42,768 - __main__ - INFO - Data preprocessing completed
+2025-10-13 18:25:42,768 - __main__ - INFO - Starting sequence generation...
+2025-10-13 18:25:42,768 - sequence_generation - INFO - Starting sequence generation...
+2025-10-13 18:25:42,783 - sequence_generation - INFO - Using template motif: SFTLSVSRPEGLVAV
+2025-10-13 18:25:42,829 - sequence_generation - INFO - Generated 100 sequences
+2025-10-13 18:25:42,829 - __main__ - INFO - Sequence generation completed
+2025-10-13 18:25:42,830 - __main__ - INFO - Starting structure prediction...
+2025-10-13 18:25:42,830 - structure_prediction - INFO - Starting structure prediction...
+2025-10-13 18:25:42,844 - __main__ - ERROR - Pipeline failed with error: name 'config' is not defined
+2025-10-13 18:26:13,949 - __main__ - INFO - Initializing pipeline stages...
+2025-10-13 18:26:13,952 - __main__ - INFO - All pipeline stages initialized successfully
+2025-10-13 18:26:13,952 - __main__ - INFO - Starting full AI Protein Design Pipeline...
+2025-10-13 18:26:13,953 - __main__ - INFO - Starting data collection...
+2025-10-13 18:26:13,953 - data_collection - INFO - Starting data collection process...
+2025-10-13 18:26:13,953 - data_collection - INFO - Collecting sequences for target: Demo_Target_Protein
+2025-10-13 18:26:15,437 - data_collection - ERROR - Error collecting UniProt data: 400 Client Error: Bad Request for url: https://rest.uniprot.org/uniprotkb/P12345..fasta
+2025-10-13 18:26:15,439 - data_collection - INFO - Collecting PDB structure: 1ABC
+2025-10-13 18:26:18,886 - data_collection - ERROR - Error collecting PDB data: 404 Client Error: Not Found for url: https://files.rcsb.org/download/1ABC.pdb
+2025-10-13 18:26:18,889 - data_collection - INFO - Collecting AlphaFold structure: P12345
+2025-10-13 18:26:20,029 - data_collection - WARNING - AlphaFold structure not found: https://alphafold.ebi.ac.uk/files/AF-P12345-F1-model_v4.pdb
+2025-10-13 18:26:20,031 - data_collection - INFO - Collecting related sequences for reference...
+2025-10-13 18:26:20,032 - data_collection - INFO - Created related sequences file: data\raw\related_sequences.fasta
+2025-10-13 18:26:20,033 - data_collection - INFO - Data collection completed. Collected 1 files.
+2025-10-13 18:26:20,033 - __main__ - INFO - Data collection completed
+2025-10-13 18:26:20,033 - __main__ - INFO - Starting data preprocessing...
+2025-10-13 18:26:20,033 - data_preprocessing - INFO - Starting data preprocessing...
+2025-10-13 18:26:20,037 - data_preprocessing - INFO - Loaded 3 sequences from data\raw\related_sequences.fasta
+2025-10-13 18:26:20,037 - data_preprocessing - INFO - Loaded 3 total sequences
+2025-10-13 18:26:20,037 - data_preprocessing - INFO - Filtered 3/3 sequences by length
+2025-10-13 18:26:20,037 - data_preprocessing - INFO - Removed duplicates: 3 -> 3 sequences
+2025-10-13 18:26:20,045 - data_preprocessing - INFO - Preprocessing completed. Saved 3 sequences.
+2025-10-13 18:26:20,046 - data_preprocessing - INFO - Starting structure preprocessing...
+2025-10-13 18:26:20,046 - __main__ - INFO - Data preprocessing completed
+2025-10-13 18:26:20,047 - __main__ - INFO - Starting sequence generation...
+2025-10-13 18:26:20,047 - sequence_generation - INFO - Starting sequence generation...
+2025-10-13 18:26:20,049 - sequence_generation - INFO - Using template motif: TSLGRNSFEVRVDAR
+2025-10-13 18:26:20,113 - sequence_generation - INFO - Generated 100 sequences
+2025-10-13 18:26:20,113 - __main__ - INFO - Sequence generation completed
+2025-10-13 18:26:20,113 - __main__ - INFO - Starting structure prediction...
+2025-10-13 18:26:20,114 - structure_prediction - INFO - Starting structure prediction...
+2025-10-13 18:26:20,133 - structure_prediction - INFO - Loaded 100 sequences for structure prediction
+2025-10-13 18:26:20,133 - structure_prediction - INFO - Predicting structure for GEN_0001 using ESMFold
+2025-10-13 18:26:20,137 - structure_prediction - INFO - Predicting structure for GEN_0002 using ESMFold
+2025-10-13 18:26:20,139 - structure_prediction - INFO - Predicting structure for GEN_0003 using ESMFold
+2025-10-13 18:26:20,142 - structure_prediction - INFO - Predicting structure for GEN_0004 using ESMFold
+2025-10-13 18:26:20,144 - structure_prediction - INFO - Predicting structure for GEN_0005 using ESMFold
+2025-10-13 18:26:20,145 - structure_prediction - INFO - Predicting structure for GEN_0006 using ESMFold
+2025-10-13 18:26:20,147 - structure_prediction - INFO - Predicting structure for GEN_0007 using ESMFold
+2025-10-13 18:26:20,149 - structure_prediction - INFO - Predicting structure for GEN_0008 using ESMFold
+2025-10-13 18:26:20,153 - structure_prediction - INFO - Predicting structure for GEN_0009 using ESMFold
+2025-10-13 18:26:20,156 - structure_prediction - INFO - Predicting structure for GEN_0010 using ESMFold
+2025-10-13 18:26:20,157 - structure_prediction - INFO - Predicting structure for GEN_0011 using ESMFold
+2025-10-13 18:26:20,159 - structure_prediction - INFO - Predicting structure for GEN_0012 using ESMFold
+2025-10-13 18:26:20,161 - structure_prediction - INFO - Predicting structure for GEN_0013 using ESMFold
+2025-10-13 18:26:20,163 - structure_prediction - INFO - Predicting structure for GEN_0014 using ESMFold
+2025-10-13 18:26:20,165 - structure_prediction - INFO - Predicting structure for GEN_0015 using ESMFold
+2025-10-13 18:26:20,167 - structure_prediction - INFO - Predicting structure for GEN_0016 using ESMFold
+2025-10-13 18:26:20,171 - structure_prediction - INFO - Predicting structure for GEN_0017 using ESMFold
+2025-10-13 18:26:20,173 - structure_prediction - INFO - Predicting structure for GEN_0018 using ESMFold
+2025-10-13 18:26:20,175 - structure_prediction - INFO - Predicting structure for GEN_0019 using ESMFold
+2025-10-13 18:26:20,178 - structure_prediction - INFO - Predicting structure for GEN_0020 using ESMFold
+2025-10-13 18:26:20,180 - structure_prediction - INFO - Predicting structure for GEN_0021 using ESMFold
+2025-10-13 18:26:20,182 - structure_prediction - INFO - Predicting structure for GEN_0022 using ESMFold
+2025-10-13 18:26:20,185 - structure_prediction - INFO - Predicting structure for GEN_0023 using ESMFold
+2025-10-13 18:26:20,189 - structure_prediction - INFO - Predicting structure for GEN_0024 using ESMFold
+2025-10-13 18:26:20,191 - structure_prediction - INFO - Predicting structure for GEN_0025 using ESMFold
+2025-10-13 18:26:20,192 - structure_prediction - INFO - Predicting structure for GEN_0026 using ESMFold
+2025-10-13 18:26:20,194 - structure_prediction - INFO - Predicting structure for GEN_0027 using ESMFold
+2025-10-13 18:26:20,196 - structure_prediction - INFO - Predicting structure for GEN_0028 using ESMFold
+2025-10-13 18:26:20,198 - structure_prediction - INFO - Predicting structure for GEN_0029 using ESMFold
+2025-10-13 18:26:20,201 - structure_prediction - INFO - Predicting structure for GEN_0030 using ESMFold
+2025-10-13 18:26:20,205 - structure_prediction - INFO - Predicting structure for GEN_0031 using ESMFold
+2025-10-13 18:26:20,207 - structure_prediction - INFO - Predicting structure for GEN_0032 using ESMFold
+2025-10-13 18:26:20,209 - structure_prediction - INFO - Predicting structure for GEN_0033 using ESMFold
+2025-10-13 18:26:20,211 - structure_prediction - INFO - Predicting structure for GEN_0034 using ESMFold
+2025-10-13 18:26:20,213 - structure_prediction - INFO - Predicting structure for GEN_0035 using ESMFold
+2025-10-13 18:26:20,215 - structure_prediction - INFO - Predicting structure for GEN_0036 using ESMFold
+2025-10-13 18:26:20,217 - structure_prediction - INFO - Predicting structure for GEN_0037 using ESMFold
+2025-10-13 18:26:20,220 - structure_prediction - INFO - Predicting structure for GEN_0038 using ESMFold
+2025-10-13 18:26:20,223 - structure_prediction - INFO - Predicting structure for GEN_0039 using ESMFold
+2025-10-13 18:26:20,225 - structure_prediction - INFO - Predicting structure for GEN_0040 using ESMFold
+2025-10-13 18:26:20,227 - structure_prediction - INFO - Predicting structure for GEN_0041 using ESMFold
+2025-10-13 18:26:20,228 - structure_prediction - INFO - Predicting structure for GEN_0042 using ESMFold
+2025-10-13 18:26:20,231 - structure_prediction - INFO - Predicting structure for GEN_0043 using ESMFold
+2025-10-13 18:26:20,233 - structure_prediction - INFO - Predicting structure for GEN_0044 using ESMFold
+2025-10-13 18:26:20,235 - structure_prediction - INFO - Predicting structure for GEN_0045 using ESMFold
+2025-10-13 18:26:20,238 - structure_prediction - INFO - Predicting structure for GEN_0046 using ESMFold
+2025-10-13 18:26:20,240 - structure_prediction - INFO - Predicting structure for GEN_0047 using ESMFold
+2025-10-13 18:26:20,243 - structure_prediction - INFO - Predicting structure for GEN_0048 using ESMFold
+2025-10-13 18:26:20,245 - structure_prediction - INFO - Predicting structure for GEN_0049 using ESMFold
+2025-10-13 18:26:20,248 - structure_prediction - INFO - Predicting structure for GEN_0050 using ESMFold
+2025-10-13 18:26:20,250 - structure_prediction - INFO - Predicting structure for GEN_0051 using ESMFold
+2025-10-13 18:26:20,254 - structure_prediction - INFO - Predicting structure for GEN_0052 using ESMFold
+2025-10-13 18:26:20,256 - structure_prediction - INFO - Predicting structure for GEN_0053 using ESMFold
+2025-10-13 18:26:20,258 - structure_prediction - INFO - Predicting structure for GEN_0054 using ESMFold
+2025-10-13 18:26:20,260 - structure_prediction - INFO - Predicting structure for GEN_0055 using ESMFold
+2025-10-13 18:26:20,263 - structure_prediction - INFO - Predicting structure for GEN_0056 using ESMFold
+2025-10-13 18:26:20,265 - structure_prediction - INFO - Predicting structure for GEN_0057 using ESMFold
+2025-10-13 18:26:20,267 - structure_prediction - INFO - Predicting structure for GEN_0058 using ESMFold
+2025-10-13 18:26:20,271 - structure_prediction - INFO - Predicting structure for GEN_0059 using ESMFold
+2025-10-13 18:26:20,273 - structure_prediction - INFO - Predicting structure for GEN_0060 using ESMFold
+2025-10-13 18:26:20,276 - structure_prediction - INFO - Predicting structure for GEN_0061 using ESMFold
+2025-10-13 18:26:20,278 - structure_prediction - INFO - Predicting structure for GEN_0062 using ESMFold
+2025-10-13 18:26:20,280 - structure_prediction - INFO - Predicting structure for GEN_0063 using ESMFold
+2025-10-13 18:26:20,282 - structure_prediction - INFO - Predicting structure for GEN_0064 using ESMFold
+2025-10-13 18:26:20,285 - structure_prediction - INFO - Predicting structure for GEN_0065 using ESMFold
+2025-10-13 18:26:20,288 - structure_prediction - INFO - Predicting structure for GEN_0066 using ESMFold
+2025-10-13 18:26:20,290 - structure_prediction - INFO - Predicting structure for GEN_0067 using ESMFold
+2025-10-13 18:26:20,293 - structure_prediction - INFO - Predicting structure for GEN_0068 using ESMFold
+2025-10-13 18:26:20,295 - structure_prediction - INFO - Predicting structure for GEN_0069 using ESMFold
+2025-10-13 18:26:20,297 - structure_prediction - INFO - Predicting structure for GEN_0070 using ESMFold
+2025-10-13 18:26:20,299 - structure_prediction - INFO - Predicting structure for GEN_0071 using ESMFold
+2025-10-13 18:26:20,302 - structure_prediction - INFO - Predicting structure for GEN_0072 using ESMFold
+2025-10-13 18:26:20,306 - structure_prediction - INFO - Predicting structure for GEN_0073 using ESMFold
+2025-10-13 18:26:20,309 - structure_prediction - INFO - Predicting structure for GEN_0074 using ESMFold
+2025-10-13 18:26:20,311 - structure_prediction - INFO - Predicting structure for GEN_0075 using ESMFold
+2025-10-13 18:26:20,314 - structure_prediction - INFO - Predicting structure for GEN_0076 using ESMFold
+2025-10-13 18:26:20,317 - structure_prediction - INFO - Predicting structure for GEN_0077 using ESMFold
+2025-10-13 18:26:20,323 - structure_prediction - INFO - Predicting structure for GEN_0078 using ESMFold
+2025-10-13 18:26:20,326 - structure_prediction - INFO - Predicting structure for GEN_0079 using ESMFold
+2025-10-13 18:26:20,329 - structure_prediction - INFO - Predicting structure for GEN_0080 using ESMFold
+2025-10-13 18:26:20,332 - structure_prediction - INFO - Predicting structure for GEN_0081 using ESMFold
+2025-10-13 18:26:20,342 - structure_prediction - INFO - Predicting structure for GEN_0082 using ESMFold
+2025-10-13 18:26:20,346 - structure_prediction - INFO - Predicting structure for GEN_0083 using ESMFold
+2025-10-13 18:26:20,349 - structure_prediction - INFO - Predicting structure for GEN_0084 using ESMFold
+2025-10-13 18:26:20,354 - structure_prediction - INFO - Predicting structure for GEN_0085 using ESMFold
+2025-10-13 18:26:20,357 - structure_prediction - INFO - Predicting structure for GEN_0086 using ESMFold
+2025-10-13 18:26:20,361 - structure_prediction - INFO - Predicting structure for GEN_0087 using ESMFold
+2025-10-13 18:26:20,363 - structure_prediction - INFO - Predicting structure for GEN_0088 using ESMFold
+2025-10-13 18:26:20,365 - structure_prediction - INFO - Predicting structure for GEN_0089 using ESMFold
+2025-10-13 18:26:20,367 - structure_prediction - INFO - Predicting structure for GEN_0090 using ESMFold
+2025-10-13 18:26:20,371 - structure_prediction - INFO - Predicting structure for GEN_0091 using ESMFold
+2025-10-13 18:26:20,373 - structure_prediction - INFO - Predicting structure for GEN_0092 using ESMFold
+2025-10-13 18:26:20,376 - structure_prediction - INFO - Predicting structure for GEN_0093 using ESMFold
+2025-10-13 18:26:20,378 - structure_prediction - INFO - Predicting structure for GEN_0094 using ESMFold
+2025-10-13 18:26:20,381 - structure_prediction - INFO - Predicting structure for GEN_0095 using ESMFold
+2025-10-13 18:26:20,383 - structure_prediction - INFO - Predicting structure for GEN_0096 using ESMFold
+2025-10-13 18:26:20,387 - structure_prediction - INFO - Predicting structure for GEN_0097 using ESMFold
+2025-10-13 18:26:20,390 - structure_prediction - INFO - Predicting structure for GEN_0098 using ESMFold
+2025-10-13 18:26:20,393 - structure_prediction - INFO - Predicting structure for GEN_0099 using ESMFold
+2025-10-13 18:26:20,395 - structure_prediction - INFO - Predicting structure for GEN_0100 using ESMFold
+2025-10-13 18:26:20,397 - structure_prediction - INFO - High confidence structures: 83
+2025-10-13 18:26:20,397 - structure_prediction - INFO - Low confidence structures: 17
+2025-10-13 18:26:20,401 - structure_prediction - INFO - Structure prediction completed. 83 high-confidence structures.
+2025-10-13 18:26:20,403 - __main__ - INFO - Structure prediction completed
+2025-10-13 18:26:20,403 - __main__ - INFO - Starting docking analysis...
+2025-10-13 18:26:20,403 - docking - INFO - Starting docking analysis...
+2025-10-13 18:26:20,404 - __main__ - ERROR - Pipeline failed with error: name 'config' is not defined
+2025-10-13 18:26:44,486 - __main__ - INFO - Initializing pipeline stages...
+2025-10-13 18:26:44,489 - __main__ - INFO - All pipeline stages initialized successfully
+2025-10-13 18:26:44,489 - __main__ - INFO - Starting full AI Protein Design Pipeline...
+2025-10-13 18:26:44,489 - __main__ - INFO - Starting data collection...
+2025-10-13 18:26:44,489 - data_collection - INFO - Starting data collection process...
+2025-10-13 18:26:44,489 - data_collection - INFO - Collecting sequences for target: Demo_Target_Protein
+2025-10-13 18:26:45,920 - data_collection - ERROR - Error collecting UniProt data: 400 Client Error: Bad Request for url: https://rest.uniprot.org/uniprotkb/P12345..fasta
+2025-10-13 18:26:45,922 - data_collection - INFO - Collecting PDB structure: 1ABC
+2025-10-13 18:26:48,841 - data_collection - ERROR - Error collecting PDB data: 404 Client Error: Not Found for url: https://files.rcsb.org/download/1ABC.pdb
+2025-10-13 18:26:48,843 - data_collection - INFO - Collecting AlphaFold structure: P12345
+2025-10-13 18:26:49,950 - data_collection - WARNING - AlphaFold structure not found: https://alphafold.ebi.ac.uk/files/AF-P12345-F1-model_v4.pdb
+2025-10-13 18:26:49,952 - data_collection - INFO - Collecting related sequences for reference...
+2025-10-13 18:26:49,953 - data_collection - INFO - Created related sequences file: data\raw\related_sequences.fasta
+2025-10-13 18:26:49,954 - data_collection - INFO - Data collection completed. Collected 1 files.
+2025-10-13 18:26:49,954 - __main__ - INFO - Data collection completed
+2025-10-13 18:26:49,954 - __main__ - INFO - Starting data preprocessing...
+2025-10-13 18:26:49,954 - data_preprocessing - INFO - Starting data preprocessing...
+2025-10-13 18:26:49,958 - data_preprocessing - INFO - Loaded 3 sequences from data\raw\related_sequences.fasta
+2025-10-13 18:26:49,958 - data_preprocessing - INFO - Loaded 3 total sequences
+2025-10-13 18:26:49,958 - data_preprocessing - INFO - Filtered 3/3 sequences by length
+2025-10-13 18:26:49,958 - data_preprocessing - INFO - Removed duplicates: 3 -> 3 sequences
+2025-10-13 18:26:49,967 - data_preprocessing - INFO - Preprocessing completed. Saved 3 sequences.
+2025-10-13 18:26:49,968 - data_preprocessing - INFO - Starting structure preprocessing...
+2025-10-13 18:26:49,968 - __main__ - INFO - Data preprocessing completed
+2025-10-13 18:26:49,968 - __main__ - INFO - Starting sequence generation...
+2025-10-13 18:26:49,968 - sequence_generation - INFO - Starting sequence generation...
+2025-10-13 18:26:49,971 - sequence_generation - INFO - Using template motif: SFTLSVSRPEGLVAR
+2025-10-13 18:26:50,027 - sequence_generation - INFO - Generated 100 sequences
+2025-10-13 18:26:50,028 - __main__ - INFO - Sequence generation completed
+2025-10-13 18:26:50,028 - __main__ - INFO - Starting structure prediction...
+2025-10-13 18:26:50,028 - structure_prediction - INFO - Starting structure prediction...
+2025-10-13 18:26:50,048 - structure_prediction - INFO - Loaded 100 sequences for structure prediction
+2025-10-13 18:26:50,049 - structure_prediction - INFO - Predicting structure for GEN_0001 using ESMFold
+2025-10-13 18:26:50,050 - structure_prediction - INFO - Predicting structure for GEN_0002 using ESMFold
+2025-10-13 18:26:50,052 - structure_prediction - INFO - Predicting structure for GEN_0003 using ESMFold
+2025-10-13 18:26:50,055 - structure_prediction - INFO - Predicting structure for GEN_0004 using ESMFold
+2025-10-13 18:26:50,061 - structure_prediction - INFO - Predicting structure for GEN_0005 using ESMFold
+2025-10-13 18:26:50,064 - structure_prediction - INFO - Predicting structure for GEN_0006 using ESMFold
+2025-10-13 18:26:50,067 - structure_prediction - INFO - Predicting structure for GEN_0007 using ESMFold
+2025-10-13 18:26:50,069 - structure_prediction - INFO - Predicting structure for GEN_0008 using ESMFold
+2025-10-13 18:26:50,074 - structure_prediction - INFO - Predicting structure for GEN_0009 using ESMFold
+2025-10-13 18:26:50,077 - structure_prediction - INFO - Predicting structure for GEN_0010 using ESMFold
+2025-10-13 18:26:50,079 - structure_prediction - INFO - Predicting structure for GEN_0011 using ESMFold
+2025-10-13 18:26:50,082 - structure_prediction - INFO - Predicting structure for GEN_0012 using ESMFold
+2025-10-13 18:26:50,085 - structure_prediction - INFO - Predicting structure for GEN_0013 using ESMFold
+2025-10-13 18:26:50,089 - structure_prediction - INFO - Predicting structure for GEN_0014 using ESMFold
+2025-10-13 18:26:50,092 - structure_prediction - INFO - Predicting structure for GEN_0015 using ESMFold
+2025-10-13 18:26:50,096 - structure_prediction - INFO - Predicting structure for GEN_0016 using ESMFold
+2025-10-13 18:26:50,099 - structure_prediction - INFO - Predicting structure for GEN_0017 using ESMFold
+2025-10-13 18:26:50,105 - structure_prediction - INFO - Predicting structure for GEN_0018 using ESMFold
+2025-10-13 18:26:50,109 - structure_prediction - INFO - Predicting structure for GEN_0019 using ESMFold
+2025-10-13 18:26:50,113 - structure_prediction - INFO - Predicting structure for GEN_0020 using ESMFold
+2025-10-13 18:26:50,116 - structure_prediction - INFO - Predicting structure for GEN_0021 using ESMFold
+2025-10-13 18:26:50,119 - structure_prediction - INFO - Predicting structure for GEN_0022 using ESMFold
+2025-10-13 18:26:50,122 - structure_prediction - INFO - Predicting structure for GEN_0023 using ESMFold
+2025-10-13 18:26:50,124 - structure_prediction - INFO - Predicting structure for GEN_0024 using ESMFold
+2025-10-13 18:26:50,127 - structure_prediction - INFO - Predicting structure for GEN_0025 using ESMFold
+2025-10-13 18:26:50,128 - structure_prediction - INFO - Predicting structure for GEN_0026 using ESMFold
+2025-10-13 18:26:50,131 - structure_prediction - INFO - Predicting structure for GEN_0027 using ESMFold
+2025-10-13 18:26:50,133 - structure_prediction - INFO - Predicting structure for GEN_0028 using ESMFold
+2025-10-13 18:26:50,136 - structure_prediction - INFO - Predicting structure for GEN_0029 using ESMFold
+2025-10-13 18:26:50,140 - structure_prediction - INFO - Predicting structure for GEN_0030 using ESMFold
+2025-10-13 18:26:50,142 - structure_prediction - INFO - Predicting structure for GEN_0031 using ESMFold
+2025-10-13 18:26:50,143 - structure_prediction - INFO - Predicting structure for GEN_0032 using ESMFold
+2025-10-13 18:26:50,145 - structure_prediction - INFO - Predicting structure for GEN_0033 using ESMFold
+2025-10-13 18:26:50,147 - structure_prediction - INFO - Predicting structure for GEN_0034 using ESMFold
+2025-10-13 18:26:50,149 - structure_prediction - INFO - Predicting structure for GEN_0035 using ESMFold
+2025-10-13 18:26:50,150 - structure_prediction - INFO - Predicting structure for GEN_0036 using ESMFold
+2025-10-13 18:26:50,151 - structure_prediction - INFO - Predicting structure for GEN_0037 using ESMFold
+2025-10-13 18:26:50,154 - structure_prediction - INFO - Predicting structure for GEN_0038 using ESMFold
+2025-10-13 18:26:50,157 - structure_prediction - INFO - Predicting structure for GEN_0039 using ESMFold
+2025-10-13 18:26:50,159 - structure_prediction - INFO - Predicting structure for GEN_0040 using ESMFold
+2025-10-13 18:26:50,161 - structure_prediction - INFO - Predicting structure for GEN_0041 using ESMFold
+2025-10-13 18:26:50,163 - structure_prediction - INFO - Predicting structure for GEN_0042 using ESMFold
+2025-10-13 18:26:50,165 - structure_prediction - INFO - Predicting structure for GEN_0043 using ESMFold
+2025-10-13 18:26:50,167 - structure_prediction - INFO - Predicting structure for GEN_0044 using ESMFold
+2025-10-13 18:26:50,168 - structure_prediction - INFO - Predicting structure for GEN_0045 using ESMFold
+2025-10-13 18:26:50,170 - structure_prediction - INFO - Predicting structure for GEN_0046 using ESMFold
+2025-10-13 18:26:50,172 - structure_prediction - INFO - Predicting structure for GEN_0047 using ESMFold
+2025-10-13 18:26:50,174 - structure_prediction - INFO - Predicting structure for GEN_0048 using ESMFold
+2025-10-13 18:26:50,176 - structure_prediction - INFO - Predicting structure for GEN_0049 using ESMFold
+2025-10-13 18:26:50,177 - structure_prediction - INFO - Predicting structure for GEN_0050 using ESMFold
+2025-10-13 18:26:50,179 - structure_prediction - INFO - Predicting structure for GEN_0051 using ESMFold
+2025-10-13 18:26:50,182 - structure_prediction - INFO - Predicting structure for GEN_0052 using ESMFold
+2025-10-13 18:26:50,183 - structure_prediction - INFO - Predicting structure for GEN_0053 using ESMFold
+2025-10-13 18:26:50,185 - structure_prediction - INFO - Predicting structure for GEN_0054 using ESMFold
+2025-10-13 18:26:50,187 - structure_prediction - INFO - Predicting structure for GEN_0055 using ESMFold
+2025-10-13 18:26:50,189 - structure_prediction - INFO - Predicting structure for GEN_0056 using ESMFold
+2025-10-13 18:26:50,191 - structure_prediction - INFO - Predicting structure for GEN_0057 using ESMFold
+2025-10-13 18:26:50,193 - structure_prediction - INFO - Predicting structure for GEN_0058 using ESMFold
+2025-10-13 18:26:50,194 - structure_prediction - INFO - Predicting structure for GEN_0059 using ESMFold
+2025-10-13 18:26:50,196 - structure_prediction - INFO - Predicting structure for GEN_0060 using ESMFold
+2025-10-13 18:26:50,197 - structure_prediction - INFO - Predicting structure for GEN_0061 using ESMFold
+2025-10-13 18:26:50,199 - structure_prediction - INFO - Predicting structure for GEN_0062 using ESMFold
+2025-10-13 18:26:50,200 - structure_prediction - INFO - Predicting structure for GEN_0063 using ESMFold
+2025-10-13 18:26:50,202 - structure_prediction - INFO - Predicting structure for GEN_0064 using ESMFold
+2025-10-13 18:26:50,203 - structure_prediction - INFO - Predicting structure for GEN_0065 using ESMFold
+2025-10-13 18:26:50,206 - structure_prediction - INFO - Predicting structure for GEN_0066 using ESMFold
+2025-10-13 18:26:50,207 - structure_prediction - INFO - Predicting structure for GEN_0067 using ESMFold
+2025-10-13 18:26:50,209 - structure_prediction - INFO - Predicting structure for GEN_0068 using ESMFold
+2025-10-13 18:26:50,210 - structure_prediction - INFO - Predicting structure for GEN_0069 using ESMFold
+2025-10-13 18:26:50,211 - structure_prediction - INFO - Predicting structure for GEN_0070 using ESMFold
+2025-10-13 18:26:50,213 - structure_prediction - INFO - Predicting structure for GEN_0071 using ESMFold
+2025-10-13 18:26:50,214 - structure_prediction - INFO - Predicting structure for GEN_0072 using ESMFold
+2025-10-13 18:26:50,216 - structure_prediction - INFO - Predicting structure for GEN_0073 using ESMFold
+2025-10-13 18:26:50,217 - structure_prediction - INFO - Predicting structure for GEN_0074 using ESMFold
+2025-10-13 18:26:50,219 - structure_prediction - INFO - Predicting structure for GEN_0075 using ESMFold
+2025-10-13 18:26:50,221 - structure_prediction - INFO - Predicting structure for GEN_0076 using ESMFold
+2025-10-13 18:26:50,223 - structure_prediction - INFO - Predicting structure for GEN_0077 using ESMFold
+2025-10-13 18:26:50,225 - structure_prediction - INFO - Predicting structure for GEN_0078 using ESMFold
+2025-10-13 18:26:50,227 - structure_prediction - INFO - Predicting structure for GEN_0079 using ESMFold
+2025-10-13 18:26:50,229 - structure_prediction - INFO - Predicting structure for GEN_0080 using ESMFold
+2025-10-13 18:26:50,231 - structure_prediction - INFO - Predicting structure for GEN_0081 using ESMFold
+2025-10-13 18:26:50,232 - structure_prediction - INFO - Predicting structure for GEN_0082 using ESMFold
+2025-10-13 18:26:50,234 - structure_prediction - INFO - Predicting structure for GEN_0083 using ESMFold
+2025-10-13 18:26:50,235 - structure_prediction - INFO - Predicting structure for GEN_0084 using ESMFold
+2025-10-13 18:26:50,238 - structure_prediction - INFO - Predicting structure for GEN_0085 using ESMFold
+2025-10-13 18:26:50,240 - structure_prediction - INFO - Predicting structure for GEN_0086 using ESMFold
+2025-10-13 18:26:50,241 - structure_prediction - INFO - Predicting structure for GEN_0087 using ESMFold
+2025-10-13 18:26:50,243 - structure_prediction - INFO - Predicting structure for GEN_0088 using ESMFold
+2025-10-13 18:26:50,244 - structure_prediction - INFO - Predicting structure for GEN_0089 using ESMFold
+2025-10-13 18:26:50,246 - structure_prediction - INFO - Predicting structure for GEN_0090 using ESMFold
+2025-10-13 18:26:50,247 - structure_prediction - INFO - Predicting structure for GEN_0091 using ESMFold
+2025-10-13 18:26:50,249 - structure_prediction - INFO - Predicting structure for GEN_0092 using ESMFold
+2025-10-13 18:26:50,250 - structure_prediction - INFO - Predicting structure for GEN_0093 using ESMFold
+2025-10-13 18:26:50,252 - structure_prediction - INFO - Predicting structure for GEN_0094 using ESMFold
+2025-10-13 18:26:50,253 - structure_prediction - INFO - Predicting structure for GEN_0095 using ESMFold
+2025-10-13 18:26:50,256 - structure_prediction - INFO - Predicting structure for GEN_0096 using ESMFold
+2025-10-13 18:26:50,257 - structure_prediction - INFO - Predicting structure for GEN_0097 using ESMFold
+2025-10-13 18:26:50,259 - structure_prediction - INFO - Predicting structure for GEN_0098 using ESMFold
+2025-10-13 18:26:50,260 - structure_prediction - INFO - Predicting structure for GEN_0099 using ESMFold
+2025-10-13 18:26:50,262 - structure_prediction - INFO - Predicting structure for GEN_0100 using ESMFold
+2025-10-13 18:26:50,263 - structure_prediction - INFO - High confidence structures: 82
+2025-10-13 18:26:50,263 - structure_prediction - INFO - Low confidence structures: 18
+2025-10-13 18:26:50,266 - structure_prediction - INFO - Structure prediction completed. 82 high-confidence structures.
+2025-10-13 18:26:50,267 - __main__ - INFO - Structure prediction completed
+2025-10-13 18:26:50,267 - __main__ - INFO - Starting docking analysis...
+2025-10-13 18:26:50,267 - docking - INFO - Starting docking analysis...
+2025-10-13 18:26:50,268 - docking - ERROR - No target structure found for docking
+2025-10-13 18:26:50,268 - __main__ - INFO - Docking analysis completed
+2025-10-13 18:26:50,268 - __main__ - INFO - Starting stability analysis...
+2025-10-13 18:26:50,268 - stability_analysis - INFO - Starting stability analysis...
+2025-10-13 18:26:50,268 - stability_analysis - WARNING - No top binders file found
+2025-10-13 18:26:50,268 - stability_analysis - WARNING - No top binders found for stability analysis
+2025-10-13 18:26:50,268 - stability_analysis - INFO - Running stability proxy analysis for DEMO_001
+2025-10-13 18:26:50,269 - stability_analysis - INFO - Stability proxy analysis completed for DEMO_001
+2025-10-13 18:26:50,269 - stability_analysis - INFO - Running stability proxy analysis for DEMO_002
+2025-10-13 18:26:50,269 - stability_analysis - INFO - Stability proxy analysis completed for DEMO_002
+2025-10-13 18:26:50,269 - stability_analysis - INFO - Running stability proxy analysis for DEMO_003
+2025-10-13 18:26:50,269 - stability_analysis - INFO - Stability proxy analysis completed for DEMO_003
+2025-10-13 18:26:50,278 - stability_analysis - INFO - Stability analysis completed. 3 structures analyzed.
+2025-10-13 18:26:50,278 - __main__ - INFO - Stability analysis completed
+2025-10-13 18:26:50,279 - __main__ - INFO - Starting developability assessment...
+2025-10-13 18:26:50,279 - developability - INFO - Starting developability assessment...
+2025-10-13 18:26:50,298 - developability - INFO - Loaded 2 stable candidates for developability assessment
+2025-10-13 18:26:50,298 - developability - ERROR - Error assessing solubility: division by zero
+2025-10-13 18:26:50,298 - developability - ERROR - Error assessing aggregation: division by zero
+2025-10-13 18:26:50,298 - developability - ERROR - Error assessing manufacturability: division by zero
+2025-10-13 18:26:50,298 - developability - INFO - Assessed DEMO_001: fail
+2025-10-13 18:26:50,299 - developability - ERROR - Error assessing solubility: division by zero
+2025-10-13 18:26:50,299 - developability - ERROR - Error assessing aggregation: division by zero
+2025-10-13 18:26:50,299 - developability - ERROR - Error assessing manufacturability: division by zero
+2025-10-13 18:26:50,299 - developability - INFO - Assessed DEMO_002: fail
+2025-10-13 18:26:50,301 - developability - INFO - Developability assessment completed. 2 candidates assessed.
+2025-10-13 18:26:50,301 - __main__ - INFO - Developability assessment completed
+2025-10-13 18:26:50,301 - __main__ - INFO - Starting report generation...
+2025-10-13 18:26:50,301 - reporting - INFO - Generating comprehensive pipeline report...
+2025-10-13 18:26:50,301 - reporting - INFO - Creating visualizations...
+2025-10-13 18:26:56,080 - reporting - INFO - Visualizations created
+2025-10-13 18:26:56,090 - reporting - INFO - Report generation completed. Files saved to: results\reports
+2025-10-13 18:26:56,091 - __main__ - INFO - Report generation completed
+2025-10-13 18:26:56,091 - __main__ - INFO - Pipeline completed successfully in 0:00:11.601752
+2025-10-13 18:26:56,091 - __main__ - INFO - Results saved to: results/reports
