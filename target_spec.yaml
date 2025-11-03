@@ -66,6 +66,13 @@ output_formats:
   plots: "PNG"
 
 personalization:
-  enabled: false
-  hla_types: []  # Patient HLA alleles
-  snp_data: ""   # Path to SNP data file
+  enabled: true
+  hla_types: ["HLA-A*02:01", "HLA-B*07:02"]  # Example HLA alleles
+  snp_data: "data/genomic_variants.vcf"   # Path to SNP data file
+  genomic_mapping:
+    variants_to_amino_acids: true
+    mutation_hotspots: ["position_123", "position_456"]
+    patient_specific_constraints:
+      avoid_toxicity: true
+      maintain_stability: true
+      preserve_function: true

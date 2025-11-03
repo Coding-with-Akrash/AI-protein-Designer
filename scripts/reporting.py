@@ -103,6 +103,10 @@ class ReportGenerator:
         # 8. Interactive dashboard
         self._create_interactive_dashboard(results)
 
+        # 9. Scientific validation visualizations
+        if 'scientific_validation' in results:
+            self._create_validation_visualizations(results['scientific_validation'])
+
         self.logger.info("Visualizations created")
 
     def _create_pipeline_overview(self):
@@ -155,7 +159,7 @@ class ReportGenerator:
             if props_file.exists():
                 df = pd.read_csv(props_file)
 
-                fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+                fig, axes = plt.subplots(2, 3, figsize=(15, 10))
 
                 # Length distribution
                 axes[0,0].hist(df['length'], bins=20, alpha=0.7, edgecolor='black')
@@ -172,18 +176,31 @@ class ReportGenerator:
                 axes[0,1].grid(True, alpha=0.3)
 
                 # Hydrophobicity distribution
-                axes[1,0].hist(df['hydrophobicity'], bins=20, alpha=0.7, edgecolor='black')
-                axes[1,0].set_xlabel('Hydrophobicity')
-                axes[1,0].set_ylabel('Count')
-                axes[1,0].set_title('Hydrophobicity Distribution')
-                axes[1,0].grid(True, alpha=0.3)
+                axes[0,2].hist(df['hydrophobicity'], bins=20, alpha=0.7, edgecolor='black')
+                axes[0,2].set_xlabel('Hydrophobicity')
+                axes[0,2].set_ylabel('Count')
+                axes[0,2].set_title('Hydrophobicity Distribution')
+                axes[0,2].grid(True, alpha=0.3)
 
                 # Scatter plot: length vs hydrophobicity
-                axes[1,1].scatter(df['length'], df['hydrophobicity'], alpha=0.6)
-                axes[1,1].set_xlabel('Sequence Length')
+                axes[1,0].scatter(df['length'], df['hydrophobicity'], alpha=0.6)
+                axes[1,0].set_xlabel('Sequence Length')
+                axes[1,0].set_ylabel('Hydrophobicity')
+                axes[1,0].grid(True, alpha=0.3)
+
+                # Scatter plot: charge vs hydrophobicity
+                axes[1,1].scatter(df['charge'], df['hydrophobicity'], alpha=0.6)
+                axes[1,1].set_xlabel('Net Charge')
                 axes[1,1].set_ylabel('Hydrophobicity')
-                axes[1,1].set_title('Length vs Hydrophobicity')
                 axes[1,1].grid(True, alpha=0.3)
+
+                # Molecular weight distribution (if available)
+                if 'molecular_weight' in df.columns:
+                    axes[1,2].hist(df['molecular_weight'], bins=20, alpha=0.7, edgecolor='black')
+                    axes[1,2].set_xlabel('Molecular Weight (Da)')
+                    axes[1,2].set_ylabel('Count')
+                    axes[1,2].set_title('Molecular Weight Distribution')
+                    axes[1,2].grid(True, alpha=0.3)
 
                 plt.tight_layout()
                 plt.savefig(self.reports_output_path / "sequence_properties.png",
@@ -479,6 +496,81 @@ class ReportGenerator:
 
         except Exception as e:
             self.logger.error(f"Error creating interactive dashboard: {e}")
+
+    def _create_validation_visualizations(self, validation_results: Dict):
+        """Create visualizations for scientific validation results"""
+        try:
+            fig, axes = plt.subplots(2, 2, figsize=(15, 12))
+            fig.suptitle('Scientific Validation Results', fontsize=16)
+
+            # Baseline comparison
+            if 'baseline_comparison' in validation_results:
+                baseline_data = validation_results['baseline_comparison']
+                models = list(baseline_data.keys())
+                pipeline_means = [baseline_data[m]['comparison'].get('charge', {}).get('pipeline_mean', 0) for m in models]
+                baseline_means = [baseline_data[m]['comparison'].get('charge', {}).get('baseline_mean', 0) for m in models]
+
+                x = np.arange(len(models))
+                width = 0.35
+
+                axes[0,0].bar(x - width/2, pipeline_means, width, label='Pipeline', alpha=0.7)
+                axes[0,0].bar(x + width/2, baseline_means, width, label='Baseline', alpha=0.7)
+                axes[0,0].set_xlabel('Models')
+                axes[0,0].set_ylabel('Net Charge')
+                axes[0,0].set_title('Baseline Comparison - Net Charge')
+                axes[0,0].set_xticks(x)
+                axes[0,0].set_xticklabels(models, rotation=45)
+                axes[0,0].legend()
+                axes[0,0].grid(True, alpha=0.3)
+
+            # Performance metrics
+            if 'performance_metrics' in validation_results:
+                perf_data = validation_results['performance_metrics']
+                metrics = list(perf_data.keys())
+                values = [list(perf_data[m].values())[0] if perf_data[m] else 0 for m in metrics]
+
+                axes[0,1].bar(metrics, values, alpha=0.7, color='green')
+                axes[0,1].set_ylabel('Score')
+                axes[0,1].set_title('Performance Metrics')
+                axes[0,1].tick_params(axis='x', rotation=45)
+                axes[0,1].grid(True, alpha=0.3)
+
+            # Statistical validation
+            if 'statistical_validation' in validation_results:
+                stat_data = validation_results['statistical_validation']
+                if 'sequence_diversity' in stat_data:
+                    diversity = stat_data['sequence_diversity']
+                    labels = ['Mean Identity', 'Diversity Score']
+                    values = [diversity.get('mean_identity', 0), diversity.get('diversity_score', 0)]
+
+                    axes[1,0].bar(labels, values, alpha=0.7, color='blue')
+                    axes[1,0].set_ylabel('Score')
+                    axes[1,0].set_title('Sequence Diversity Metrics')
+                    axes[1,0].grid(True, alpha=0.3)
+
+            # Literature comparison
+            if 'literature_comparison' in validation_results:
+                lit_data = validation_results['literature_comparison']
+                if 'performance_comparison' in lit_data:
+                    perf_comp = lit_data['performance_comparison']
+                    methods = list(perf_comp['sequence_generation'].keys())
+                    diversity_scores = [perf_comp['sequence_generation'][m]['diversity'] for m in methods]
+
+                    axes[1,1].bar(methods, diversity_scores, alpha=0.7, color='purple')
+                    axes[1,1].set_ylabel('Diversity Score')
+                    axes[1,1].set_title('Literature Comparison - Diversity')
+                    axes[1,1].tick_params(axis='x', rotation=45)
+                    axes[1,1].grid(True, alpha=0.3)
+
+            plt.tight_layout()
+            plt.savefig(self.reports_output_path / "scientific_validation.png",
+                       dpi=self.viz_config['dpi'], bbox_inches='tight')
+            plt.close()
+
+            self.logger.info("Created scientific validation visualizations")
+
+        except Exception as e:
+            self.logger.error(f"Error creating validation visualizations: {e}")
 
     def _extract_dashboard_metrics(self, results: Dict) -> Dict:
         """Extract key metrics for dashboard"""

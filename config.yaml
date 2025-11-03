@@ -65,6 +65,51 @@ quality:
   docking_energy_threshold: -7.0  # kcal/mol
   rmsd_threshold: 2.0  # Å
 
+# Scientific validation settings
+validation:
+  enable_benchmarking: true
+  baseline_models: ["ProGen", "ESM-1b", "Random"]
+  statistical_tests: ["t-test", "mann-whitney", "anova"]
+  confidence_level: 0.95
+  min_sample_size: 30
+  cross_validation_folds: 5
+
+# Data provenance and ethics
+data_provenance:
+  sources:
+    - name: "UniProt"
+      type: "public_database"
+      license: "CC BY 4.0"
+      anonymized: true
+    - name: "PDB"
+      type: "public_database"
+      license: "PDB License"
+      anonymized: true
+    - name: "AlphaFold DB"
+      type: "public_database"
+      license: "CC0"
+      anonymized: true
+  ethical_compliance:
+    gdpr_compliant: true
+    hipaa_compliant: false  # Not applicable for public data
+    data_usage_policy: "Research and educational purposes only"
+    consent_obtained: true  # Public data
+
+# Computational reproducibility
+reproducibility:
+  python_version: "3.8+"
+  hardware_requirements:
+    min_ram: "8GB"
+    recommended_ram: "16GB+"
+    gpu_required: false
+    recommended_gpu: "CUDA-compatible GPU"
+  dependency_versions:
+    torch: "1.12.0+"
+    esm: "2.0.0+"
+    biopython: "1.79+"
+  docker_image: "ai-protein-design:v1.0.0"
+  singularity_container: "ai-protein-design_v1.0.0.sif"
+
 # Visualization settings
 visualization:
   dpi: 300

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Protein Design Pipeline - User Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #00d4ff, #090979, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border-left: 4px solid #00d4ff;
+        }
+
+        .form-section h3 {
+            color: #00d4ff;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1em;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .file-upload {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .file-upload input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-upload label {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .file-upload label:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            color: #1a1a2e;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card h4 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        .alert-error {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .alert-success {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: #00ff88;
+            color: #00ff88;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header h1 {
+                font-size: 2.2em;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧬 AI Protein Design Pipeline</h1>
+            <p>Design novel proteins using advanced deep learning techniques</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'error' if category == 'error' else 'success' }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" enctype="multipart/form-data" class="form-container">
+            <!-- Target Specification Section -->
+            <div class="form-section">
+                <h3>🎯 Target Specification</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="target_protein">Target Protein Name:</label>
+                        <input type="text" id="target_protein" name="target_protein"
+                               placeholder="e.g., HER2, EGFR, PD-1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="target_function">Target Function:</label>
+                        <input type="text" id="target_function" name="target_function"
+                               placeholder="e.g., Cancer therapy, Enzyme inhibition">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sequence Input Section -->
+            <div class="form-section">
+                <h3>🧬 Sequence Input</h3>
+                <div class="form-group">
+                    <label for="sequence_input">Reference Sequence (FASTA format):</label>
+                    <textarea id="sequence_input" name="sequence_input"
+                              placeholder=">Protein Name&#10;MVKLWAALLL...&#10;&#10;>Another Protein&#10;MKVLWAALLL..."></textarea>
+                </div>
+            </div>
+
+            <!-- Data Upload Section -->
+            <div class="form-section">
+                <h3>📁 Data Upload</h3>
+                <div class="form-group">
+                    <label>Upload Data Files (FASTA, CSV, PDB):</label>
+                    <div class="file-upload">
+                        <input type="file" id="data_files" name="data_files" multiple accept=".fasta,.csv,.pdb,.fa">
+                        <label for="data_files">Choose Files</label>
+                    </div>
+                    <small style="color: rgba(255, 255, 255, 0.7); margin-top: 10px; display: block;">
+                        Supported formats: FASTA (.fasta, .fa), CSV (.csv), PDB (.pdb)
+                    </small>
+                </div>
+            </div>
+
+            <!-- Pipeline Configuration Section -->
+            <div class="form-section">
+                <h3>⚙️ Pipeline Configuration</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="num_sequences">Number of Sequences to Generate:</label>
+                        <input type="number" id="num_sequences" name="num_sequences"
+                               min="1" max="100" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="model_type">Model Type:</label>
+                        <select id="model_type" name="model_type">
+                            <option value="ProteinVAE">ProteinVAE</option>
+                            <option value="ProteinGAN">ProteinGAN</option>
+                            <option value="Transformer">Transformer</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="training_epochs">Training Epochs:</label>
+                        <input type="number" id="training_epochs" name="training_epochs"
+                               min="10" max="500" value="50">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Constraints Section -->
+            <div class="form-section">
+                <h3>🔒 Design Constraints</h3>
+                <div class="form-group">
+                    <label for="constraints">Design Constraints (optional):</label>
+                    <textarea id="constraints" name="constraints"
+                              placeholder="e.g., Molecular weight < 50kDa, Stability > 60°C, Specific binding affinity"></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">🚀 Start Protein Design Pipeline</button>
+        </form>
+
+        <!-- Features Section -->
+        <div class="features">
+            <div class="feature-card">
+                <h4>🤖 AI-Powered Design</h4>
+                <p>Advanced deep learning models generate novel protein sequences based on your specifications and training data.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🔬 Structure Prediction</h4>
+                <p>State-of-the-art structure prediction using ESMFold and AlphaFold integration for accurate 3D modeling.</p>
+            </div>
+            <div class="feature-card">
+                <h4>⚗️ Molecular Analysis</h4>
+                <p>Comprehensive docking, stability, and developability analysis to ensure protein viability and efficacy.</p>
+            </div>
+            <div class="feature-card">
+                <h4>📊 Interactive Visualizations</h4>
+                <p>Beautiful 3D rotating models, interactive dashboards, and comprehensive reports for result exploration.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form validation and enhancement
+        document.querySelector('.submit-btn').addEventListener('click', function(e) {
+            const targetProtein = document.getElementById('target_protein').value.trim();
+            if (!targetProtein) {
+                e.preventDefault();
+                alert('Please enter a target protein name');
+                return;
+            }
+
+            this.textContent = '⏳ Processing...';
+            this.disabled = true;
+        });
+
+        // File upload feedback
+        document.getElementById('data_files').addEventListener('change', function(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                const fileNames = Array.from(files).map(f => f.name).join(', ');
+                console.log(`Selected files: ${fileNames}`);
+            }
+        });
+    </script>
+</body>
+</html>

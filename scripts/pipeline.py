@@ -13,14 +13,27 @@ from pathlib import Path
 from datetime import datetime
 
 # Import pipeline modules
-from data_collection import DataCollector
-from data_preprocessing import DataPreprocessor
-from sequence_generation import SequenceGenerator
-from structure_prediction import StructurePredictor
-from docking import DockingAnalyzer
-from stability_analysis import StabilityAnalyzer
-from developability import DevelopabilityAssessor
-from reporting import ReportGenerator
+try:
+    from .data_collection import DataCollector
+    from .data_preprocessing import DataPreprocessor
+    from .sequence_generation import SequenceGenerator
+    from .structure_prediction import StructurePredictor
+    from .docking import DockingAnalyzer
+    from .stability_analysis import StabilityAnalyzer
+    from .developability import DevelopabilityAssessor
+    from .reporting import ReportGenerator
+    from .variant_annotation import VariantAnnotator
+except ImportError:
+    # Fallback for direct execution
+    from data_collection import DataCollector
+    from data_preprocessing import DataPreprocessor
+    from sequence_generation import SequenceGenerator
+    from structure_prediction import StructurePredictor
+    from docking import DockingAnalyzer
+    from stability_analysis import StabilityAnalyzer
+    from developability import DevelopabilityAssessor
+    from reporting import ReportGenerator
+    from variant_annotation import VariantAnnotator
 
 class ProteinDesignPipeline:
     """Main pipeline class that orchestrates the entire protein design workflow"""
@@ -42,6 +55,7 @@ class ProteinDesignPipeline:
         self.stability_analyzer = None
         self.developability_assessor = None
         self.report_generator = None
+        self.variant_annotator = None
 
         # Track pipeline progress
         self.results = {}
@@ -91,6 +105,7 @@ class ProteinDesignPipeline:
         self.stability_analyzer = StabilityAnalyzer(self.config, self.target_spec)
         self.developability_assessor = DevelopabilityAssessor(self.config, self.target_spec)
         self.report_generator = ReportGenerator(self.config, self.target_spec)
+        self.variant_annotator = VariantAnnotator(self.config, self.target_spec)
 
         self.logger.info("All pipeline stages initialized successfully")
 
@@ -111,8 +126,21 @@ class ProteinDesignPipeline:
     def run_sequence_generation(self):
         """Stage 3: Generate new protein sequences"""
         self.logger.info("Starting sequence generation...")
-        self.sequence_generator.generate()
-        self.results['sequence_generation'] = self.sequence_generator.get_results()
+
+        # Generate base sequences
+        base_results = self.sequence_generator.generate()
+
+        # Apply personalization if enabled
+        if self.target_spec.get('personalization', {}).get('enabled', False):
+            self.logger.info("Applying personalization constraints...")
+            base_sequences = base_results['generated_sequences']
+            personalized_sequences = self.variant_annotator.generate_personalized_sequences(base_sequences)
+
+            # Update results with personalized sequences
+            base_results['personalized_sequences'] = personalized_sequences
+            base_results['personalization_applied'] = True
+
+        self.results['sequence_generation'] = base_results
         self.logger.info("Sequence generation completed")
 
     def run_structure_prediction(self):
@@ -150,6 +178,22 @@ class ProteinDesignPipeline:
         self.results['reporting'] = self.report_generator.get_results()
         self.logger.info("Report generation completed")
 
+    def run_scientific_validation(self):
+        """Run scientific validation and benchmarking"""
+        self.logger.info("Running scientific validation...")
+
+        # Import validation module
+        try:
+            from .scientific_validation import ScientificValidator
+        except ImportError:
+            from scientific_validation import ScientificValidator
+
+        validator = ScientificValidator(self.config, self.target_spec)
+        validation_results = validator.run_validation(self.results)
+
+        self.results['scientific_validation'] = validation_results
+        self.logger.info("Scientific validation completed")
+
     def run_full_pipeline(self):
         """Run the complete pipeline from start to finish"""
         self.start_time = datetime.now()
@@ -164,6 +208,7 @@ class ProteinDesignPipeline:
             self.run_docking_analysis()
             self.run_stability_analysis()
             self.run_developability_assessment()
+            self.run_scientific_validation()  # Scientific validation with benchmarking
             self.run_reporting()
 
             # Calculate total runtime
@@ -173,11 +218,52 @@ class ProteinDesignPipeline:
             self.logger.info(f"Pipeline completed successfully in {runtime}")
             self.logger.info(f"Results saved to: {self.config['paths']['results']['reports']}")
 
+            # Generate final summary report
+            self._generate_final_summary(runtime)
+
             return True
 
         except Exception as e:
             self.logger.error(f"Pipeline failed with error: {e}")
             return False
+
+    def _generate_final_summary(self, runtime):
+        """Generate final pipeline summary"""
+        summary_path = Path(self.config['paths']['results']['reports']) / "pipeline_final_summary.yaml"
+
+        summary = {
+            'pipeline_execution': {
+                'start_time': self.start_time.isoformat(),
+                'runtime_seconds': runtime.total_seconds(),
+                'success': True
+            },
+            'configuration': {
+                'target_protein': self.target_spec['target_protein']['name'],
+                'pipeline_version': self.config['project']['version'],
+                'models_used': {
+                    'sequence_generator': self.config['models']['sequence_generator']['name'],
+                    'structure_predictor': self.config['models']['structure_predictor']['name']
+                }
+            },
+            'results_summary': {
+                'sequences_generated': len(self.results.get('sequence_generation', {}).get('generated_sequences', [])),
+                'structures_predicted': self.results.get('structure_prediction', {}).get('statistics', {}).get('total_predictions', 0),
+                'docking_runs': self.results.get('docking_analysis', {}).get('statistics', {}).get('total_docked', 0),
+                'validation_completed': 'scientific_validation' in self.results
+            },
+            'quality_metrics': {
+                'avg_plddt': self.results.get('structure_prediction', {}).get('statistics', {}).get('average_pLDDT', 0),
+                'best_binding_energy': self.results.get('docking_analysis', {}).get('statistics', {}).get('best_energy', 0),
+                'validation_score': self.results.get('scientific_validation', {}).get('performance_metrics', {}).get('structure_quality', {}).get('confidence_success_rate', 0)
+            },
+            'data_provenance': self.config['data_provenance'],
+            'ethical_compliance': self.config['data_provenance']['ethical_compliance']
+        }
+
+        with open(summary_path, 'w') as f:
+            yaml.dump(summary, f, default_flow_style=False)
+
+        self.logger.info(f"Final summary saved to: {summary_path}")
 
     def run_partial_pipeline(self, start_stage=None, end_stage=None):
         """Run a subset of the pipeline stages"""
@@ -189,6 +275,7 @@ class ProteinDesignPipeline:
             'docking_analysis': self.run_docking_analysis,
             'stability_analysis': self.run_stability_analysis,
             'developability_assessment': self.run_developability_assessment,
+            'scientific_validation': self.run_scientific_validation,
             'reporting': self.run_reporting
         }
 
@@ -224,15 +311,15 @@ def main():
     parser.add_argument('--target-spec', default='target_spec.yaml',
                         help='Path to target specification file')
     parser.add_argument('--start-stage',
-                        choices=['data_collection', 'data_preprocessing', 'sequence_generation',
-                                'structure_prediction', 'docking_analysis', 'stability_analysis',
-                                'developability_assessment', 'reporting'],
-                        help='Start from specific stage')
+                         choices=['data_collection', 'data_preprocessing', 'sequence_generation',
+                                 'structure_prediction', 'docking_analysis', 'stability_analysis',
+                                 'developability_assessment', 'scientific_validation', 'reporting'],
+                         help='Start from specific stage')
     parser.add_argument('--end-stage',
-                        choices=['data_collection', 'data_preprocessing', 'sequence_generation',
-                                'structure_prediction', 'docking_analysis', 'stability_analysis',
-                                'developability_assessment', 'reporting'],
-                        help='End at specific stage')
+                         choices=['data_collection', 'data_preprocessing', 'sequence_generation',
+                                 'structure_prediction', 'docking_analysis', 'stability_analysis',
+                                 'developability_assessment', 'scientific_validation', 'reporting'],
+                         help='End at specific stage')
     parser.add_argument('--status', action='store_true',
                         help='Show pipeline status')
 

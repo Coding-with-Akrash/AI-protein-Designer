@@ -42,3 +42,6 @@ black>=22.0.0
 flake8>=4.0.0
 jupyter>=1.0.0
 ipykernel>=6.0.0
+# Web interface
+flask>=2.3.0
+werkzeug>=2.3.0

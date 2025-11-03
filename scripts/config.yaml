@@ -1,7 +1,7 @@
 # AI Protein Design Pipeline Configuration
 
 project:
-  name: "AI_Protein_Design_Demo"
+  name: "AI_Protein_Design"
   description: "Demonstration of AI-powered protein design pipeline"
   version: "1.0.0"
 

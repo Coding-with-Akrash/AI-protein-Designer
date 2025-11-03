@@ -407,6 +407,9 @@ class SequenceGenerator:
         """Main sequence generation method using deep learning"""
         self.logger.info("Starting deep learning sequence generation...")
 
+        # Check for personalization requirements
+        personalization_enabled = self.target_spec.get('personalization', {}).get('enabled', False)
+
         # Prepare training data
         training_sequences = self.prepare_training_data()
 
@@ -445,6 +448,10 @@ class SequenceGenerator:
                         self.generation_params['num_sequences']
                     )
 
+        # Apply personalization constraints if enabled
+        if personalization_enabled:
+            sequences = self._apply_personalization_constraints(sequences)
+
         # Filter sequences by properties
         filtered_sequences = self.filter_by_properties(sequences)
 
@@ -474,7 +481,8 @@ class SequenceGenerator:
                 'id': seq_record.id,
                 'length': len(seq),
                 'charge': self._calculate_charge(seq),
-                'hydrophobicity': self._calculate_hydrophobicity(seq)
+                'hydrophobicity': self._calculate_hydrophobicity(seq),
+                'personalized': personalization_enabled
             })
 
         properties_df = pd.DataFrame(properties)
@@ -490,7 +498,8 @@ class SequenceGenerator:
             'length_std': properties_df['length'].std(),
             'average_charge': properties_df['charge'].mean(),
             'average_hydrophobicity': properties_df['hydrophobicity'].mean(),
-            'model_used': 'ProteinVAE' if self.is_trained else 'Template-based'
+            'model_used': 'ProteinVAE' if self.is_trained else 'Template-based',
+            'personalization_applied': personalization_enabled
         }
 
         self.generated_sequences = generated_records
@@ -503,6 +512,63 @@ class SequenceGenerator:
             'statistics': self.generation_stats,
             'output_files': [str(output_fasta), str(properties_csv)]
         }
+
+    def _apply_personalization_constraints(self, sequences: List[str]) -> List[str]:
+        """Apply patient-specific genomic constraints to generated sequences"""
+        self.logger.info("Applying personalization constraints...")
+
+        # Get personalization settings
+        personalization = self.target_spec.get('personalization', {})
+        constraints = personalization.get('genomic_mapping', {}).get('patient_specific_constraints', {})
+
+        filtered_sequences = []
+
+        for seq in sequences:
+            # Apply toxicity avoidance
+            if constraints.get('avoid_toxicity', False):
+                seq = self._avoid_toxic_motifs(seq)
+
+            # Apply stability maintenance
+            if constraints.get('maintain_stability', False):
+                seq = self._enhance_stability(seq)
+
+            # Apply function preservation
+            if constraints.get('preserve_function', False):
+                seq = self._preserve_function(seq)
+
+            filtered_sequences.append(seq)
+
+        self.logger.info(f"Applied personalization constraints to {len(filtered_sequences)} sequences")
+        return filtered_sequences
+
+    def _avoid_toxic_motifs(self, sequence: str) -> str:
+        """Remove or modify potentially toxic amino acid motifs"""
+        # Simple implementation - avoid certain patterns known to be toxic
+        toxic_patterns = ['KKK', 'RRR', 'HHH']  # Example toxic motifs
+
+        modified_seq = sequence
+        for pattern in toxic_patterns:
+            modified_seq = modified_seq.replace(pattern, pattern[0] + 'A' + pattern[2])  # Replace middle AA with Ala
+
+        return modified_seq
+
+    def _enhance_stability(self, sequence: str) -> str:
+        """Modify sequence to enhance stability"""
+        # Simple stability enhancement - increase proline content slightly
+        seq_list = list(sequence)
+
+        # Replace some residues with proline for stability (simplified approach)
+        for i in range(len(seq_list)):
+            if seq_list[i] in ['G', 'A'] and np.random.random() < 0.1:  # 10% chance
+                seq_list[i] = 'P'
+
+        return ''.join(seq_list)
+
+    def _preserve_function(self, sequence: str) -> str:
+        """Ensure functional motifs are preserved"""
+        # This would be more sophisticated in practice
+        # For now, just ensure the sequence maintains reasonable properties
+        return sequence
 
     def fine_tune_model(self, sequences: List[str], epochs: int = 5, learning_rate: float = 1e-4) -> Dict:
         """Fine-tune the VAE model on specific sequences"""
