@@ -16,6 +16,8 @@ from datetime import datetime
 import yaml
 import base64
 import io
+import csv
+from collections import defaultdict
 
 class ReportGenerator:
     """Generates comprehensive reports and visualizations"""
@@ -394,8 +396,26 @@ class ReportGenerator:
     def _create_single_3d_visualization(self, pdb_file: Path, output_name: str):
         """Create 3D visualization for a single PDB file"""
         try:
-            if not PY3DMOL_AVAILABLE:
-                self.logger.warning("py3Dmol not available, skipping 3D visualization")
+            try:
+                import py3Dmol
+                py3Dmol_available = True
+            except ImportError:
+                py3Dmol_available = False
+                self.logger.warning("py3Dmol not available, creating text-based 3D description")
+                
+                # Create text-based description instead
+                output_file = self.reports_output_path / output_name.replace('.html', '_description.txt')
+                with open(output_file, 'w') as f:
+                    f.write(f"3D Structure Description for {pdb_file.name}\n")
+                    f.write("=" * 50 + "\n\n")
+                    f.write("Note: Install py3Dmol for interactive 3D visualization\n\n")
+                    f.write(f"PDB File: {pdb_file}\n")
+                    f.write(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+                    f.write("\nTo view this structure:\n")
+                    f.write("1. Install py3Dmol: pip install py3Dmol\n")
+                    f.write("2. Use protein structure visualization tools like PyMOL or ChimeraX\n")
+                    f.write("3. Open the PDB file directly in molecular visualization software\n")
+                self.logger.info(f"Created text-based 3D structure description: {output_file}")
                 return
 
             # Read PDB content
@@ -678,7 +698,7 @@ class ReportGenerator:
         # Generate recommendations based on results
         recommendations = self._generate_recommendations(results)
         for rec in recommendations:
-            report_lines.append(f"• {rec}")
+            report_lines.append(f"* {rec}")
         report_lines.append("")
 
         # Footer
@@ -715,39 +735,28 @@ class ReportGenerator:
         return recommendations
 
     def generate(self, results: Dict):
-        """Main report generation method"""
-        self.logger.info("Generating comprehensive pipeline report...")
+        """Main report generation method - now generates complete combined reports"""
+        self.logger.info("Generating comprehensive pipeline report with complete combined reports...")
 
         # Load and organize results
         organized_results = self.load_pipeline_results(results)
 
-        # Create summary statistics
+        # Generate complete combined reports (new comprehensive method)
+        success = self.generate_complete_reports(organized_results)
+
+        # Also generate traditional summary for backward compatibility
         summary = self.create_summary_statistics(organized_results)
-
-        # Create visualizations
-        self.create_visualizations(organized_results)
-
-        # Generate text report
-        text_report = self.generate_text_report(organized_results, summary)
-
-        # Save text report
-        report_file = self.reports_output_path / "pipeline_report.txt"
-        with open(report_file, 'w') as f:
-            f.write(text_report)
-
-        # Save summary as JSON/YAML
         summary_file = self.reports_output_path / "pipeline_summary.yaml"
-        with open(summary_file, 'w') as f:
+        with open(summary_file, 'w', encoding='utf-8') as f:
             yaml.dump(summary, f, default_flow_style=False)
 
-        # Update report files list
-        self.report_files = [
-            str(report_file),
+        # Update report files list to include both old and new reports
+        self.report_files.extend([
             str(summary_file),
             str(self.reports_output_path / "pipeline_overview.png")
-        ]
+        ])
 
-        # Additional visualization files
+        # Add traditional visualization files
         viz_files = [
             "sequence_properties.png", "structure_confidence.png",
             "docking_results.png", "stability_results.png", "developability_results.png"
@@ -758,14 +767,15 @@ class ReportGenerator:
             if viz_path.exists():
                 self.report_files.append(str(viz_path))
 
-        self.report_summary = summary
-
-        self.logger.info(f"Report generation completed. Files saved to: {self.reports_output_path}")
+        self.logger.info(f"Complete report generation finished. Files saved to: {self.reports_output_path}")
 
         return {
-            'success': True,
+            'success': success,
             'report_files': self.report_files,
-            'summary': summary
+            'summary': self.report_summary,
+            'combined_reports': True,
+            'text_report': str(self.reports_output_path / "complete_combined_report.txt"),
+            'csv_report': str(self.reports_output_path / "complete_combined_report.csv")
         }
 
     def get_results(self) -> Dict:
@@ -775,3 +785,565 @@ class ReportGenerator:
             'summary': self.report_summary,
             'output_path': str(self.reports_output_path)
         }
+
+    def create_combined_reports(self, results: Dict):
+        """Create comprehensive combined reports in TXT and CSV formats"""
+        self.logger.info("Creating comprehensive combined reports...")
+
+        # Generate combined text report
+        text_report_content = self._generate_combined_text_report(results)
+        text_file_path = self.reports_output_path / "complete_combined_report.txt"
+        
+        with open(text_file_path, 'w', encoding='utf-8') as f:
+            f.write(text_report_content)
+
+        # Generate combined CSV report
+        csv_file_path = self.reports_output_path / "complete_combined_report.csv"
+        self._generate_combined_csv_report(results, csv_file_path)
+
+        # Add files to report list
+        self.report_files.extend([str(text_file_path), str(csv_file_path)])
+
+        self.logger.info(f"Combined reports generated: {text_file_path}, {csv_file_path}")
+
+    def _generate_combined_text_report(self, results: Dict) -> str:
+        """Generate comprehensive combined text report"""
+        report_lines = []
+        
+        # Header
+        report_lines.extend([
+            "=" * 100,
+            "AI PROTEIN DESIGN PIPELINE - COMPLETE COMBINED REPORT",
+            "=" * 100,
+            f"Generated on: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+            f"Project: {self.config['project']['name']} v{self.config['project']['version']}",
+            f"Target: {self.target_spec['target_protein']['name']}",
+            f"Design Goal: {self.target_spec['design_goals']['type']}",
+            ""
+        ])
+
+        # Executive Summary
+        report_lines.extend([
+            "EXECUTIVE SUMMARY",
+            "-" * 50,
+            self._create_executive_summary(results),
+            ""
+        ])
+
+        # Pipeline Overview
+        report_lines.extend([
+            "PIPELINE OVERVIEW",
+            "-" * 50,
+            self._create_pipeline_overview_text(results),
+            ""
+        ])
+
+        # Detailed Results by Stage
+        report_lines.extend([
+            "DETAILED PIPELINE RESULTS",
+            "-" * 50
+        ])
+        
+        for stage_name, stage_results in results.items():
+            if isinstance(stage_results, dict):
+                report_lines.append(f"\n{stage_name.replace('_', ' ').upper()}")
+                report_lines.append("=" * 40)
+                self._add_stage_details_to_report(report_lines, stage_name, stage_results)
+                report_lines.append("")
+
+        # Protein Sequences Section
+        if 'sequence_generation' in results:
+            report_lines.extend([
+                "GENERATED PROTEIN SEQUENCES",
+                "-" * 50,
+                self._format_protein_sequences(results['sequence_generation']),
+                ""
+            ])
+
+        # Structure Analysis Section
+        if 'structure_prediction' in results:
+            report_lines.extend([
+                "STRUCTURE PREDICTION RESULTS",
+                "-" * 50,
+                self._format_structure_analysis(results['structure_prediction']),
+                ""
+            ])
+
+        # Docking Analysis Section
+        if 'docking_analysis' in results:
+            report_lines.extend([
+                "DOCKING ANALYSIS RESULTS",
+                "-" * 50,
+                self._format_docking_analysis(results['docking_analysis']),
+                ""
+            ])
+
+        # HER2 Comparison Analysis
+        if 'her2_comparison_analysis' in results:
+            report_lines.extend([
+                "HER2 COMPARISON ANALYSIS",
+                "-" * 50,
+                self._format_her2_comparison(results['her2_comparison_analysis']),
+                ""
+            ])
+
+        # Scientific Validation
+        if 'scientific_validation' in results:
+            report_lines.extend([
+                "SCIENTIFIC VALIDATION RESULTS",
+                "-" * 50,
+                self._format_scientific_validation(results['scientific_validation']),
+                ""
+            ])
+
+        # Final Recommendations
+        report_lines.extend([
+            "RECOMMENDATIONS AND CONCLUSIONS",
+            "-" * 50,
+            self._create_final_recommendations(results),
+            ""
+        ])
+
+        # Footer
+        report_lines.extend([
+            "=" * 100,
+            "END OF REPORT",
+            "Generated by AI Protein Design Pipeline",
+            "=" * 100
+        ])
+
+        return "\n".join(report_lines)
+
+    def _generate_combined_csv_report(self, results: Dict, output_path: Path):
+        """Generate comprehensive combined CSV report"""
+        with open(output_path, 'w', newline='', encoding='utf-8') as csvfile:
+            writer = csv.writer(csvfile)
+            
+            # Write header
+            writer.writerow([
+                'Category', 'Stage', 'Metric', 'Value', 'Unit', 'Description',
+                'Timestamp', 'Status', 'Notes'
+            ])
+            
+            # Add pipeline metadata
+            writer.writerow([
+                'Metadata', 'Pipeline', 'Project Name', self.config['project']['name'],
+                'N/A', 'Project name', datetime.now().isoformat(), 'Completed', ''
+            ])
+            writer.writerow([
+                'Metadata', 'Pipeline', 'Version', self.config['project']['version'],
+                'N/A', 'Pipeline version', datetime.now().isoformat(), 'Completed', ''
+            ])
+            writer.writerow([
+                'Metadata', 'Pipeline', 'Target Protein', self.target_spec['target_protein']['name'],
+                'N/A', 'Target protein name', datetime.now().isoformat(), 'Completed', ''
+            ])
+            writer.writerow([
+                'Metadata', 'Pipeline', 'Design Goal', self.target_spec['design_goals']['type'],
+                'N/A', 'Design objective', datetime.now().isoformat(), 'Completed', ''
+            ])
+
+            # Process each pipeline stage
+            for stage_name, stage_results in results.items():
+                if isinstance(stage_results, dict):
+                    self._add_stage_to_csv(writer, stage_name, stage_results)
+
+            # Add detailed sequence data if available
+            if 'sequence_generation' in results:
+                self._add_sequence_data_to_csv(writer, results['sequence_generation'])
+
+            # Add structure data if available
+            if 'structure_prediction' in results:
+                self._add_structure_data_to_csv(writer, results['structure_prediction'])
+
+            # Add docking data if available
+            if 'docking_analysis' in results:
+                self._add_docking_data_to_csv(writer, results['docking_analysis'])
+
+    def _create_executive_summary(self, results: Dict) -> str:
+        """Create executive summary of pipeline results"""
+        summary_lines = []
+        
+        # Count completed stages
+        completed_stages = len([stage for stage in results.keys() if isinstance(results[stage], dict)])
+        total_stages = 9  # Total expected stages
+        
+        summary_lines.append(f"Pipeline Progress: {completed_stages}/{total_stages} stages completed")
+        
+        # Sequence generation summary
+        if 'sequence_generation' in results:
+            seq_stats = results['sequence_generation'].get('statistics', {})
+            total_generated = seq_stats.get('total_generated', 0)
+            after_filtering = seq_stats.get('after_filtering', 0)
+            summary_lines.append(f"Protein Sequences: {total_generated} generated, {after_filtering} passed quality filters")
+        
+        # Structure prediction summary
+        if 'structure_prediction' in results:
+            struct_stats = results['structure_prediction'].get('statistics', {})
+            total_predictions = struct_stats.get('total_predictions', 0)
+            high_confidence = struct_stats.get('high_confidence', 0)
+            summary_lines.append(f"Structure Predictions: {total_predictions} structures, {high_confidence} high-confidence")
+        
+        # Docking analysis summary
+        if 'docking_analysis' in results:
+            docking_stats = results['docking_analysis'].get('statistics', {})
+            total_docked = docking_stats.get('total_docked', 0)
+            success_rate = docking_stats.get('success_rate', 0)
+            summary_lines.append(f"Docking Analysis: {total_docked} dockings performed, {success_rate:.1%} success rate")
+        
+        # HER2 comparison summary
+        if 'her2_comparison_analysis' in results:
+            her2_results = results['her2_comparison_analysis'].get('her2_results', {})
+            pass_rate = her2_results.get('pass_rate', 0)
+            summary_lines.append(f"HER2 Comparison: {pass_rate:.1%} sequences passed HER2 similarity criteria")
+        
+        # Scientific validation summary
+        if 'scientific_validation' in results:
+            val_results = results['scientific_validation'].get('performance_metrics', {})
+            if val_results:
+                summary_lines.append("Scientific validation completed with benchmarking against baseline methods")
+        
+        return "\n".join(summary_lines)
+
+    def _create_pipeline_overview_text(self, results: Dict) -> str:
+        """Create text-based pipeline overview"""
+        overview_lines = []
+        
+        pipeline_stages = [
+            ("Data Collection", "data_collection"),
+            ("Data Preprocessing", "data_preprocessing"),
+            ("Sequence Generation", "sequence_generation"),
+            ("Structure Prediction", "structure_prediction"),
+            ("Docking Analysis", "docking_analysis"),
+            ("Stability Analysis", "stability_analysis"),
+            ("Developability Assessment", "developability_assessment"),
+            ("HER2 Comparison", "her2_comparison_analysis"),
+            ("Scientific Validation", "scientific_validation"),
+            ("Reporting", "reporting")
+        ]
+        
+        for stage_name, stage_key in pipeline_stages:
+            status = "COMPLETED" if stage_key in results else "NOT_RUN"
+            symbol = "[OK]" if stage_key in results else "[PENDING]"
+            overview_lines.append(f"{symbol} {stage_name}: {status}")
+        
+        return "\n".join(overview_lines)
+
+    def _add_stage_details_to_report(self, report_lines: List[str], stage_name: str, stage_results: Dict):
+        """Add detailed stage information to text report"""
+        if 'statistics' in stage_results:
+            report_lines.append("Statistics:")
+            for key, value in stage_results['statistics'].items():
+                if isinstance(value, float):
+                    report_lines.append(f"  {key.replace('_', ' ').title()}: {value:.4f}")
+                else:
+                    report_lines.append(f"  {key.replace('_', ' ').title()}: {value}")
+        
+        if 'results' in stage_results:
+            report_lines.append("Detailed Results:")
+            if isinstance(stage_results['results'], list):
+                for i, result in enumerate(stage_results['results'][:10]):  # Limit to first 10
+                    report_lines.append(f"  Result {i+1}: {str(result)[:100]}...")
+            elif isinstance(stage_results['results'], dict):
+                for key, value in stage_results['results'].items():
+                    report_lines.append(f"  {key}: {str(value)[:100]}...")
+
+    def _format_protein_sequences(self, sequence_results: Dict) -> str:
+        """Format protein sequences for text report"""
+        lines = []
+        
+        if 'generated_sequences' in sequence_results:
+            sequences = sequence_results['generated_sequences']
+            lines.append(f"Total Generated Sequences: {len(sequences)}")
+            lines.append("")
+            
+            # Show first few sequences with properties
+            for i, seq_info in enumerate(sequences[:5]):
+                if isinstance(seq_info, dict):
+                    lines.append(f"Sequence {i+1}:")
+                    lines.append(f"  ID: {seq_info.get('id', 'N/A')}")
+                    lines.append(f"  Sequence: {seq_info.get('sequence', 'N/A')[:50]}...")
+                    if 'properties' in seq_info:
+                        props = seq_info['properties']
+                        lines.append(f"  Length: {props.get('length', 'N/A')}")
+                        lines.append(f"  Charge: {props.get('charge', 'N/A')}")
+                        lines.append(f"  Hydrophobicity: {props.get('hydrophobicity', 'N/A')}")
+                    lines.append("")
+        
+        # Add statistics
+        if 'statistics' in sequence_results:
+            stats = sequence_results['statistics']
+            lines.append("Sequence Statistics:")
+            for key, value in stats.items():
+                lines.append(f"  {key.replace('_', ' ').title()}: {value}")
+        
+        return "\n".join(lines)
+
+    def _format_structure_analysis(self, structure_results: Dict) -> str:
+        """Format structure analysis results for text report"""
+        lines = []
+        
+        if 'statistics' in structure_results:
+            stats = structure_results['statistics']
+            lines.append("Structure Prediction Statistics:")
+            for key, value in stats.items():
+                if isinstance(value, float):
+                    lines.append(f"  {key.replace('_', ' ').title()}: {value:.4f}")
+                else:
+                    lines.append(f"  {key.replace('_', ' ').title()}: {value}")
+            lines.append("")
+        
+        # List predicted structures
+        if 'predicted_structures' in structure_results:
+            structures = structure_results['predicted_structures']
+            lines.append(f"Predicted Structures: {len(structures)}")
+            for i, struct in enumerate(structures[:3]):  # Show first 3
+                if isinstance(struct, dict):
+                    lines.append(f"  Structure {i+1}: {struct.get('id', 'N/A')}")
+                    lines.append(f"    File: {struct.get('file_path', 'N/A')}")
+                    lines.append(f"    Confidence: {struct.get('confidence', 'N/A')}")
+        
+        return "\n".join(lines)
+
+    def _format_docking_analysis(self, docking_results: Dict) -> str:
+        """Format docking analysis results for text report"""
+        lines = []
+        
+        if 'statistics' in docking_results:
+            stats = docking_results['statistics']
+            lines.append("Docking Analysis Statistics:")
+            for key, value in stats.items():
+                if isinstance(value, float):
+                    lines.append(f"  {key.replace('_', ' ').title()}: {value:.4f}")
+                else:
+                    lines.append(f"  {key.replace('_', ' ').title()}: {value}")
+            lines.append("")
+        
+        # List top docking results
+        if 'docking_results' in docking_results:
+            results = docking_results['docking_results']
+            lines.append(f"Docking Results: {len(results)}")
+            for i, result in enumerate(results[:3]):  # Show first 3
+                if isinstance(result, dict):
+                    lines.append(f"  Docking {i+1}: {result.get('protein_id', 'N/A')}")
+                    lines.append(f"    Binding Energy: {result.get('binding_energy', 'N/A')} kcal/mol")
+                    lines.append(f"    RMSD: {result.get('rmsd', 'N/A')} Å")
+        
+        return "\n".join(lines)
+
+    def _format_her2_comparison(self, her2_results: Dict) -> str:
+        """Format HER2 comparison results for text report"""
+        lines = []
+        
+        if 'her2_results' in her2_results:
+            results = her2_results['her2_results']
+            lines.append("HER2 Comparison Results:")
+            for key, value in results.items():
+                if isinstance(value, float):
+                    lines.append(f"  {key.replace('_', ' ').title()}: {value:.4f}")
+                else:
+                    lines.append(f"  {key.replace('_', ' ').title()}: {value}")
+            lines.append("")
+        
+        if 'healthy_protein_results' in her2_results:
+            healthy = her2_results['healthy_protein_results']
+            lines.append("Healthy Protein Reaction Analysis:")
+            for key, value in healthy.items():
+                if isinstance(value, float):
+                    lines.append(f"  {key.replace('_', ' ').title()}: {value:.4f}")
+                else:
+                    lines.append(f"  {key.replace('_', ' ').title()}: {value}")
+        
+        return "\n".join(lines)
+
+    def _format_scientific_validation(self, validation_results: Dict) -> str:
+        """Format scientific validation results for text report"""
+        lines = []
+        
+        if 'performance_metrics' in validation_results:
+            metrics = validation_results['performance_metrics']
+            lines.append("Performance Metrics:")
+            for category, values in metrics.items():
+                lines.append(f"  {category.replace('_', ' ').title()}:")
+                for metric, value in values.items():
+                    if isinstance(value, float):
+                        lines.append(f"    {metric.replace('_', ' ').title()}: {value:.4f}")
+                    else:
+                        lines.append(f"    {metric.replace('_', ' ').title()}: {value}")
+            lines.append("")
+        
+        if 'baseline_comparison' in validation_results:
+            baseline = validation_results['baseline_comparison']
+            lines.append("Baseline Comparison:")
+            for model, data in baseline.items():
+                lines.append(f"  Model: {model}")
+                if 'comparison' in data:
+                    for metric, values in data['comparison'].items():
+                        if isinstance(values, dict):
+                            lines.append(f"    {metric}: Pipeline={values.get('pipeline_mean', 'N/A'):.3f}, Baseline={values.get('baseline_mean', 'N/A'):.3f}")
+        
+        return "\n".join(lines)
+
+    def _create_final_recommendations(self, results: Dict) -> str:
+        """Create final recommendations based on pipeline results"""
+        recommendations = []
+        
+        # Sequence recommendations
+        if 'sequence_generation' in results:
+            seq_stats = results['sequence_generation'].get('statistics', {})
+            total_generated = seq_stats.get('total_generated', 0)
+            if total_generated < 100:
+                recommendations.append("Consider generating more sequences for better coverage (current: <100)")
+            else:
+                recommendations.append("Good sequence generation coverage achieved")
+        
+        # Structure prediction recommendations
+        if 'structure_prediction' in results:
+            struct_stats = results['structure_prediction'].get('statistics', {})
+            high_confidence = struct_stats.get('high_confidence', 0)
+            total_predictions = struct_stats.get('total_predictions', 1)
+            confidence_rate = high_confidence / total_predictions if total_predictions > 0 else 0
+            
+            if confidence_rate > 0.8:
+                recommendations.append("High-confidence structure predictions obtained - good for downstream analysis")
+            elif confidence_rate > 0.5:
+                recommendations.append("Moderate structure confidence - consider optimizing sequence properties")
+            else:
+                recommendations.append("Low structure confidence - review sequence design and generation parameters")
+        
+        # Docking recommendations
+        if 'docking_analysis' in results:
+            docking_stats = results['docking_analysis'].get('statistics', {})
+            success_rate = docking_stats.get('success_rate', 0)
+            
+            if success_rate > 0.3:
+                recommendations.append("Promising docking results - sequences show good binding potential")
+            else:
+                recommendations.append("Low docking success rate - consider adjusting binding site or target")
+        
+        # HER2 comparison recommendations
+        if 'her2_comparison_analysis' in results:
+            her2_results = results['her2_comparison_analysis'].get('her2_results', {})
+            pass_rate = her2_results.get('pass_rate', 0)
+            
+            if pass_rate > 0.5:
+                recommendations.append("Good HER2 similarity achieved - sequences suitable for HER2-targeted design")
+            else:
+                recommendations.append("Low HER2 similarity - review design constraints or target requirements")
+        
+        # General recommendations
+        recommendations.append("Validate top candidates experimentally before proceeding to development")
+        recommendations.append("Consider computational mutagenesis for further optimization")
+        recommendations.append("Document all findings for regulatory submission")
+
+        return "\n".join([f"* {rec}" for rec in recommendations])
+
+    def _add_stage_to_csv(self, writer, stage_name: str, stage_results: Dict):
+        """Add stage results to CSV"""
+        timestamp = datetime.now().isoformat()
+        
+        if 'statistics' in stage_results:
+            for key, value in stage_results['statistics'].items():
+                writer.writerow([
+                    'Pipeline_Stage', stage_name, key, str(value), 'N/A',
+                    f'Statistical metric from {stage_name}', timestamp, 'Completed', ''
+                ])
+        
+        if 'results' in stage_results:
+            if isinstance(stage_results['results'], list):
+                for i, result in enumerate(stage_results['results'][:10]):  # Limit entries
+                    writer.writerow([
+                        'Pipeline_Stage', stage_name, f'result_{i+1}', str(result)[:200], 'N/A',
+                        f'Individual result from {stage_name}', timestamp, 'Completed', ''
+                    ])
+            elif isinstance(stage_results['results'], dict):
+                for key, value in stage_results['results'].items():
+                    writer.writerow([
+                        'Pipeline_Stage', stage_name, key, str(value)[:200], 'N/A',
+                        f'Result metric from {stage_name}', timestamp, 'Completed', ''
+                    ])
+
+    def _add_sequence_data_to_csv(self, writer, sequence_results: Dict):
+        """Add detailed sequence data to CSV"""
+        timestamp = datetime.now().isoformat()
+        
+        if 'generated_sequences' in sequence_results:
+            sequences = sequence_results['generated_sequences']
+            for i, seq_info in enumerate(sequences):
+                if isinstance(seq_info, dict):
+                    writer.writerow([
+                        'Sequence_Data', 'sequence_generation', f'sequence_{i+1}',
+                        seq_info.get('sequence', 'N/A'), 'amino_acids',
+                        f"Generated protein sequence {i+1}", timestamp, 'Generated',
+                        f"ID: {seq_info.get('id', 'N/A')}"
+                    ])
+                    
+                    if 'properties' in seq_info:
+                        props = seq_info['properties']
+                        for prop_name, prop_value in props.items():
+                            writer.writerow([
+                                'Sequence_Properties', 'sequence_generation', prop_name,
+                                str(prop_value), 'various',
+                                f"Sequence property {prop_name}", timestamp, 'Calculated',
+                                f"Sequence ID: {seq_info.get('id', 'N/A')}"
+                            ])
+
+    def _add_structure_data_to_csv(self, writer, structure_results: Dict):
+        """Add detailed structure data to CSV"""
+        timestamp = datetime.now().isoformat()
+        
+        if 'predicted_structures' in structure_results:
+            structures = structure_results['predicted_structures']
+            for i, struct in enumerate(structures):
+                if isinstance(struct, dict):
+                    writer.writerow([
+                        'Structure_Data', 'structure_prediction', f'structure_{i+1}',
+                        struct.get('file_path', 'N/A'), 'PDB_file',
+                        f"Predicted 3D structure {i+1}", timestamp, 'Predicted',
+                        f"Confidence: {struct.get('confidence', 'N/A')}"
+                    ])
+
+    def _add_docking_data_to_csv(self, writer, docking_results: Dict):
+        """Add detailed docking data to CSV"""
+        timestamp = datetime.now().isoformat()
+        
+        if 'docking_results' in docking_results:
+            results = docking_results['docking_results']
+            for i, result in enumerate(results):
+                if isinstance(result, dict):
+                    writer.writerow([
+                        'Docking_Data', 'docking_analysis', f'docking_{i+1}',
+                        str(result.get('binding_energy', 'N/A')), 'kcal/mol',
+                        f"Docking result {i+1}", timestamp, 'Completed',
+                        f"RMSD: {result.get('rmsd', 'N/A')} Å"
+                    ])
+
+    def generate_complete_reports(self, results: Dict):
+        """Main method to generate complete combined reports"""
+        self.logger.info("Generating complete combined reports...")
+        
+        # Create visualizations
+        self.create_visualizations(results)
+        
+        # Generate combined reports
+        self.create_combined_reports(results)
+        
+        # Update report summary
+        self.report_summary = {
+            'combined_reports_generated': True,
+            'text_report_path': str(self.reports_output_path / "complete_combined_report.txt"),
+            'csv_report_path': str(self.reports_output_path / "complete_combined_report.csv"),
+            'includes': [
+                'pipeline_metadata',
+                'sequence_data',
+                'structure_predictions',
+                'docking_analysis',
+                'her2_comparison',
+                'scientific_validation',
+                'recommendations'
+            ],
+            'generation_timestamp': datetime.now().isoformat()
+        }
+        
+        self.logger.info("Complete combined reports generation finished")
+        return True

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Demo script for AI Protein Design Pipeline
+System script for AI Protein Design Pipeline
 Shows the project structure and capabilities
 """
 
@@ -8,9 +8,9 @@ import os
 import sys
 from pathlib import Path
 
-def run_demo():
-    """Run a demonstration of the pipeline"""
-    print("AI Protein Design Pipeline Demo")
+def run_System():
+    """Run a Systemnstration of the pipeline"""
+    print("AI Protein Design Pipeline System")
     print("=" * 50)
 
     # Check if configuration files exist
@@ -91,7 +91,7 @@ def show_project_structure():
     print("\nKey Files:")
     key_files = [
         "config.yaml", "target_spec.yaml", "requirements.txt",
-        "README.md", "demo.py"
+        "README.md", "System.py"
     ]
 
     for file_name in key_files:
@@ -100,25 +100,25 @@ def show_project_structure():
         print(f"   {status}: {file_name}")
 
 def main():
-    """Main demo function"""
+    """Main System function"""
     print("Welcome to the AI Protein Design Pipeline!")
-    print("This demo will show you how the pipeline works.\n")
+    print("This System will show you how the pipeline works.\n")
 
     # Show project structure
     show_project_structure()
 
-    # Run the demo
-    success = run_demo()
+    # Run the System
+    success = run_System()
 
     if success:
-        print("\nDEMO COMPLETED! The pipeline is ready to use.")
+        print("\nSystem COMPLETED! The pipeline is ready to use.")
         print("\nNext steps:")
         print("1. Edit config.yaml and target_spec.yaml for your specific target")
         print("2. Run the full pipeline: python scripts/pipeline.py")
         print("3. Check results in the results/ directory")
         print("4. Read the generated report for detailed analysis")
     else:
-        print("\nWARNING: Demo had issues. Please check your configuration.")
+        print("\nWARNING: System had issues. Please check your configuration.")
         print("Make sure all required files are present and properly configured.")
 
     print(f"\n{'='*50}")

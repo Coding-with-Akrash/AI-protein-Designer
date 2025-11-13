@@ -35,18 +35,22 @@ data_sources:
     base_url: "https://alphafold.ebi.ac.uk/files/"
     format: "pdb"
 
-# Model configurations
+# Model configurations - Using ProGAN as single model
 models:
   sequence_generator:
-    name: "ProGen"  # or ESM, ProteinGAN
-    model_path: "models/sequence_generator/"
+    name: "ProGAN"  # ProGAN - Single model for protein sequence generation
+    model_path: "models/progan/"
     max_length: 512
     temperature: 1.0
     top_k: 50
     top_p: 0.95
+    gan_latent_dim: 128
+    gan_hidden_dim: 256
+    gan_layers: [128, 256, 512, 1024]  # ProGAN architecture layers
+    discriminator_layers: [1024, 512, 256, 128]  # Discriminator layers
 
   structure_predictor:
-    name: "ESMFold"  # or AlphaFold2, OpenFold
+    name: "ESMFold"  # Structure prediction for generated sequences
     model_path: "models/esmfold/"
     device: "cpu"  # or cuda if available
     chunk_size: 128
@@ -124,6 +128,42 @@ logging:
   file: "pipeline.log"
   max_size: 10485760  # 10MB
   backup_count: 5
+
+# HER2 Comparison and Healthy Protein Analysis
+her2_comparison:
+  reference_protein:
+    name: "HER2_standard"
+    uniprot_id: "P04626"
+    sequence: "MELAALCRWGL LLLALLPPGI AASTQHKVKE LTLQDVSVMG LNLIIIFVLM GVLGIGNFRI HTRIGLKTLE RHQLHTQRMH TLNCEANTPS GQGTARITCG ESGMTRIGSE DIIWVGTGYI LDSVPKRSNA QLLRILGLKR VKRLGSSGCC AISTTGPLAQ VTGIELLQGD GRAFVSNVLA VKKVQ"
+  
+  comparison_metrics:
+    sequence_identity_threshold: 0.70  # Minimum sequence identity to HER2
+    structure_similarity_threshold: 0.80  # TM-score threshold
+    binding_site_preservation: true
+    
+healthy_protein_reaction:
+  analysis_enabled: true
+  target_healthy_proteins:
+    - name: "Human_ACE2"  # Angiotensin-converting enzyme 2
+      uniprot_id: "Q9BYF1"
+      reaction_type: "cross_reactivity_check"  # Check for unintended binding
+    - name: "Human_TCR"  # T-cell receptor
+      uniprot_id: "P01834"
+      reaction_type: "immune_response_check"  # Check for immune activation
+    - name: "Human_HLA"  # HLA class I
+      uniprot_id: "P01889"
+      reaction_type: "presentation_check"  # Check for HLA presentation
+      
+  safety_thresholds:
+    cross_reactivity_score_max: 0.10  # Maximum acceptable cross-reactivity
+    immune_activation_max: 0.05      # Maximum acceptable immune activation
+    hla_binding_threshold: 15.0      # IC50 threshold for HLA binding (nM)
+    
+  reaction_assays:
+    - "binding_affinity_test"  # Test binding to healthy proteins
+    - "immune_activation_test"  # Test for cytokine release
+    - "complement_activation_test"  # Test for complement activation
+    - "cellular_cytotoxicity_test"  # Test for cellular damage
 
 # Report settings
 reports:

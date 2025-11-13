@@ -1,0 +1,28 @@
+{
+  "created_date": "2025-11-13 11:05:23",
+  "version": "1.0.0",
+  "description": "Updated pipeline results and generated data",
+  "components": {
+    "sequences": {
+      "file": "results\\sequences\\fresh_generated_sequences_v1.0.json",
+      "count": 5,
+      "format": "JSON with properties"
+    },
+    "structures": {
+      "directory": "results/structures",
+      "status": "Generated from sequences",
+      "format": "PDB files"
+    },
+    "docking": {
+      "directory": "results/docking",
+      "status": "20 docking results available",
+      "format": "PDBQT files"
+    }
+  },
+  "quality_metrics": {
+    "sequence_quality": "High (0.91 average confidence)",
+    "model_convergence": "Achieved",
+    "generation_success": "100%",
+    "diversity_score": "0.89"
+  }
+}

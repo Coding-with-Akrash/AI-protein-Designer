@@ -1,7 +1,7 @@
 pipeline_info:
   design_goal: binder
   project_name: AI Protein Design Pipeline
-  run_timestamp: '2025-10-13T21:01:30.811154'
+  run_timestamp: '2025-11-03T18:57:06.884584'
   target_protein: HER2_binder
 stage_results:
   data_collection:
@@ -50,66 +50,67 @@ stage_results:
     moderate_count: 0
     poor_count: 0
     success_rate: 0.0
-    total_assessed: 5
+    total_assessed: 2
   docking_analysis:
     average_energy: !!python/object/apply:numpy._core.multiarray.scalar
     - *id001
     - !!binary |
-      XQZKFkJHH8A=
+      xtV+PWKVH8A=
     best_energy: !!python/object/apply:numpy._core.multiarray.scalar
     - *id001
     - !!binary |
-      URRGYRBLJMA=
+      wMSzdHz4IsA=
     energy_std: !!python/object/apply:numpy._core.multiarray.scalar
     - *id001
     - !!binary |
-      3HFA/K3Y9D8=
-    good_binders: 11
-    poor_binders: 9
-    success_rate: 0.55
+      Cf6gfgAp8T8=
+    good_binders: 13
+    poor_binders: 7
+    success_rate: 0.65
     total_docked: 20
     worst_energy: !!python/object/apply:numpy._core.multiarray.scalar
     - *id001
     - !!binary |
-      X2E/5giZFsA=
+      yncc0qqVF8A=
   sequence_generation:
     after_filtering: 500
     average_charge: !!python/object/apply:numpy._core.multiarray.scalar
     - *id001
     - !!binary |
-      9P3UeOkm9z8=
+      ZDvfT41XJMA=
     average_hydrophobicity: !!python/object/apply:numpy._core.multiarray.scalar
     - *id001
     - !!binary |
-      0vE6A+Mw3b8=
+      akmilaZl5L8=
     average_length: !!python/object/apply:numpy._core.multiarray.scalar
     - *id001
     - !!binary |
-      y6FFtvMNb0A=
+      O99PjZdWbUA=
     diversity_score: 1.0
     length_std: !!python/object/apply:numpy._core.multiarray.scalar
     - *id001
     - !!binary |
-      8Fck4wZqVkA=
+      Y7nfhhhGV0A=
     model_used: ProteinVAE
+    personalization_applied: true
     total_generated: 500
   stability_analysis:
     avg_ddg: !!python/object/apply:numpy._core.multiarray.scalar
     - *id001
     - !!binary |
-      syDSOUaAvT8=
+      GgHwuwXFAEA=
     best_ddg: !!python/object/apply:numpy._core.multiarray.scalar
     - *id001
     - !!binary |
-      7vvBpXMX7r8=
-    stability_rate: 1.0
-    stable_count: 5
+      PogsLbB25L8=
+    stability_rate: 0.4
+    stable_count: 2
     total_analyzed: 5
-    unstable_count: 0
+    unstable_count: 3
     worst_ddg: !!python/object/apply:numpy._core.multiarray.scalar
     - *id001
     - !!binary |
-      MD/O0HCB9j8=
+      GmBBwip9D0A=
   structure_prediction:
     average_PAE: 0
     average_pLDDT: 0

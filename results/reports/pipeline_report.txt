@@ -5,7 +5,7 @@ AI PROTEIN DESIGN PIPELINE - FINAL REPORT
 Project: AI Protein Design Pipeline
 Target Protein: HER2_binder
 Design Goal: binder
-Report Generated: 2025-10-13T21:01:30.811154
+Report Generated: 2025-11-03T18:57:06.884584
 
 ============================================================
 STAGE: Data Collection
@@ -34,11 +34,12 @@ STAGE: Sequence Generation
 Total Generated: 500
 After Filtering: 500
 Diversity Score: 1.000
-Average Length: 248.436
-Length Std: 89.657
-Average Charge: 1.447
-Average Hydrophobicity: -0.456
+Average Length: 234.706
+Length Std: 93.095
+Average Charge: -10.171
+Average Hydrophobicity: -0.637
 Model Used: ProteinVAE
+Personalization Applied: True
 
 ============================================================
 STAGE: Structure Prediction
@@ -54,29 +55,29 @@ Method Used: ESMFold
 STAGE: Docking Analysis
 ============================================================
 Total Docked: 20
-Good Binders: 11
-Poor Binders: 9
-Best Energy: -10.147
-Worst Energy: -5.649
-Average Energy: -7.820
-Energy Std: 1.303
-Success Rate: 0.550
+Good Binders: 13
+Poor Binders: 7
+Best Energy: -9.485
+Worst Energy: -5.896
+Average Energy: -7.896
+Energy Std: 1.073
+Success Rate: 0.650
 
 ============================================================
 STAGE: Stability Analysis
 ============================================================
 Total Analyzed: 5
-Stable Count: 5
-Unstable Count: 0
-Stability Rate: 1.000
-Avg Ddg: 0.115
-Best Ddg: -0.940
-Worst Ddg: 1.407
+Stable Count: 2
+Unstable Count: 3
+Stability Rate: 0.400
+Avg Ddg: 2.096
+Best Ddg: -0.639
+Worst Ddg: 3.936
 
 ============================================================
 STAGE: Developability Assessment
 ============================================================
-Total Assessed: 5
+Total Assessed: 2
 Excellent Count: 0
 Good Count: 0
 Moderate Count: 0
@@ -88,7 +89,7 @@ FINAL RECOMMENDATIONS
 ============================================================
 • Generated 500 high-quality sequences for further analysis
 • Structure prediction success rate: 0.0% - Needs improvement
-• Docking success rate: 55.0% - Promising candidates identified
+• Docking success rate: 65.0% - Promising candidates identified
 • Developability success rate: 0.0% - May need optimization
 
 ================================================================================

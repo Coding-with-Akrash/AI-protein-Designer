@@ -1,5 +1,3 @@
-# AI Protein Design Pipeline - Git Ignore File
-
 # Python
 __pycache__/
 *.py[cod]
@@ -23,69 +21,60 @@ wheels/
 *.egg
 
 # Virtual environments
-.env
 .venv
-env/
 venv/
 ENV/
-env.bak/
-venv.bak/
+env/
 
-# IDEs
+# PyTorch model files (too large for git)
+*.pth
+*.pkl
+*.model
+
+# Dataset files (can be large)
+*.fasta
+*.fa
+*.pdb
+*.pdbqt
+
+# Results (can be large)
+results/sequences/*.pth
+results/structures/*.pdb
+results/docking/*.pdbqt
+
+# Model checkpoints
+models/checkpoints/*.pth
+models/pretrained/*.pth
+models/trained/*.pth
+
+# Processed datasets
+datasets/processed/*.fasta
+datasets/processed/*.fa
+
+# Logs
+*.log
+pipeline.log
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
-*~
 
 # OS
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
 
-# Project specific
-*.log
-*.tmp
-*.temp
-.cache/
-
-# Data and results (uncomment to ignore)
-# data/raw/*
-# data/processed/*
-# results/*
-# models/*
-
-# Large files
+# Large files (GitHub limit is 50MB)
 *.pdb
-*.fasta
-*.csv
-*.xlsx
+*.pdbqt
+*.mmcif
+*.cif
 
-# Temporary files
-*.bak
-*.backup
-*.orig
-
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints
-
-# Model files (large)
-*.pkl
-*.h5
-*.pt
-*.bin
-
-# Log files
-*.log
-logs/
-
-# Configuration backups
-config.yaml.bak
-target_spec.yaml.bak
-
-# Demo outputs
-demo_output/
+# Model files (use separate storage)
+trained_models/
+pretrained_models/
+model_checkpoints/

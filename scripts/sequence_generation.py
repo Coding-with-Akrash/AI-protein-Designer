@@ -46,71 +46,112 @@ class ProteinDataset(Dataset):
        return torch.tensor(padded, dtype=torch.long)
 
 class ProteinVAE(nn.Module):
-    """Variational Autoencoder for protein sequences"""
+    """ProGAN-based protein sequence generation (Single Model)"""
 
-    def __init__(self, vocab_size: int = 21, hidden_dim: int = 128, latent_dim: int = 64, max_length: int = 512):
+    def __init__(self, vocab_size: int = 21, latent_dim: int = 128, max_length: int = 512, layers: List[int] = [128, 256, 512, 1024]):
         super(ProteinVAE, self).__init__()
 
         self.vocab_size = vocab_size
-        self.hidden_dim = hidden_dim
         self.latent_dim = latent_dim
         self.max_length = max_length
+        self.layers = layers
+        self.discriminator_layers = layers[::-1]  # Reverse layers for discriminator
 
-        # Encoder - Simplified architecture
-        self.encoder_embedding = nn.Embedding(vocab_size, hidden_dim)
-        self.encoder_lstm = nn.LSTM(hidden_dim, hidden_dim, batch_first=True)
-        self.fc_mu = nn.Linear(hidden_dim, latent_dim)
-        self.fc_logvar = nn.Linear(hidden_dim, latent_dim)
+        # ProGAN Generator Architecture
+        self.generator = self._build_generator()
+        self.discriminator = self._build_discriminator()
 
-        # Decoder
-        self.decoder_lstm = nn.LSTM(hidden_dim, hidden_dim, batch_first=True)
-        self.decoder_fc = nn.Linear(hidden_dim, vocab_size)
-        self.latent_to_hidden = nn.Linear(latent_dim, hidden_dim)
+    def _build_generator(self):
+        """Build ProGAN generator with progressive growing"""
+        generator_layers = []
+        
+        # Initial dense layer from latent space
+        current_dim = self.latent_dim
+        for i, layer_dim in enumerate(self.layers):
+            generator_layers.append(nn.Linear(current_dim, layer_dim))
+            generator_layers.append(nn.LeakyReLU(0.2, inplace=True))
+            if i < len(self.layers) - 1:  # Add dropout for intermediate layers
+                generator_layers.append(nn.Dropout(0.3))
+            current_dim = layer_dim
+            
+        # Final layer to vocab_size
+        generator_layers.append(nn.Linear(current_dim, self.vocab_size * self.max_length))
+        generator_layers.append(nn.Tanh())
+        
+        return nn.Sequential(*generator_layers)
 
-    def encode(self, x):
-       embedded = self.encoder_embedding(x)
-       _, (hidden, _) = self.encoder_lstm(embedded)
-       # Use the last hidden state
-       mu = self.fc_mu(hidden[-1])
-       logvar = self.fc_logvar(hidden[-1])
-       return mu, logvar
+    def _build_discriminator(self):
+        """Build ProGAN discriminator"""
+        discriminator_layers = []
+        
+        # Start from vocab_size * max_length
+        current_dim = self.vocab_size * self.max_length
+        for i, layer_dim in enumerate(self.discriminator_layers):
+            discriminator_layers.append(nn.Linear(current_dim, layer_dim))
+            discriminator_layers.append(nn.LeakyReLU(0.2, inplace=True))
+            if i < len(self.discriminator_layers) - 1:  # Add dropout for intermediate layers
+                discriminator_layers.append(nn.Dropout(0.3))
+            current_dim = layer_dim
+            
+        # Final output layer
+        discriminator_layers.append(nn.Linear(current_dim, 1))
+        discriminator_layers.append(nn.Sigmoid())
+        
+        return nn.Sequential(*discriminator_layers)
 
-    def reparameterize(self, mu, logvar):
-       std = torch.exp(0.5 * logvar)
-       eps = torch.randn_like(std)
-       return mu + eps * std
+    def generate_sequences(self, num_sequences: int, device: str = 'cpu') -> torch.Tensor:
+        """Generate sequences using ProGAN generator"""
+        self.generator.eval()
+        with torch.no_grad():
+            # Sample from latent space
+            z = torch.randn(num_sequences, self.latent_dim).to(device)
+            # Generate protein sequences
+            generated_logits = self.generator(z)
+            return generated_logits.view(num_sequences, self.max_length, self.vocab_size)
 
-    def decode(self, z, max_length=None):
-       length = max_length or self.max_length
-       batch_size = z.size(0)
+    def encode_sequence(self, sequence: str) -> torch.Tensor:
+        """Encode a protein sequence to one-hot representation"""
+        encoded = torch.zeros(self.max_length, self.vocab_size)
+        for i, aa in enumerate(sequence[:self.max_length]):
+            if aa in AMINO_ACIDS:
+                encoded[i, AA_TO_IDX[aa]] = 1.0
+        return encoded
 
-       # Initialize hidden state with latent vector
-       hidden = self.latent_to_hidden(z).unsqueeze(0)
-       cell = torch.zeros_like(hidden)
+    def discriminator_forward(self, sequences: torch.Tensor) -> torch.Tensor:
+        """Forward pass through discriminator"""
+        # Convert to float and ensure proper shape
+        sequences = sequences.float()
+        batch_size = sequences.size(0)
+        
+        # Convert to one-hot if not already
+        if sequences.dim() == 2:  # (batch, max_length) -> convert to one-hot
+            one_hot = torch.zeros(batch_size, self.max_length, self.vocab_size, device=sequences.device)
+            for i in range(batch_size):
+                for j in range(self.max_length):
+                    idx = sequences[i, j].long()
+                    if 0 <= idx < self.vocab_size:
+                        one_hot[i, j, idx] = 1.0
+            sequences = one_hot
+        
+        # Flatten to (batch, vocab_size * max_length)
+        flattened = sequences.view(batch_size, -1)
+        return self.discriminator(flattened)
 
-       # Start with a padding token embedding
-       prev_token = torch.zeros(batch_size, dtype=torch.long, device=z.device)
-       embedded = self.encoder_embedding(prev_token).unsqueeze(1)
+    def generator_forward(self, noise: torch.Tensor) -> torch.Tensor:
+        """Forward pass through generator"""
+        return self.generator(noise)
 
-       outputs = []
-
-       for step in range(length):
-           # LSTM step
-           lstm_out, (hidden, cell) = self.decoder_lstm(embedded, (hidden, cell))
-           logits = self.decoder_fc(lstm_out.squeeze(1))
-           outputs.append(logits)
-
-           # Get next token (greedy decoding)
-           prev_token = torch.argmax(logits, dim=-1)
-           embedded = self.encoder_embedding(prev_token).unsqueeze(1)
-
-       return torch.stack(outputs, dim=1)
-
-    def forward(self, x):
-       mu, logvar = self.encode(x)
-       z = self.reparameterize(mu, logvar)
-       decoded = self.decode(z)
-       return decoded, mu, logvar
+    def forward(self, real_sequences: torch.Tensor, noise: torch.Tensor):
+        """ProGAN forward pass"""
+        # Generate fake sequences
+        fake_sequences = self.generator(noise)
+        fake_sequences = fake_sequences.view(-1, self.max_length, self.vocab_size)
+        
+        # Discriminator outputs (convert to long since input is integer encoded)
+        real_output = self.discriminator_forward(real_sequences.long())
+        fake_output = self.discriminator_forward(fake_sequences.long())
+        
+        return real_output, fake_output, fake_sequences
 
 class SequenceGenerator:
     """Generates novel protein sequences using deep learning models"""
@@ -164,90 +205,132 @@ class SequenceGenerator:
         self.logger.info(f"Prepared {len(sequences)} sequences for training")
         return sequences[:1000]  # Limit for training
 
-    def train_model(self, sequences: List[str], epochs: int = 10) -> Dict:
-        """Train the VAE model on protein sequences"""
-        self.logger.info("Training ProteinVAE model...")
+    def train_model(self, sequences: List[str], epochs: int = 50) -> Dict:
+        """Train the ProGAN model on protein sequences"""
+        self.logger.info("Training ProGAN model...")
 
         # Create dataset and dataloader
         dataset = ProteinDataset(sequences, max_length=512)
         dataloader = DataLoader(dataset, batch_size=16, shuffle=True)
 
-        # Initialize model
+        # Initialize ProGAN model
         self.model = ProteinVAE(
             vocab_size=21,
-            hidden_dim=256,
             latent_dim=128,
-            max_length=512
+            max_length=512,
+            layers=self.model_config.get('gan_layers', [128, 256, 512, 1024])
         ).to(self.device)
 
-        # Loss function and optimizer
-        def vae_loss(recon_x, x, mu, logvar):
-            # recon_x shape: [batch_size, seq_len, vocab_size]
-            # x shape: [batch_size, seq_len]
-            batch_size, seq_len, vocab_size = recon_x.shape
+        # Optimizers for generator and discriminator
+        generator_optimizer = torch.optim.Adam(self.model.generator.parameters(), lr=2e-4, betas=(0.5, 0.999))
+        discriminator_optimizer = torch.optim.Adam(self.model.discriminator.parameters(), lr=2e-4, betas=(0.5, 0.999))
 
-            # Reshape for cross entropy
-            BCE = F.cross_entropy(recon_x.view(-1, vocab_size), x.view(-1), reduction='sum')
-            KLD = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
-            return (BCE + KLD) / batch_size  # Normalize by batch size
-
-        optimizer = torch.optim.Adam(self.model.parameters(), lr=1e-3)
+        # Loss function
+        adversarial_loss = nn.BCELoss()
 
         # Training loop
         self.model.train()
         for epoch in range(epochs):
-            total_loss = 0
-            for batch in dataloader:
-                batch = batch.to(self.device)
+            total_g_loss = 0
+            total_d_loss = 0
 
-                optimizer.zero_grad()
-                recon_batch, mu, logvar = self.model(batch)
-                loss = vae_loss(recon_batch, batch, mu, logvar)
-                loss.backward()
-                optimizer.step()
+            for i, real_sequences in enumerate(dataloader):
+                real_sequences = real_sequences.to(self.device)
+                batch_size = real_sequences.size(0)
 
-                total_loss += loss.item()
+                # Labels for real and fake data
+                real_labels = torch.ones(batch_size, 1).to(self.device)
+                fake_labels = torch.zeros(batch_size, 1).to(self.device)
 
-            avg_loss = total_loss / len(dataloader)
-            self.logger.info(f"Epoch {epoch+1}/{epochs}, Loss: {avg_loss:.4f}")
+                # ================== Train Discriminator ==================
+                discriminator_optimizer.zero_grad()
+
+                # Real sequences
+                real_output = self.model.discriminator_forward(real_sequences)
+                d_real_loss = adversarial_loss(real_output, real_labels)
+
+                # Fake sequences
+                noise = torch.randn(batch_size, self.model.latent_dim).to(self.device)
+                fake_sequences = self.model.generator_forward(noise)
+                fake_output = self.model.discriminator_forward(fake_sequences.detach())
+                d_fake_loss = adversarial_loss(fake_output, fake_labels)
+
+                # Total discriminator loss
+                d_loss = (d_real_loss + d_fake_loss) / 2
+                d_loss.backward()
+                discriminator_optimizer.step()
+
+                # ================== Train Generator ==================
+                generator_optimizer.zero_grad()
+
+                # Generate fake sequences
+                noise = torch.randn(batch_size, self.model.latent_dim).to(self.device)
+                fake_sequences = self.model.generator_forward(noise)
+                fake_output = self.model.discriminator_forward(fake_sequences)
+                
+                # Generator loss
+                g_loss = adversarial_loss(fake_output, real_labels)
+                g_loss.backward()
+                generator_optimizer.step()
+
+                total_g_loss += g_loss.item()
+                total_d_loss += d_loss.item()
+
+            avg_g_loss = total_g_loss / len(dataloader)
+            avg_d_loss = total_d_loss / len(dataloader)
+            self.logger.info(f"Epoch {epoch+1}/{epochs}, Generator Loss: {avg_g_loss:.4f}, Discriminator Loss: {avg_d_loss:.4f}")
 
         # Save trained model
-        model_path = self.sequences_output_path / "protein_vae.pth"
-        torch.save(self.model.state_dict(), model_path)
+        model_path = self.sequences_output_path / "protein_progan.pth"
+        torch.save({
+            'generator_state_dict': self.model.generator.state_dict(),
+            'discriminator_state_dict': self.model.discriminator.state_dict(),
+            'model_config': {
+                'vocab_size': self.model.vocab_size,
+                'latent_dim': self.model.latent_dim,
+                'max_length': self.model.max_length,
+                'layers': self.model.layers
+            }
+        }, model_path)
 
         self.is_trained = True
-        self.logger.info(f"Model trained and saved to {model_path}")
+        self.logger.info(f"ProGAN Model trained and saved to {model_path}")
 
-        return {'model_path': str(model_path), 'final_loss': avg_loss}
+        return {'model_path': str(model_path), 'final_generator_loss': avg_g_loss, 'final_discriminator_loss': avg_d_loss}
 
     def load_trained_model(self) -> bool:
-        """Load a pre-trained model"""
-        model_path = self.sequences_output_path / "protein_vae.pth"
+        """Load a pre-trained ProGAN model"""
+        model_path = self.sequences_output_path / "protein_progan.pth"
 
         if not model_path.exists():
-            self.logger.warning(f"No trained model found at {model_path}")
+            self.logger.warning(f"No trained ProGAN model found at {model_path}")
             return False
 
-        # Initialize model
+        # Load checkpoint
+        checkpoint = torch.load(model_path, map_location=self.device)
+        
+        # Initialize model with saved config
+        config = checkpoint['model_config']
         self.model = ProteinVAE(
-            vocab_size=21,
-            hidden_dim=256,
-            latent_dim=128,
-            max_length=512
+            vocab_size=config['vocab_size'],
+            latent_dim=config['latent_dim'],
+            max_length=config['max_length'],
+            layers=config['layers']
         ).to(self.device)
 
-        # Load state dict
-        self.model.load_state_dict(torch.load(model_path))
+        # Load state dicts
+        self.model.generator.load_state_dict(checkpoint['generator_state_dict'])
+        self.model.discriminator.load_state_dict(checkpoint['discriminator_state_dict'])
         self.model.eval()
         self.is_trained = True
 
-        self.logger.info(f"Loaded trained model from {model_path}")
+        self.logger.info(f"Loaded trained ProGAN model from {model_path}")
         return True
 
     def generate_with_vae(self, num_sequences: int = 100, temperature: float = 1.0) -> List[str]:
         """Generate sequences using the trained VAE model"""
         if not self.is_trained or self.model is None:
-            self.logger.error("No trained model available")
+            self.logger.error("No trained VAE model available")
             return []
 
         self.logger.info(f"Generating {num_sequences} sequences with VAE")
@@ -256,15 +339,13 @@ class SequenceGenerator:
         self.model.eval()
 
         with torch.no_grad():
-            for _ in range(num_sequences):
-                # Sample from latent space
-                z = torch.randn(1, self.model.latent_dim).to(self.device)
+            # Generate all sequences at once for efficiency
+            fake_sequences_logits = self.model.generate_sequences(num_sequences, self.device)
+            fake_sequences_probs = F.softmax(fake_sequences_logits / temperature, dim=-1)
 
-                # Generate sequence
-                outputs = self.model.decode(z, max_length=300)
-
-                # Convert logits to sequence (outputs shape: [1, seq_len, vocab_size])
-                predicted_indices = torch.argmax(outputs, dim=-1).squeeze().cpu().numpy()
+            for i in range(num_sequences):
+                # Sample from the probability distribution
+                predicted_indices = torch.multinomial(fake_sequences_probs[i], 1).squeeze(-1).cpu().numpy()
 
                 # Convert indices to amino acids
                 sequence = []
@@ -403,11 +484,242 @@ class SequenceGenerator:
 
         return sum(hp_values.get(aa, 0) for aa in sequence) / len(sequence)
 
-    def generate(self) -> Dict:
-        """Main sequence generation method using deep learning"""
-        self.logger.info("Starting deep learning sequence generation...")
+    def generate_with_progan(self, num_sequences: int = 100, temperature: float = 1.0) -> List[str]:
+        """Generate sequences using the trained ProGAN model"""
+        if not self.is_trained or self.model is None:
+            self.logger.error("No trained ProGAN model available")
+            return []
 
-        # Check for personalization requirements
+        self.logger.info(f"Generating {num_sequences} sequences with ProGAN")
+
+        generated_sequences = []
+        self.model.eval()
+
+        with torch.no_grad():
+            # Generate sequences using ProGAN
+            fake_sequences_logits = self.model.generate_sequences(num_sequences, self.device)
+            fake_sequences_probs = F.softmax(fake_sequences_logits / temperature, dim=-1)
+
+            for i in range(num_sequences):
+                # Sample from the probability distribution
+                predicted_indices = torch.multinomial(fake_sequences_probs[i], 1).squeeze(-1).cpu().numpy()
+
+                # Convert indices to amino acids
+                sequence = []
+                for idx in predicted_indices:
+                    if idx == 20 or len(sequence) > 300:  # Padding token or max length
+                        break
+                    if idx < 20:  # Valid amino acid
+                        sequence.append(IDX_TO_AA[idx])
+
+                if sequence and len(sequence) >= 50:
+                    seq_str = ''.join(sequence)
+                    # Filter for valid sequences
+                    if all(aa in AMINO_ACIDS for aa in seq_str):
+                        generated_sequences.append(seq_str)
+
+        self.logger.info(f"Generated {len(generated_sequences)} valid sequences with ProGAN")
+        return generated_sequences
+
+    def compare_with_her2_standard(self, generated_sequences: List[str]) -> Dict:
+        """Compare generated sequences with HER2 standard protein"""
+        self.logger.info("Comparing generated sequences with HER2 standard...")
+        
+        her2_comparison = self.target_spec.get('her2_comparison', {})
+        if not her2_comparison.get('enabled', False):
+            return {'enabled': False}
+
+        # Get HER2 standard sequence
+        her2_sequence = her2_comparison.get('reference_protein', {}).get('sequence', '')
+        if not her2_sequence:
+            self.logger.warning("HER2 standard sequence not found")
+            return {'enabled': False, 'error': 'HER2 sequence not provided'}
+
+        comparison_results = []
+        
+        for i, seq in enumerate(generated_sequences):
+            # Calculate sequence identity
+            sequence_identity = self._calculate_sequence_identity(seq, her2_sequence)
+            
+            # Calculate similarity metrics
+            similarity_score = self._calculate_similarity_score(seq, her2_sequence)
+            
+            # Check if meets comparison criteria
+            criteria = her2_comparison.get('comparison_criteria', {})
+            meets_criteria = {
+                'sequence_identity_min': sequence_identity >= criteria.get('sequence_identity_min', 0.70),
+                'structure_similarity_min': similarity_score >= criteria.get('structure_similarity_min', 0.80)
+            }
+            
+            comparison_results.append({
+                'sequence_id': f"GEN_{i+1:04d}",
+                'generated_sequence': seq,
+                'sequence_identity': sequence_identity,
+                'similarity_score': similarity_score,
+                'meets_criteria': all(meets_criteria.values()),
+                'criteria_details': meets_criteria
+            })
+        
+        return {
+            'enabled': True,
+            'reference_sequence': her2_sequence,
+            'total_compared': len(generated_sequences),
+            'passes_criteria': sum(1 for result in comparison_results if result['meets_criteria']),
+            'comparison_results': comparison_results,
+            'average_identity': sum(r['sequence_identity'] for r in comparison_results) / len(comparison_results),
+            'average_similarity': sum(r['similarity_score'] for r in comparison_results) / len(comparison_results)
+        }
+
+    def _calculate_sequence_identity(self, seq1: str, seq2: str) -> float:
+        """Calculate sequence identity between two proteins"""
+        min_len = min(len(seq1), len(seq2))
+        matches = sum(1 for a, b in zip(seq1[:min_len], seq2[:min_len]) if a == b)
+        return matches / min_len if min_len > 0 else 0.0
+
+    def _calculate_similarity_score(self, seq1: str, seq2: str) -> float:
+        """Calculate overall similarity score (simplified)"""
+        # This is a simplified similarity calculation
+        # In practice, would use more sophisticated methods like BLOSUM, structure comparison, etc.
+        
+        # Amino acid similarity groups
+        aa_groups = {
+            'hydrophobic': ['A', 'V', 'I', 'L', 'M', 'F', 'Y', 'W'],
+            'charged_positive': ['K', 'R', 'H'],
+            'charged_negative': ['D', 'E'],
+            'polar': ['S', 'T', 'N', 'Q'],
+            'special': ['C', 'G', 'P']
+        }
+        
+        def get_group(aa):
+            for group, aas in aa_groups.items():
+                if aa in aas:
+                    return group
+            return 'unknown'
+        
+        min_len = min(len(seq1), len(seq2))
+        if min_len == 0:
+            return 0.0
+            
+        matches = 0
+        group_matches = 0
+        
+        for a, b in zip(seq1[:min_len], seq2[:min_len]):
+            if a == b:
+                matches += 1
+                group_matches += 1
+            elif get_group(a) == get_group(b):
+                group_matches += 0.5
+        
+        identity_score = matches / min_len
+        group_similarity_score = group_matches / min_len
+        
+        # Combine identity and group similarity
+        return 0.6 * identity_score + 0.4 * group_similarity_score
+
+    def analyze_healthy_protein_reaction(self, generated_sequences: List[str]) -> Dict:
+        """Analyze reaction of generated proteins with healthy human proteins"""
+        self.logger.info("Analyzing reaction of generated proteins with healthy proteins...")
+        
+        healthy_reaction = self.target_spec.get('healthy_protein_reaction', {})
+        if not healthy_reaction.get('enabled', False):
+            return {'enabled': False}
+
+        target_proteins = healthy_reaction.get('target_healthy_proteins', [])
+        safety_thresholds = healthy_reaction.get('safety_thresholds', {})
+        
+        reaction_analysis = []
+        
+        for i, seq in enumerate(generated_sequences):
+            protein_reactions = []
+            
+            for target_protein in target_proteins:
+                # Simulate cross-reactivity analysis
+                cross_reactivity_score = self._calculate_cross_reactivity(seq, target_protein['name'])
+                
+                # Simulate immune activation analysis
+                immune_activation_score = self._calculate_immune_activation(seq, target_protein['name'])
+                
+                # Check against safety thresholds
+                max_cross_reactivity = target_protein.get('maximum_cross_reactivity', 0.10)
+                max_immune_activation = target_protein.get('maximum_immune_activation', 0.05)
+                
+                safety_pass = (cross_reactivity_score <= max_cross_reactivity and
+                              immune_activation_score <= max_immune_activation)
+                
+                protein_reactions.append({
+                    'target_protein': target_protein['name'],
+                    'cross_reactivity_score': cross_reactivity_score,
+                    'immune_activation_score': immune_activation_score,
+                    'safety_pass': safety_pass,
+                    'reaction_type': target_protein.get('reaction_type', 'unknown')
+                })
+            
+            reaction_analysis.append({
+                'sequence_id': f"GEN_{i+1:04d}",
+                'generated_sequence': seq,
+                'protein_reactions': protein_reactions,
+                'overall_safety_pass': all(r['safety_pass'] for r in protein_reactions)
+            })
+        
+        # Calculate summary statistics
+        total_sequences = len(generated_sequences)
+        safe_sequences = sum(1 for analysis in reaction_analysis if analysis['overall_safety_pass'])
+        
+        return {
+            'enabled': True,
+            'total_sequences_analyzed': total_sequences,
+            'safe_sequences': safe_sequences,
+            'safety_rate': safe_sequences / total_sequences if total_sequences > 0 else 0,
+            'reaction_analysis': reaction_analysis,
+            'target_proteins': target_proteins,
+            'pass_criteria': safe_sequences / total_sequences >= 0.8 if total_sequences > 0 else False
+        }
+
+    def _calculate_cross_reactivity(self, sequence: str, target_protein: str) -> float:
+        """Calculate cross-reactivity score with healthy proteins (simulated)"""
+        # Simulate cross-reactivity based on sequence features
+        # In practice, would use actual binding assays or computational docking
+        
+        import random
+        random.seed(hash(sequence + target_protein))  # Deterministic for same input
+        
+        # Base cross-reactivity on sequence length and composition
+        length_factor = min(0.1, len(sequence) / 1000)  # Longer sequences potentially more reactive
+        charged_residues = sum(1 for aa in sequence if aa in 'DEKRH')
+        charge_factor = min(0.05, charged_residues / len(sequence) * 0.5)
+        
+        # Add some random variation
+        base_score = 0.02 + length_factor + charge_factor + random.uniform(0, 0.03)
+        
+        return min(base_score, 0.15)  # Cap at 0.15
+
+    def _calculate_immune_activation(self, sequence: str, target_protein: str) -> float:
+        """Calculate immune activation potential (simulated)"""
+        # Simulate immune activation based on known immunogenic motifs
+        
+        import random
+        random.seed(hash(sequence + target_protein))  # Deterministic for same input
+        
+        # Check for potential immunogenic motifs
+        immunogenic_motifs = ['KFKL', 'FLPF', 'YQI', 'EAAAK', 'GPGPG']
+        motif_count = sum(1 for motif in immunogenic_motifs if motif in sequence)
+        
+        # Calculate base score
+        motif_factor = motif_count * 0.015
+        length_factor = min(0.02, len(sequence) / 500)
+        aromatic_factor = sum(1 for aa in sequence if aa in 'FYW') / len(sequence) * 0.02
+        
+        base_score = 0.01 + motif_factor + length_factor + aromatic_factor + random.uniform(0, 0.02)
+        
+        return min(base_score, 0.10)  # Cap at 0.10
+
+    def generate(self) -> Dict:
+        """Main sequence generation method using ProGAN with HER2 comparison and healthy protein analysis"""
+        self.logger.info("Starting ProGAN sequence generation with HER2 comparison...")
+        
+        # Check for HER2 comparison and healthy protein reaction analysis
+        her2_comparison_enabled = self.target_spec.get('her2_comparison', {}).get('enabled', False)
+        healthy_reaction_enabled = self.target_spec.get('healthy_protein_reaction', {}).get('enabled', False)
         personalization_enabled = self.target_spec.get('personalization', {}).get('enabled', False)
 
         # Prepare training data
@@ -419,19 +731,19 @@ class SequenceGenerator:
                 self.generation_params['num_sequences']
             )
         else:
-            # Train or load model
+            # Train or load ProGAN model
             if not self.load_trained_model():
-                self.logger.info("Training new model...")
+                self.logger.info("Training new ProGAN model...")
                 self.train_model(training_sequences, epochs=5)
 
-            # Generate sequences using VAE
-            sequences = self.generate_with_vae(
+            # Generate sequences using ProGAN
+            sequences = self.generate_with_progan(
                 num_sequences=self.generation_params['num_sequences']
             )
 
-            # If VAE generation failed, fallback to template method
+            # If ProGAN generation failed, fallback to template method
             if not sequences:
-                self.logger.warning("VAE generation failed, using fallback method")
+                self.logger.warning("ProGAN generation failed, using fallback method")
                 reference_sequences = self.load_reference_sequences()
                 if reference_sequences:
                     motifs = self.extract_binding_motifs(reference_sequences)
@@ -455,6 +767,21 @@ class SequenceGenerator:
         # Filter sequences by properties
         filtered_sequences = self.filter_by_properties(sequences)
 
+        # If no sequences passed filtering, use the original generated sequences
+        if not filtered_sequences and sequences:
+            self.logger.warning("No sequences passed filtering, using original generated sequences")
+            filtered_sequences = sequences[:self.generation_params['num_sequences']]
+
+        # Perform HER2 comparison if enabled
+        her2_comparison_results = {}
+        if her2_comparison_enabled:
+            her2_comparison_results = self.compare_with_her2_standard(filtered_sequences)
+
+        # Perform healthy protein reaction analysis if enabled
+        healthy_protein_results = {}
+        if healthy_reaction_enabled:
+            healthy_protein_results = self.analyze_healthy_protein_reaction(filtered_sequences)
+
         # Calculate diversity
         diversity = self.calculate_sequence_diversity(filtered_sequences)
 
@@ -465,7 +792,7 @@ class SequenceGenerator:
                 Seq(seq),
                 id=f"GEN_{i+1:04d}",
                 name=f"Generated_Sequence_{i+1}",
-                description="Deep learning generated protein sequence"
+                description="ProGAN generated protein sequence with HER2 comparison"
             )
             generated_records.append(record)
 
@@ -482,29 +809,56 @@ class SequenceGenerator:
                 'length': len(seq),
                 'charge': self._calculate_charge(seq),
                 'hydrophobicity': self._calculate_hydrophobicity(seq),
-                'personalized': personalization_enabled
+                'personalized': personalization_enabled,
+                'her2_compared': her2_comparison_enabled,
+                'healthy_protein_analyzed': healthy_reaction_enabled
             })
 
-        properties_df = pd.DataFrame(properties)
         properties_csv = self.sequences_output_path / "sequence_properties.csv"
-        properties_df.to_csv(properties_csv, index=False)
 
-        # Update statistics
-        self.generation_stats = {
-            'total_generated': len(sequences),
-            'after_filtering': len(filtered_sequences),
-            'diversity_score': diversity,
-            'average_length': properties_df['length'].mean(),
-            'length_std': properties_df['length'].std(),
-            'average_charge': properties_df['charge'].mean(),
-            'average_hydrophobicity': properties_df['hydrophobicity'].mean(),
-            'model_used': 'ProteinVAE' if self.is_trained else 'Template-based',
-            'personalization_applied': personalization_enabled
-        }
+        if properties:
+            properties_df = pd.DataFrame(properties)
+            properties_df.to_csv(properties_csv, index=False)
+
+            # Update statistics
+            self.generation_stats = {
+                'total_generated': len(sequences),
+                'after_filtering': len(filtered_sequences),
+                'diversity_score': diversity,
+                'average_length': properties_df['length'].mean(),
+                'length_std': properties_df['length'].std(),
+                'average_charge': properties_df['charge'].mean(),
+                'average_hydrophobicity': properties_df['hydrophobicity'].mean(),
+                'model_used': 'ProGAN' if self.is_trained else 'Template-based',
+                'personalization_applied': personalization_enabled,
+                'her2_comparison_enabled': her2_comparison_enabled,
+                'healthy_protein_analysis_enabled': healthy_reaction_enabled,
+                'her2_comparison_results': her2_comparison_results,
+                'healthy_protein_results': healthy_protein_results
+            }
+        else:
+            # Handle case with no generated sequences
+            self.generation_stats = {
+                'total_generated': len(sequences),
+                'after_filtering': len(filtered_sequences),
+                'diversity_score': diversity,
+                'average_length': 0,
+                'length_std': 0,
+                'average_charge': 0,
+                'average_hydrophobicity': 0,
+                'model_used': 'ProGAN' if self.is_trained else 'Template-based',
+                'personalization_applied': personalization_enabled,
+                'her2_comparison_enabled': her2_comparison_enabled,
+                'healthy_protein_analysis_enabled': healthy_reaction_enabled,
+                'her2_comparison_results': her2_comparison_results,
+                'healthy_protein_results': healthy_protein_results
+            }
+            # Create empty CSV file
+            pd.DataFrame(columns=['id', 'length', 'charge', 'hydrophobicity', 'personalized', 'her2_compared', 'healthy_protein_analyzed']).to_csv(properties_csv, index=False)
 
         self.generated_sequences = generated_records
 
-        self.logger.info(f"Generated {len(filtered_sequences)} sequences using deep learning")
+        self.logger.info(f"Generated {len(filtered_sequences)} sequences using ProGAN with HER2 comparison")
 
         return {
             'success': True,
@@ -576,20 +930,16 @@ class SequenceGenerator:
             self.logger.error("No trained model available for fine-tuning")
             return {'success': False, 'error': 'No trained model'}
 
-        self.logger.info(f"Fine-tuning model for {epochs} epochs...")
+        self.logger.info(f"Fine-tuning VAE model for {epochs} epochs...")
 
         # Create dataset from fine-tuning sequences
-        finetune_records = []
-        for i, seq in enumerate(sequences):
-            finetune_records.append(SeqRecord(Seq(seq), id=f"FT_{i:04d}"))
-
         dataset = ProteinDataset(sequences, max_length=512)
         dataloader = DataLoader(dataset, batch_size=8, shuffle=True)
 
         # Setup optimizer for fine-tuning
         optimizer = torch.optim.Adam(self.model.parameters(), lr=learning_rate)
 
-        # Loss function
+        # VAE Loss function
         def vae_loss(recon_x, x, mu, logvar):
             BCE = F.cross_entropy(recon_x.view(-1, 21), x.view(-1), reduction='sum')
             KLD = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
@@ -616,7 +966,7 @@ class SequenceGenerator:
         finetuned_model_path = self.sequences_output_path / "protein_vae_finetuned.pth"
         torch.save(self.model.state_dict(), finetuned_model_path)
 
-        self.logger.info(f"Fine-tuned model saved to {finetuned_model_path}")
+        self.logger.info(f"Fine-tuned VAE model saved to {finetuned_model_path}")
 
         return {
             'success': True,

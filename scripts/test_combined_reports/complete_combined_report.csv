@@ -1,0 +1,63 @@
+Category,Stage,Metric,Value,Unit,Description,Timestamp,Status,Notes
+Metadata,Pipeline,Project Name,Test AI Protein Design Pipeline,N/A,Project name,2025-11-13T10:57:40.900721,Completed,
+Metadata,Pipeline,Version,1.0.0-test,N/A,Pipeline version,2025-11-13T10:57:40.900759,Completed,
+Metadata,Pipeline,Target Protein,Test_HER2_Protein,N/A,Target protein name,2025-11-13T10:57:40.900781,Completed,
+Metadata,Pipeline,Design Goal,HER2-targeted therapeutic design,N/A,Design objective,2025-11-13T10:57:40.900800,Completed,
+Pipeline_Stage,data_collection,total_proteins_collected,1500,N/A,Statistical metric from data_collection,2025-11-13T10:57:40.900830,Completed,
+Pipeline_Stage,data_collection,unique_proteins,1200,N/A,Statistical metric from data_collection,2025-11-13T10:57:40.900830,Completed,
+Pipeline_Stage,data_collection,data_quality_score,0.85,N/A,Statistical metric from data_collection,2025-11-13T10:57:40.900830,Completed,
+Pipeline_Stage,data_collection,sources,"['UniProt', 'PDB', 'AlphaFold']",N/A,Result metric from data_collection,2025-11-13T10:57:40.900830,Completed,
+Pipeline_Stage,data_collection,collection_time,2.5 hours,N/A,Result metric from data_collection,2025-11-13T10:57:40.900830,Completed,
+Pipeline_Stage,data_preprocessing,proteins_after_filtering,1000,N/A,Statistical metric from data_preprocessing,2025-11-13T10:57:40.900981,Completed,
+Pipeline_Stage,data_preprocessing,quality_threshold,0.8,N/A,Statistical metric from data_preprocessing,2025-11-13T10:57:40.900981,Completed,
+Pipeline_Stage,data_preprocessing,average_sequence_length,285,N/A,Statistical metric from data_preprocessing,2025-11-13T10:57:40.900981,Completed,
+Pipeline_Stage,data_preprocessing,filtering_criteria,"Length > 100, Quality > 0.8",N/A,Result metric from data_preprocessing,2025-11-13T10:57:40.900981,Completed,
+Pipeline_Stage,data_preprocessing,sequences_removed,200,N/A,Result metric from data_preprocessing,2025-11-13T10:57:40.900981,Completed,
+Pipeline_Stage,sequence_generation,total_generated,500,N/A,Statistical metric from sequence_generation,2025-11-13T10:57:40.901085,Completed,
+Pipeline_Stage,sequence_generation,after_filtering,450,N/A,Statistical metric from sequence_generation,2025-11-13T10:57:40.901085,Completed,
+Pipeline_Stage,sequence_generation,diversity_score,0.73,N/A,Statistical metric from sequence_generation,2025-11-13T10:57:40.901085,Completed,
+Pipeline_Stage,sequence_generation,average_length,278,N/A,Statistical metric from sequence_generation,2025-11-13T10:57:40.901085,Completed,
+Pipeline_Stage,sequence_generation,quality_score,0.81,N/A,Statistical metric from sequence_generation,2025-11-13T10:57:40.901085,Completed,
+Pipeline_Stage,structure_prediction,total_predictions,450,N/A,Statistical metric from structure_prediction,2025-11-13T10:57:40.901176,Completed,
+Pipeline_Stage,structure_prediction,high_confidence,385,N/A,Statistical metric from structure_prediction,2025-11-13T10:57:40.901176,Completed,
+Pipeline_Stage,structure_prediction,average_pLDDT,78.5,N/A,Statistical metric from structure_prediction,2025-11-13T10:57:40.901176,Completed,
+Pipeline_Stage,structure_prediction,successful_predictions,420,N/A,Statistical metric from structure_prediction,2025-11-13T10:57:40.901176,Completed,
+Pipeline_Stage,docking_analysis,total_docked,420,N/A,Statistical metric from docking_analysis,2025-11-13T10:57:40.901253,Completed,
+Pipeline_Stage,docking_analysis,success_rate,0.35,N/A,Statistical metric from docking_analysis,2025-11-13T10:57:40.901253,Completed,
+Pipeline_Stage,docking_analysis,best_energy,-8.7,N/A,Statistical metric from docking_analysis,2025-11-13T10:57:40.901253,Completed,
+Pipeline_Stage,docking_analysis,average_energy,-6.2,N/A,Statistical metric from docking_analysis,2025-11-13T10:57:40.901253,Completed,
+Pipeline_Stage,docking_analysis,top_candidates,15,N/A,Statistical metric from docking_analysis,2025-11-13T10:57:40.901253,Completed,
+Pipeline_Stage,stability_analysis,proteins_analyzed,50,N/A,Statistical metric from stability_analysis,2025-11-13T10:57:40.901404,Completed,
+Pipeline_Stage,stability_analysis,stable_proteins,42,N/A,Statistical metric from stability_analysis,2025-11-13T10:57:40.901404,Completed,
+Pipeline_Stage,stability_analysis,average_rmsd,1.8,N/A,Statistical metric from stability_analysis,2025-11-13T10:57:40.901404,Completed,
+Pipeline_Stage,stability_analysis,stability_score,0.84,N/A,Statistical metric from stability_analysis,2025-11-13T10:57:40.901404,Completed,
+Pipeline_Stage,stability_analysis,md_simulations,50,N/A,Result metric from stability_analysis,2025-11-13T10:57:40.901404,Completed,
+Pipeline_Stage,stability_analysis,simulation_time,100ns,N/A,Result metric from stability_analysis,2025-11-13T10:57:40.901404,Completed,
+Pipeline_Stage,stability_analysis,analysis_method,RMSD + ΔΔG,N/A,Result metric from stability_analysis,2025-11-13T10:57:40.901404,Completed,
+Pipeline_Stage,developability_assessment,total_assessed,450,N/A,Statistical metric from developability_assessment,2025-11-13T10:57:40.901724,Completed,
+Pipeline_Stage,developability_assessment,developable_proteins,315,N/A,Statistical metric from developability_assessment,2025-11-13T10:57:40.901724,Completed,
+Pipeline_Stage,developability_assessment,success_rate,0.7,N/A,Statistical metric from developability_assessment,2025-11-13T10:57:40.901724,Completed,
+Pipeline_Stage,developability_assessment,avg_solubility_score,0.78,N/A,Statistical metric from developability_assessment,2025-11-13T10:57:40.901724,Completed,
+Pipeline_Stage,developability_assessment,avg_aggregation_risk,0.23,N/A,Statistical metric from developability_assessment,2025-11-13T10:57:40.901724,Completed,
+Pipeline_Stage,developability_assessment,criteria,"Solubility > 0.6, Aggregation < 0.4",N/A,Result metric from developability_assessment,2025-11-13T10:57:40.901724,Completed,
+Pipeline_Stage,developability_assessment,pass_filters,"['Solubility', 'Immunogenicity', 'Manufacturability']",N/A,Result metric from developability_assessment,2025-11-13T10:57:40.901724,Completed,
+Sequence_Data,sequence_generation,sequence_1,MKVLLVTGLSLVLSMVISSLSVDFGKDWATVTFVLAAVGGLSLWGSLHGSTGFGLRIGANPGSGAGIGSSTVDPNPEELVQSAGDGYVLDSLSPLHSVYVDQWDWEYRTYDIQGAR,amino_acids,Generated protein sequence 1,2025-11-13T10:57:40.902028,Generated,ID: GEN_0001
+Sequence_Properties,sequence_generation,length,85,various,Sequence property length,2025-11-13T10:57:40.902028,Calculated,Sequence ID: GEN_0001
+Sequence_Properties,sequence_generation,charge,-2.5,various,Sequence property charge,2025-11-13T10:57:40.902028,Calculated,Sequence ID: GEN_0001
+Sequence_Properties,sequence_generation,hydrophobicity,0.65,various,Sequence property hydrophobicity,2025-11-13T10:57:40.902028,Calculated,Sequence ID: GEN_0001
+Sequence_Properties,sequence_generation,molecular_weight,9250.3,various,Sequence property molecular_weight,2025-11-13T10:57:40.902028,Calculated,Sequence ID: GEN_0001
+Sequence_Data,sequence_generation,sequence_2,MALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTPKT...,amino_acids,Generated protein sequence 2,2025-11-13T10:57:40.902028,Generated,ID: GEN_0002
+Sequence_Properties,sequence_generation,length,110,various,Sequence property length,2025-11-13T10:57:40.902028,Calculated,Sequence ID: GEN_0002
+Sequence_Properties,sequence_generation,charge,1.2,various,Sequence property charge,2025-11-13T10:57:40.902028,Calculated,Sequence ID: GEN_0002
+Sequence_Properties,sequence_generation,hydrophobicity,0.45,various,Sequence property hydrophobicity,2025-11-13T10:57:40.902028,Calculated,Sequence ID: GEN_0002
+Sequence_Properties,sequence_generation,molecular_weight,12500.8,various,Sequence property molecular_weight,2025-11-13T10:57:40.902028,Calculated,Sequence ID: GEN_0002
+Sequence_Data,sequence_generation,sequence_3,MEFGLSWLLLPLLVDSSSLAGPDGDLDSLSPLHSVYVDQWDWEYRTYDIQGAR...,amino_acids,Generated protein sequence 3,2025-11-13T10:57:40.902028,Generated,ID: GEN_0003
+Sequence_Properties,sequence_generation,length,95,various,Sequence property length,2025-11-13T10:57:40.902028,Calculated,Sequence ID: GEN_0003
+Sequence_Properties,sequence_generation,charge,-1.8,various,Sequence property charge,2025-11-13T10:57:40.902028,Calculated,Sequence ID: GEN_0003
+Sequence_Properties,sequence_generation,hydrophobicity,0.58,various,Sequence property hydrophobicity,2025-11-13T10:57:40.902028,Calculated,Sequence ID: GEN_0003
+Sequence_Properties,sequence_generation,molecular_weight,10200.5,various,Sequence property molecular_weight,2025-11-13T10:57:40.902028,Calculated,Sequence ID: GEN_0003
+Structure_Data,structure_prediction,structure_1,results/structures/GEN_0001_esmfold.pdb,PDB_file,Predicted 3D structure 1,2025-11-13T10:57:40.902867,Predicted,Confidence: 82.3
+Structure_Data,structure_prediction,structure_2,results/structures/GEN_0002_esmfold.pdb,PDB_file,Predicted 3D structure 2,2025-11-13T10:57:40.902867,Predicted,Confidence: 79.1
+Docking_Data,docking_analysis,docking_1,-8.7,kcal/mol,Docking result 1,2025-11-13T10:57:40.902944,Completed,RMSD: 1.2 Å
+Docking_Data,docking_analysis,docking_2,-8.3,kcal/mol,Docking result 2,2025-11-13T10:57:40.902944,Completed,RMSD: 1.5 Å
+Docking_Data,docking_analysis,docking_3,-8.1,kcal/mol,Docking result 3,2025-11-13T10:57:40.902944,Completed,RMSD: 1.8 Å

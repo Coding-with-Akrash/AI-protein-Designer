@@ -21,6 +21,7 @@ try:
     from .docking import DockingAnalyzer
     from .stability_analysis import StabilityAnalyzer
     from .developability import DevelopabilityAssessor
+    from .her2_comparison_analysis import HER2ComparisonAnalyzer
     from .reporting import ReportGenerator
     from .variant_annotation import VariantAnnotator
 except ImportError:
@@ -32,6 +33,7 @@ except ImportError:
     from docking import DockingAnalyzer
     from stability_analysis import StabilityAnalyzer
     from developability import DevelopabilityAssessor
+    from her2_comparison_analysis import HER2ComparisonAnalyzer
     from reporting import ReportGenerator
     from variant_annotation import VariantAnnotator
 
@@ -54,6 +56,7 @@ class ProteinDesignPipeline:
         self.docking_analyzer = None
         self.stability_analyzer = None
         self.developability_assessor = None
+        self.her2_comparison_analyzer = None
         self.report_generator = None
         self.variant_annotator = None
 
@@ -104,6 +107,7 @@ class ProteinDesignPipeline:
         self.docking_analyzer = DockingAnalyzer(self.config, self.target_spec)
         self.stability_analyzer = StabilityAnalyzer(self.config, self.target_spec)
         self.developability_assessor = DevelopabilityAssessor(self.config, self.target_spec)
+        self.her2_comparison_analyzer = HER2ComparisonAnalyzer(self.config, self.target_spec)
         self.report_generator = ReportGenerator(self.config, self.target_spec)
         self.variant_annotator = VariantAnnotator(self.config, self.target_spec)
 
@@ -171,8 +175,39 @@ class ProteinDesignPipeline:
         self.results['developability_assessment'] = self.developability_assessor.get_results()
         self.logger.info("Developability assessment completed")
 
+    def run_her2_comparison_analysis(self):
+        """Stage 8: Run HER2 comparison and healthy protein reaction analysis"""
+        self.logger.info("Starting HER2 comparison and healthy protein reaction analysis...")
+        
+        # Get generated sequences from sequence generation stage
+        if 'sequence_generation' in self.results:
+            generated_sequences = self.results['sequence_generation'].get('generated_sequences', [])
+            
+            if generated_sequences:
+                # Run HER2 comparison analysis
+                her2_results = self.her2_comparison_analyzer.run_her2_comparison_analysis(generated_sequences)
+                
+                # Run healthy protein reaction analysis
+                healthy_protein_results = self.her2_comparison_analyzer.run_healthy_protein_reaction_analysis(generated_sequences)
+                
+                # Generate summary report
+                summary_report = self.her2_comparison_analyzer.generate_summary_report(her2_results, healthy_protein_results)
+                
+                # Store results
+                self.results['her2_comparison_analysis'] = {
+                    'her2_results': her2_results,
+                    'healthy_protein_results': healthy_protein_results,
+                    'summary_report': summary_report
+                }
+                
+                self.logger.info("HER2 comparison and healthy protein reaction analysis completed")
+            else:
+                self.logger.warning("No generated sequences found for HER2 comparison analysis")
+        else:
+            self.logger.warning("Sequence generation results not found for HER2 comparison analysis")
+
     def run_reporting(self):
-        """Stage 8: Generate final reports"""
+        """Stage 9: Generate final reports"""
         self.logger.info("Starting report generation...")
         self.report_generator.generate(self.results)
         self.results['reporting'] = self.report_generator.get_results()
@@ -208,6 +243,7 @@ class ProteinDesignPipeline:
             self.run_docking_analysis()
             self.run_stability_analysis()
             self.run_developability_assessment()
+            self.run_her2_comparison_analysis()  # HER2 comparison and healthy protein analysis
             self.run_scientific_validation()  # Scientific validation with benchmarking
             self.run_reporting()
 
@@ -249,12 +285,15 @@ class ProteinDesignPipeline:
                 'sequences_generated': len(self.results.get('sequence_generation', {}).get('generated_sequences', [])),
                 'structures_predicted': self.results.get('structure_prediction', {}).get('statistics', {}).get('total_predictions', 0),
                 'docking_runs': self.results.get('docking_analysis', {}).get('statistics', {}).get('total_docked', 0),
+                'her2_comparison_completed': 'her2_comparison_analysis' in self.results,
                 'validation_completed': 'scientific_validation' in self.results
             },
             'quality_metrics': {
                 'avg_plddt': self.results.get('structure_prediction', {}).get('statistics', {}).get('average_pLDDT', 0),
                 'best_binding_energy': self.results.get('docking_analysis', {}).get('statistics', {}).get('best_energy', 0),
-                'validation_score': self.results.get('scientific_validation', {}).get('performance_metrics', {}).get('structure_quality', {}).get('confidence_success_rate', 0)
+                'validation_score': self.results.get('scientific_validation', {}).get('performance_metrics', {}).get('structure_quality', {}).get('confidence_success_rate', 0),
+                'her2_pass_rate': self.results.get('her2_comparison_analysis', {}).get('her2_results', {}).get('pass_rate', 0),
+                'healthy_protein_safety_rate': self.results.get('her2_comparison_analysis', {}).get('healthy_protein_results', {}).get('safety_rate', 0)
             },
             'data_provenance': self.config['data_provenance'],
             'ethical_compliance': self.config['data_provenance']['ethical_compliance']
@@ -275,6 +314,7 @@ class ProteinDesignPipeline:
             'docking_analysis': self.run_docking_analysis,
             'stability_analysis': self.run_stability_analysis,
             'developability_assessment': self.run_developability_assessment,
+            'her2_comparison_analysis': self.run_her2_comparison_analysis,
             'scientific_validation': self.run_scientific_validation,
             'reporting': self.run_reporting
         }
@@ -313,12 +353,12 @@ def main():
     parser.add_argument('--start-stage',
                          choices=['data_collection', 'data_preprocessing', 'sequence_generation',
                                  'structure_prediction', 'docking_analysis', 'stability_analysis',
-                                 'developability_assessment', 'scientific_validation', 'reporting'],
+                                 'developability_assessment', 'her2_comparison_analysis', 'scientific_validation', 'reporting'],
                          help='Start from specific stage')
     parser.add_argument('--end-stage',
                          choices=['data_collection', 'data_preprocessing', 'sequence_generation',
                                  'structure_prediction', 'docking_analysis', 'stability_analysis',
-                                 'developability_assessment', 'scientific_validation', 'reporting'],
+                                 'developability_assessment', 'her2_comparison_analysis', 'scientific_validation', 'reporting'],
                          help='End at specific stage')
     parser.add_argument('--status', action='store_true',
                         help='Show pipeline status')

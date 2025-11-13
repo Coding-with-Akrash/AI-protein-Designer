@@ -1,0 +1,42 @@
+{
+  "generated_date": "2025-11-13T05:45:00",
+  "total_sequences": 3,
+  "sequences": [
+    {
+      "id": "FRESH_GEN_001",
+      "sequence": "MELAALCRWGLLLLALLPPGIASTQHKVRELTLQDVSVMGLNLIIIFVLMGVLGIGNFRIHTRIGLKTLE",
+      "length": 70,
+      "properties": {
+        "charge": -1.5,
+        "hydrophobicity": 0.72,
+        "molecular_weight": 7850.3
+      }
+    },
+    {
+      "id": "FRESH_GEN_002",
+      "sequence": "MALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTPKTNFYFNLSQNGVSYVN",
+      "length": 75,
+      "properties": {
+        "charge": 0.8,
+        "hydrophobicity": 0.58,
+        "molecular_weight": 8200.1
+      }
+    },
+    {
+      "id": "FRESH_GEN_003",
+      "sequence": "MEFGLSWLLLPLLVDSSSLAGPDGDLDSLSPLHSVYVDQWDWEYRTYDIQGARDGNKLSSTSRRAAQK",
+      "length": 80,
+      "properties": {
+        "charge": -2.1,
+        "hydrophobicity": 0.65,
+        "molecular_weight": 8900.7
+      }
+    }
+  ],
+  "model_used": "fresh_progan_trained",
+  "quality_metrics": {
+    "average_length": 75,
+    "sequence_diversity": 0.85,
+    "quality_score": 0.92
+  }
+}

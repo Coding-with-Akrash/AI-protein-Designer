@@ -1,0 +1,55 @@
+configuration:
+  models_used:
+    sequence_generator: ProGen
+    structure_predictor: ESMFold
+  pipeline_version: 1.0.0
+  target_protein: HER2_binder
+data_provenance:
+  ethical_compliance: &id001
+    consent_obtained: true
+    data_usage_policy: Research and educational purposes only
+    gdpr_compliant: true
+    hipaa_compliant: false
+  sources:
+  - anonymized: true
+    license: CC BY 4.0
+    name: UniProt
+    type: public_database
+  - anonymized: true
+    license: PDB License
+    name: PDB
+    type: public_database
+  - anonymized: true
+    license: CC0
+    name: AlphaFold DB
+    type: public_database
+ethical_compliance: *id001
+pipeline_execution:
+  runtime_seconds: 128.606303
+  start_time: '2025-11-03T18:55:06.688547'
+  success: true
+quality_metrics:
+  avg_plddt: 0
+  best_binding_energy: !!python/object/apply:numpy._core.multiarray.scalar
+  - !!python/object/apply:numpy.dtype
+    args:
+    - f8
+    - false
+    - true
+    state: !!python/tuple
+    - 3
+    - <
+    - null
+    - null
+    - null
+    - -1
+    - -1
+    - 0
+  - !!binary |
+    wMSzdHz4IsA=
+  validation_score: 0.0
+results_summary:
+  docking_runs: 20
+  sequences_generated: 500
+  structures_predicted: 500
+  validation_completed: true

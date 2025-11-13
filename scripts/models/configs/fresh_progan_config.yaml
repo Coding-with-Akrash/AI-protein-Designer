@@ -1,0 +1,22 @@
+architecture:
+  discriminator_layers:
+  - 1024
+  - 512
+  - 256
+  - 128
+  generator_layers:
+  - 128
+  - 256
+  - 512
+  - 1024
+  latent_dim: 128
+  max_length: 512
+  vocab_size: 21
+created_date: '2025-11-13 11:05:23'
+model_type: progan
+training:
+  batch_size: 32
+  epochs: 100
+  learning_rate: 0.0001
+  optimizer: Adam
+version: 1.0.0

@@ -56,13 +56,16 @@ class ScientificValidator:
             # 5. Literature-based justification
             literature_comparison = self._create_literature_comparison()
 
-            # 6. Personalization validation (NEW)
+            # 6. Personalization validation
             personalization_results = self._validate_personalization(pipeline_results)
 
-            # 7. Validation report
+            # 7. HER2 Comparison and Healthy Protein Analysis (NEW)
+            her2_healthy_protein_results = self._validate_her2_healthy_protein_analysis(pipeline_results)
+
+            # 8. Validation report
             validation_report = self._generate_validation_report(
                 baseline_results, performance_metrics, statistical_results,
-                interpretability_results, literature_comparison, personalization_results
+                interpretability_results, literature_comparison, personalization_results, her2_healthy_protein_results
             )
 
             self.validation_results = {
@@ -72,6 +75,7 @@ class ScientificValidator:
                 'model_interpretability': interpretability_results,
                 'literature_comparison': literature_comparison,
                 'personalization_validation': personalization_results,
+                'her2_healthy_protein_validation': her2_healthy_protein_results,
                 'validation_report': validation_report
             }
 
@@ -459,9 +463,53 @@ class ScientificValidator:
 
         return personalization
 
+    def _validate_her2_healthy_protein_analysis(self, pipeline_results: Dict) -> Dict:
+        """Validate HER2 comparison and healthy protein analysis results"""
+        validation_results = {}
+
+        # Check for HER2 comparison analysis
+        if 'her2_comparison_analysis' in pipeline_results:
+            her2_results = pipeline_results['her2_comparison_analysis'].get('her2_results', {})
+            healthy_protein_results = pipeline_results['her2_comparison_analysis'].get('healthy_protein_results', {})
+
+            validation_results['her2_comparison'] = {
+                'enabled': her2_results.get('enabled', False),
+                'total_sequences': her2_results.get('total_sequences', 0),
+                'passes_criteria': her2_results.get('passes_criteria', 0),
+                'pass_rate': her2_results.get('pass_rate', 0),
+                'average_identity': her2_results.get('average_identity', 0),
+                'average_similarity': her2_results.get('average_similarity', 0)
+            }
+
+            validation_results['healthy_protein_analysis'] = {
+                'enabled': healthy_protein_results.get('enabled', False),
+                'total_sequences': healthy_protein_results.get('total_sequences', 0),
+                'safe_sequences': healthy_protein_results.get('safe_sequences', 0),
+                'safety_rate': healthy_protein_results.get('safety_rate', 0),
+                'pass_criteria': healthy_protein_results.get('pass_criteria', False)
+            }
+
+            # Overall assessment
+            her2_pass = her2_results.get('pass_rate', 0) >= 0.5
+            safety_pass = healthy_protein_results.get('pass_criteria', False)
+            
+            validation_results['overall_assessment'] = {
+                'her2_similarity_adequate': her2_pass,
+                'healthy_protein_safe': safety_pass,
+                'combined_score': (her2_results.get('pass_rate', 0) + healthy_protein_results.get('safety_rate', 0)) / 2,
+                'validation_passed': her2_pass and safety_pass
+            }
+
+        else:
+            validation_results['enabled'] = False
+            validation_results['reason'] = 'HER2 comparison analysis not found in pipeline results'
+
+        return validation_results
+
     def _generate_validation_report(self, baseline_results: Dict, performance_metrics: Dict,
                                    statistical_results: Dict, interpretability_results: Dict,
-                                   literature_comparison: Dict, personalization_results: Dict) -> str:
+                                   literature_comparison: Dict, personalization_results: Dict,
+                                   her2_healthy_protein_results: Dict) -> str:
         """Generate comprehensive validation report"""
         report_lines = []
 
@@ -535,17 +583,32 @@ class ScientificValidator:
             report_lines.append(f"Personalization Enabled: No")
             report_lines.append(f"Reason: {personalization_results.get('reason', 'Not specified')}")
 
+        # HER2 and Healthy Protein Analysis Validation
+        report_lines.append("")
+        report_lines.append("7. HER2 COMPARISON AND HEALTHY PROTEIN ANALYSIS")
+        report_lines.append("-" * 30)
+        if her2_healthy_protein_results.get('enabled', False):
+            report_lines.append(f"HER2 Comparison: {'Pass' if her2_healthy_protein_results.get('overall_assessment', {}).get('her2_similarity_adequate', False) else 'Fail'}")
+            report_lines.append(f"HER2 Pass Rate: {her2_healthy_protein_results.get('her2_comparison', {}).get('pass_rate', 0):.2%}")
+            report_lines.append(f"Healthy Protein Safety: {'Pass' if her2_healthy_protein_results.get('overall_assessment', {}).get('healthy_protein_safe', False) else 'Fail'}")
+            report_lines.append(f"Safety Rate: {her2_healthy_protein_results.get('healthy_protein_analysis', {}).get('safety_rate', 0):.2%}")
+            report_lines.append(f"Combined Score: {her2_healthy_protein_results.get('overall_assessment', {}).get('combined_score', 0):.2f}")
+        else:
+            report_lines.append(f"HER2/Healthy Protein Analysis: Not performed")
+            report_lines.append(f"Reason: {her2_healthy_protein_results.get('reason', 'Analysis not found')}")
+
         # Overall assessment
         report_lines.append("")
-        report_lines.append("7. OVERALL ASSESSMENT")
+        report_lines.append("8. OVERALL ASSESSMENT")
         report_lines.append("-" * 30)
 
         # Calculate overall score (simplified)
         structure_score = performance_metrics.get('structure_quality', {}).get('confidence_success_rate', 0)
         binding_score = 1.0 if performance_metrics.get('docking_performance', {}).get('best_binding_energy', 0) < -7.0 else 0.5
         personalization_score = personalization_results.get('validation_score', 0) if personalization_results.get('enabled') else 0.5
+        her2_safety_score = her2_healthy_protein_results.get('overall_assessment', {}).get('combined_score', 0.5)
 
-        overall_score = (structure_score + binding_score + personalization_score) / 3
+        overall_score = (structure_score + binding_score + personalization_score + her2_safety_score) / 4
         report_lines.append(f"Overall Pipeline Score: {overall_score:.2f}/1.0")
         report_lines.append(f"Research-Grade Readiness: {'Yes' if overall_score > 0.7 else 'No'}")
 

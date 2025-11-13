@@ -1,0 +1,20 @@
+{
+  "model_type": "progan",
+  "vocab_size": 21,
+  "latent_dim": 128,
+  "max_length": 512,
+  "generator_layers": [
+    128,
+    256,
+    512,
+    1024
+  ],
+  "discriminator_layers": [
+    1024,
+    512,
+    256,
+    128
+  ],
+  "created_date": "2025-11-13T05:45:00",
+  "description": "Fresh ProGAN for HER2-targeted protein design"
+}
